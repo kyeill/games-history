@@ -25,8 +25,23 @@ POWER5 = ["ACC", "Big Ten", "Big 12", "SEC", "Pac-12"]
 POWER6 = POWER5 + ["Big East"]
 
 
-def power_conferences(sport):
-    return POWER6 if sport == "CBB" else POWER5
+# THE PAC-12 WAS A POWER CONFERENCE THROUGH 2023 AND IS NOT ONE NOW (his
+# catch 2026-11-30, by way of championship weekend). The league wearing the
+# name in 2026 is the rebuilt one -- Boise State, San Diego State, Utah State
+# -- and it plays a title game ESPN labels "Pac-12 Championship" in exactly
+# the words it used for the old one, so the name alone cannot tell them apart.
+# The ten real Pac-12 title games, 2014 through 2023, are untouched. 2024 and
+# 2025 have none to argue about: the conference was down to two members and
+# played no championship at all. Only the season separates them.
+PAC12_LAST_POWER = 2023
+
+
+def power_conferences(sport, season=None):
+    """The power conferences, as of `season` when one is given."""
+    base = POWER6 if sport == "CBB" else POWER5
+    if season is not None and season > PAC12_LAST_POWER:
+        return [c for c in base if c != "Pac-12"]
+    return base
 
 
 def _mins(d):
@@ -1029,7 +1044,7 @@ def is_championship(headlines):
     return False
 
 
-def power5_title(headlines, sport="CFB"):
+def power5_title(headlines, sport="CFB", season=None):
     """Conference championship / tournament game, Power Five only.
 
     TRAP: ESPN prefixes a sponsor and changes the suffix year to year --
@@ -1049,7 +1064,7 @@ def power5_title(headlines, sport="CFB"):
             continue
         if "FCS" in base:
             continue
-        for p in power_conferences(sport):
+        for p in power_conferences(sport, season):
             if re.search(r"(?<![A-Z])" + re.escape(p.upper()) + r"(?![A-Z])", base):
                 return p, h
     return None, None

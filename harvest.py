@@ -4342,7 +4342,7 @@ def harvest():
                         espn_sat=x["id"] in espn_sat,
                         both_big_ten=all(q == bt for q in confs),
                         ranked=any(ranks))
-                conf, head = rules.power5_title(heads, code)
+                conf, head = rules.power5_title(heads, code, y)
                 title = rules.is_title_game(code, conf, head)
                 # a show broadcast from this game? match either side of the
                 # date, since a late kickoff shifts the Eastern one
@@ -4755,6 +4755,26 @@ def harvest():
             else:
                 slots = rules.cbb_slots(nets, d, all(q == bt_code for q in confs),
                                         ranked, bt_code in confs)
+            # THE CHAMPIONSHIP RULES, WHICH THIS PATH NEVER RAN (his catch
+            # 2026-11-30). All three lines below are what the archive has
+            # always done a few hundred lines up; a game still AHEAD never
+            # reached them, so championship weekend arrived as ordinary
+            # Saturday football -- the four power title games filed under
+            # Week 14 rather than Postseason, the Big 12 game missing
+            # altogether for want of a TV window it is not supposed to need,
+            # and the Mountain West and American title games riding in on
+            # windows that were never theirs.
+            conf, head = rules.power5_title(heads, code, y)
+            title = rules.is_title_game(code, conf, head)
+            if title:
+                # a title game carries NO window chip; `title` admits it
+                slots = set()
+            elif code == "CFB" and rules.is_championship(heads):
+                # ...and a championship outside the power conferences keeps no
+                # window either, so nothing admits it at all -- which is what
+                # is_championship was written for (see its docstring: the
+                # Mountain West on a December Friday, the American on ABC)
+                slots = set()
             # A SHOW IS ITS OWN ADMISSION to TV Windows, the same as in the
             # archive: a game whose only claim is hosting Big Noon Kickoff or
             # College GameDay still belongs there. This has to be worked out
@@ -4770,10 +4790,10 @@ def harvest():
                 # out past the coming week a game has to earn its own place:
                 # no Michigan free pass (his schedule is loaded whole either
                 # way) and no conference cover
-                if not (slots or show or standin):
+                if not (slots or show or standin or title):
                     continue
             elif (not slots and not mich and not show and not standin
-                    and x["id"] not in up_cover):
+                    and not title and x["id"] not in up_cover):
                 continue          # nothing to show it under on TV Windows
             # MARQUEE, worked out the same way the archive does it -- this was
             # hardcoded False, which hid every upcoming game from the Marquee
@@ -4808,8 +4828,8 @@ def harvest():
                         else d.strftime("%H:%M"),
                 "neutral": bool(c.get("neutralSite")),
                 "nets": sorted(nets), "teams": side, "week": wk,
-                "slots": sorted(slots), "type": gtype, "champ": None,
-                "round": (heads[0] if heads else None), "title": False,
+                "slots": sorted(slots), "type": gtype, "champ": conf,
+                "round": head or (heads[0] if heads else None), "title": title,
                 "header": ((rules.cfb_header(sorted(slots), d, season=y, week=wk,
                                             nets=nets)
                             or (rules.SEC_ON_CBS["label"] if sec_cbs else None))
