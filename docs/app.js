@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261207-092251";
+const BUILD = "20261207-092747";
 const CARD = [0x1e, 0x1e, 0x23];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -1435,9 +1435,16 @@ function michCard(g, p) {
   };
   // a card he has given no colours reads WHITE on the grey placeholder (his
   // call 2026-09-14) rather than picking maize or navy by contrast
-  // a PRO TEAM'S OWN COLOURS are used exactly as he gave them, with no
-  // contrast nudge (the Pistons' orange read grey-brown, his catch 2026-09-18)
-  const exact = !mx.box && !!PRO_BOX[fid];
+  /* A PRO TEAM'S OWN COLOURS are used exactly as he gave them, with no
+     contrast nudge (the Pistons' orange read grey-brown, his catch
+     2026-09-18) -- and FROM HIS SHEET TOO, not just from PRO_BOX (his call
+     2026-12-07). The test used to be `!mx.box`, so the rule covered only the
+     fallback table; the day he filled the Pistons tab his own colours started
+     going through the nudge instead, which lightened Pistons red on Pistons
+     blue until it read orange. The four teams PRO_BOX names are the ones
+     whose palette is theirs rather than Michigan's; Michigan, Cornell and the
+     Lions keep the nudge, the Lions by his call 2026-09-18. */
+  const exact = !!PRO_BOX[fid];
   const ink = (bg, fg) => bg === UNSET ? WHITE
     : fg && exact ? fg
     // THE LIONS' SHEET COLOURS take Michigan's rule below (his call
@@ -2255,7 +2262,14 @@ function michListHtml(list) {
   // no dividers under a Highlights filter (his call 2026-09-16): a bye or a
   // tournament tile means nothing between two hand-picked games
   // ...nor under Postseason, nor on Combined, where three sports interleave
-  if (FILT.season == null || list.length < 2 || FILT.hl || FILT.post || !SPORT_OF[TAB])
+  /* ...NOR UNDER WINS (his call 2026-12-07). A bye tile is drawn for every
+     Saturday the list SKIPS, so a filter that takes games out of the middle
+     of a season invents byes on the Saturdays it removed -- Wins turned every
+     defeat into a bye week. Completed/Upcoming does the same and joins it
+     here. (Uniforms, Team and Network cut a season the same way and are not
+     listed: he asked about Wins, and they are a separate call to make.) */
+  if (FILT.season == null || list.length < 2 || FILT.hl || FILT.post ||
+      FILT.wins || (FILT.when && FILT.when !== "all") || !SPORT_OF[TAB])
     return cards.join("");
   const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
   const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
@@ -3743,8 +3757,17 @@ function filterChips() {
        (`|| y === FILT.season`): what is currently chosen is always shown,
        whether or not it would otherwise qualify. */
     const whenOn = !!FILT.when && FILT.when !== "all";
-    const whenBtn = (VIEW === "michigan" && sport &&
-                     (whenOn || visibleWithout("when").some(upcoming)))
+    /* WINS STANDS ASIDE FOR THIS QUESTION (2026-12-07). The two turn each
+       other off, so pressing Upcoming is how he LEAVES Wins -- and with Wins
+       counted here there is never anything unplayed, the button disappears,
+       and that way out is shut. The question asked is whether the view has
+       something ahead of it, not whether it has one that is also a win. */
+    const anyAhead = (() => {
+      const w = FILT.wins;
+      FILT.wins = false;
+      try { return visibleWithout("when").some(upcoming); } finally { FILT.wins = w; }
+    })();
+    const whenBtn = (VIEW === "michigan" && sport && (whenOn || anyAhead))
       ? whenButton() : "";
     return h + group("", winBtn + extra + curBtn + hkyBtn + whenBtn + sortButton());
   }
@@ -4404,6 +4427,7 @@ async function init() {
     if (b.dataset.act === "when") {
       const i = WHEN.findIndex(w => w[0] === (FILT.when || "all"));
       FILT.when = WHEN[(i + 1) % WHEN.length][0];
+      if (FILT.when === "up") FILT.wins = false;      // see the Wins act below
     }
     if (b.dataset.act === "marquee") {
       FILT.marquee = !FILT.marquee;
@@ -4442,6 +4466,10 @@ async function init() {
       FILT.upset = !FILT.upset;
     } else if (b.dataset.act === "wins") {
       FILT.wins = !FILT.wins;
+      // WINS AND UPCOMING ARE EACH OTHER'S OPPOSITE (his call 2026-12-07):
+      // no unplayed game is a win, so holding both could only ever show an
+      // empty list. Whichever he presses last is the one he meant.
+      if (FILT.wins) FILT.when = "all";
     } else if (b.dataset.act === "pos") {
       FILT.pos = !FILT.pos;
     } else if (b.dataset.act === "post") {
