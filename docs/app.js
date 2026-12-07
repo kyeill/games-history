@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261207-110933";
+const BUILD = "20261207-092251";
 const CARD = [0x1e, 0x1e, 0x23];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -16,7 +16,16 @@ let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, TAGS = {};
 let TOP = "michigan", TAB = "cfb", VIEW = "michigan";
 let FILT = { season: null, week: null, month: null, type: null, windows: null,
               team: null, marquee: false, rival: null, post: false, winner: null,
-              net: null, recent: false };
+              net: null, recent: false, when: "all" };
+/* COMPLETED / UPCOMING (his call 2026-12-07), the Michigan views' own cut,
+   ported from his Soccer History app. ONE button cycling three states rather
+   than a dropdown, labelled with the state it is IN -- the way the sort button
+   reads "Oldest First" / "Newest First" rather than naming what it would do.
+   `when` has to be in EVERY construction of FILT below (the initial value
+   here, clearFilters, enterCurrent and the Clear Filters handler): miss one
+   and the button silently starts from undefined there. The Current button
+   stashes and restores FILT whole through CURRENT_PREV, so it rides along. */
+const WHEN = [["all", "All Games"], ["done", "Completed"], ["up", "Upcoming"]];
 // what the filters were before CURRENT was pressed, so releasing it puts them
 // back (his call 2026-09-16)
 let CURRENT_PREV = null, COMB_PREV = null;
@@ -1892,6 +1901,15 @@ function michCard(g, p) {
     st === "Ivy Madness | Championship";
   const bttLoss = b1gTourney && lost && !upcoming(g) &&
     (g.sport !== "CHK" || !g._gm || g._gm.lost);
+  /* THE NBA CUP'S KNOCKOUT ROUNDS, LOSSES ONLY (his call 2026-12-07): the
+     quarterfinals on, dashed grey the way a Michigan NCAA Tournament defeat
+     is. GROUP PLAY is deliberately left out -- those are regular-season games
+     that happen to count twice, which is the same reason the Playoffs filter
+     steps around the Cup entirely and the header reads gold rather than
+     white. The first one the archive has ever held is Detroit's, 103-117 to
+     Boston on 2026-12-06. */
+  const cupLoss = st.indexOf("NBA Cup") === 0 && st.indexOf("Group") < 0 &&
+    lost && !upcoming(g);
   // QUINNIPIAC'S FRAME READS YELLOW ON A CORNELL HOCKEY CARD (his call
   // 2026-09-28): the Bobcats' navy is all but the card's own ground, so an
   // "Opponent" border disappeared into it. Their gold instead -- the SHADING
@@ -1904,9 +1922,10 @@ function michCard(g, p) {
       // a PRESEASON TOURNAMENT carries a grey frame of its own (his call
       // 2026-09-13), dashed when the game was lost
       // ...and the Great Lakes Invitational (g.frame) takes it too (2026-09-16)
-      (g.preseason || g.frame || bowlGame || ncaaGame || bttLoss ? "#8a8a92" : null);
+      (g.preseason || g.frame || bowlGame || ncaaGame || bttLoss || cupLoss
+        ? "#8a8a92" : null);
   // ...and like an MTE it goes dashed on a loss
-  if (((g.preseason || g.frame || bowlGame || ncaaGame) && lost) || bttLoss)
+  if (((g.preseason || g.frame || bowlGame || ncaaGame) && lost) || bttLoss || cupLoss)
     cls += " predash";
   let ring = "";
   if (bc) {
@@ -3279,6 +3298,14 @@ function visible() {
   // stack with the season, the opponent and everything else.
   if (FILT.wins) list = list.filter(michWon);
   if (FILT.pos) list = list.filter(positive);
+  /* COMPLETED / UPCOMING sits here for the same reason, so it stacks with the
+     season, the opponent and the rest. The `FILT.when &&` guard is not
+     decoration: `visibleWithout` sets a key to NULL and re-runs this, so null
+     has to read as "off" -- without it every dropdown would be built from the
+     upcoming games alone. */
+  if (FILT.when && FILT.when !== "all") {
+    list = list.filter(g => (FILT.when === "done") !== upcoming(g));
+  }
   // HIS RECENT STRETCH (2026-09-14): football from 2021, basketball from the
   // 2020-21 season -- which is season 2020 in the file, a basketball season
   // being named for the year it starts in.
@@ -3434,7 +3461,7 @@ function clearFilters() {
     // TV Windows opens on Marquee -- the games he plans a weekend around
     marquee: false,
     week: null, month: null, team: null, rival: null, post: false, winner: null,
-    upset: false, wins: false, pos: false
+    upset: false, wins: false, pos: false, when: "all"
   };
   // Combined's opening state is every season's Special games
   if (typeof TAB !== "undefined" && !SPORT_OF[TAB] && teamView()) {
@@ -3700,7 +3727,26 @@ function filterChips() {
     const winBtn = VIEW === "michigan"
       ? '<button class="f" data-act="wins" aria-pressed="' + !!FILT.wins +
         '">Wins</button>' : "";
-    return h + group("", winBtn + extra + curBtn + hkyBtn + sortButton());
+    /* COMPLETED / UPCOMING, MICHIGAN'S THREE SPORT VIEWS ONLY (his call
+       2026-12-07): Football, Basketball and Hockey, not Combined. `sport` is
+       falsy for Combined alone, TAB being "all" there, which is the same test
+       curBtn and hkyBtn use the other way round.
+       It appears only where this view still has something UNPLAYED, asked of
+       the data rather than of a hardcoded sport list -- today football's
+       season is over and carries none, and the button is rightly absent until
+       next season's schedule lands. A list would have gone stale instead. */
+    /* ...AND IT STAYS WHILE IT IS ENGAGED, or it strands him. The gate alone
+       hid the button the moment nothing was left unplayed -- press Upcoming,
+       then pick a past season or press Wins, and the list went empty, the
+       button vanished and `when` was still "up" with no way back but Clear
+       Filters. The same trick the Year dropdown already uses one screen down
+       (`|| y === FILT.season`): what is currently chosen is always shown,
+       whether or not it would otherwise qualify. */
+    const whenOn = !!FILT.when && FILT.when !== "all";
+    const whenBtn = (VIEW === "michigan" && sport &&
+                     (whenOn || visibleWithout("when").some(upcoming)))
+      ? whenButton() : "";
+    return h + group("", winBtn + extra + curBtn + hkyBtn + whenBtn + sortButton());
   }
   // RIVALS has its own filters (his call 2026-09-11): Year, Rival, Winner and
   // a Postseason button -- no week, month, game type, TV window, team or
@@ -4072,6 +4118,12 @@ function postButton() {
     '">Postseason</button>';
 }
 
+function whenButton() {
+  const when = FILT.when || "all";
+  return '<button class="f" data-act="when" aria-pressed="' + (when !== "all") +
+    '">' + (WHEN.find(w => w[0] === when) || WHEN[0])[1] + "</button>";
+}
+
 function sortButton() {
   return '<button class="f" data-act="sort">' +
     (SORT === "asc" ? "Oldest First" : "Newest First") + "</button>";
@@ -4230,7 +4282,7 @@ function enterCurrent() {
   FILT = { season: currentSeason(),
            week: null, month: null, type: null,
            windows: null, team: null, marquee: false, rival: null,
-           post: false, winner: null, net: null, recent: false,
+           post: false, winner: null, net: null, recent: false, when: "all",
            current: true };
   SORT = "asc";
 }
@@ -4349,6 +4401,10 @@ async function init() {
       return;
     }
     if (b.dataset.act !== "sort") { FILT.current = false; CURRENT_PREV = null; }
+    if (b.dataset.act === "when") {
+      const i = WHEN.findIndex(w => w[0] === (FILT.when || "all"));
+      FILT.when = WHEN[(i + 1) % WHEN.length][0];
+    }
     if (b.dataset.act === "marquee") {
       FILT.marquee = !FILT.marquee;
       // MARQUEE opens on the current season, oldest first (his call 2026-09-18)
@@ -4436,7 +4492,7 @@ async function init() {
   document.getElementById("clearbtn").addEventListener("click", () => {
     FILT = { season: null, week: null, month: null, type: null, windows: null,
              team: null, marquee: false, rival: null, post: false, winner: null,
-             net: null, recent: false };
+             net: null, recent: false, when: "all" };
     draw();
     window.scrollTo({ top: 0 });
   });
