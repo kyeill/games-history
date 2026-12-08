@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261208-111016";
+const BUILD = "20261208-084548";
 const CARD = [0x1e, 0x1e, 0x23];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -4273,8 +4273,13 @@ function switchView(view) {
     // hockey, fourteen games in all, opens on every rival (2026-09-18)
     FILT.rival = SPORT_OF[TAB] === "CFB" ? "194" : SPORT_OF[TAB] === "CHK" ? null : "127";
     FILT.post = false; FILT.winner = null;
-    // hockey Rivals always opens Newest First (his call 2026-09-18)
-    SORT = SPORT_OF[TAB] === "CHK" ? "desc" : defaultSort();
+    /* HOCKEY RIVALS OPENS OLDEST FIRST (his call 2026-12-08), reversing his
+       2026-09-18 call that it always opened Newest First. It was the ONE
+       hockey view in the app reading the other way -- Michigan's, Cornell's
+       and the Red Wings' have all opened oldest first throughout -- and it is
+       pinned, not left to the width rule the other two Rivals views use, so
+       it reads the same on a phone as on a desktop. */
+    SORT = SPORT_OF[TAB] === "CHK" ? "asc" : defaultSort();
   } else if (teamView()) {
     // the Michigan view opens on its newest season, in schedule order --
     // Cornell's basketball, nine tournament games in all, opens on every year
