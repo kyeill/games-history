@@ -2262,15 +2262,27 @@ function michListHtml(list) {
   // no dividers under a Highlights filter (his call 2026-09-16): a bye or a
   // tournament tile means nothing between two hand-picked games
   // ...nor under Postseason, nor on Combined, where three sports interleave
-  /* ...NOR UNDER WINS (his call 2026-12-07). A bye tile is drawn for every
-     Saturday the list SKIPS, so a filter that takes games out of the middle
-     of a season invents byes on the Saturdays it removed -- Wins turned every
-     defeat into a bye week. Completed/Upcoming does the same and joins it
-     here. (Uniforms, Team and Network cut a season the same way and are not
-     listed: he asked about Wins, and they are a separate call to make.) */
   if (FILT.season == null || list.length < 2 || FILT.hl || FILT.post ||
-      FILT.wins || (FILT.when && FILT.when !== "all") || !SPORT_OF[TAB])
+      !SPORT_OF[TAB])
     return cards.join("");
+  /* A BYE WEEK IS SHOWN ONLY FOR A WHOLE FOOTBALL SEASON (his rule
+     2026-12-08). A bye tile is drawn for every Saturday the list SKIPS, so
+     ANY filter that takes games out of the middle of a season invents byes on
+     the Saturdays it removed: Wins turned every defeat into a bye, Uniforms
+     gave 2019 seven bye weeks instead of two and FOX gave it eight.
+     Asked of the WHOLE of FILT rather than of a list of filter names, which
+     is the point -- a list would have to be remembered every time a control
+     is added, and the three that were missing had been missing since those
+     controls were built. `season` is excluded because choosing a season IS
+     the complete season; All Years is already turned away above. `when`'s
+     "off" is the string "all" rather than a falsy value, hence OFF.
+     THE POSTSEASON DIVIDER IS NOT AFFECTED: that boundary sits between two
+     games that really are on either side of it, so filtering cannot invent
+     one. Only the byes go. */
+  const OFF = { when: "all" };
+  const filtered = Object.keys(FILT).some(k => k !== "season" &&
+    FILT[k] !== null && FILT[k] !== false && FILT[k] !== undefined &&
+    FILT[k] !== "" && FILT[k] !== OFF[k]);
   const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
   const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
   const post = g => !!(g.post || g.champ);
@@ -2313,7 +2325,7 @@ function michListHtml(list) {
       if (phase(starts) && phase(starts) !== phase(from)) gaps.push(phase(starts));
     } else if (post(a) !== post(b)) {
       gaps.push("Postseason");
-    } else if (!post(a)) {
+    } else if (!post(a) && !filtered) {
       for (let d = lo + 4; d <= hi - 4; d++)
         if (new Date(d * 864e5).getUTCDay() === 6)
           gaps.push("Bye Week (" + fmtDate(iso(d)) + ")");
