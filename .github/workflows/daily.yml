@@ -65,8 +65,15 @@ jobs:
     steps:
       # the history is needed to see which of today's builds have already run.
       # Deep enough for a fortnight now that there are two of them a day.
+      # ...and ALWAYS the live tip of main, never the commit this run was
+      # handed. A run started from the Run workflow button is pinned to
+      # whatever main's tip was when the button was pressed, so his 6:05am
+      # press on 10 December built the site from the night before while the
+      # scheduled 6am build was publishing underneath it. A build-and-publish
+      # job wants the current sources, whenever it actually gets to run.
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 60
 
       # WHICH HALF OF THE DAY IS THIS RUN FOR, and has that half built yet?
@@ -207,17 +214,53 @@ jobs:
         run: |
           git config user.name "games-history bot"
           git config user.email "actions@github.com"
-          git add docs/app.js docs/games.json docs/colors.json docs/crests.json \
-                  docs/index.html docs/sw.js docs/manifest.webmanifest \
-                  output/colors.json output/crests.json data/uscho data/nfl-key.json data/nfl-seeds.json data/pro-seeds.json data/mlb-walkoff.json data/mlb-lines.json data/conf-map.json data/kickoff.json data/final-rank.json data/conf-place.json data/champs.json data/sheet-cache || true
-          if git diff --cached --quiet; then
-            echo "nothing changed"
-            exit 0
-          fi
-          git commit -m "Daily build $(TZ=America/New_York date '+%Y-%m-%d %H:%M %Z')"
-          # someone may have tagged a game from the page while this ran
-          git pull --rebase --autostash origin main
-          git push origin HEAD:main
+
+          stage() {
+            git add docs/app.js docs/games.json docs/colors.json docs/crests.json \
+                    docs/index.html docs/sw.js docs/manifest.webmanifest \
+                    output/colors.json output/crests.json data/uscho data/nfl-key.json data/nfl-seeds.json data/pro-seeds.json data/mlb-walkoff.json data/mlb-lines.json data/conf-map.json data/kickoff.json data/final-rank.json data/conf-place.json data/champs.json data/sheet-cache || true
+          }
+
+          # IT STANDS ON WHAT MAIN HOLDS NOW AND THEN COMMITS (his call
+          # 2026-12-10: "I just don't want failure notifications if nothing
+          # actually failed"). It used to commit first and then run
+          # `git pull --rebase`, which asks git to reconcile two builds of
+          # docs/app.js, docs/index.html and docs/sw.js -- files that carry
+          # the build stamp, so two builds minutes apart ALWAYS differ on the
+          # same line and no merge can pick a side. On 10 December his 6:05am
+          # press of the button hit exactly that, the step exited 1, and he
+          # got a failure notification for a build that had worked perfectly.
+          #
+          # Resetting onto the published tree instead makes this run's files
+          # simply the next commit: there is nothing to merge, so there is
+          # nothing to fail. The reset is a MIXED one on purpose -- it moves
+          # the index to what main holds while leaving the built files in the
+          # working tree, so staging puts this build on top of main rather
+          # than on top of a stale tree. That is also what keeps
+          # docs/tags.json (tagged from the page while this ran, and never
+          # written by the build) at main's version instead of quietly
+          # reverting it; a --soft reset would carry the whole stale tree
+          # into the commit and undo it.
+          #
+          # Three goes, because another build can still push in the second
+          # between the fetch and the push. Three landing underneath one run
+          # is not a race any more, so that one does deserve telling.
+          for try in 1 2 3; do
+            git fetch origin main
+            git reset -q FETCH_HEAD
+            stage
+            if git diff --cached --quiet; then
+              echo "nothing changed"
+              exit 0
+            fi
+            git commit -m "Daily build $(TZ=America/New_York date '+%Y-%m-%d %H:%M %Z')"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved while this ran -- putting the build on top of it"
+          done
+          echo "pushed under three times -- giving up"
+          exit 1
 
       # ALWAYS save, even if harvest failed partway: a cold run that dies on
       # one bad ESPN response must not throw away the 300 files it did fetch
