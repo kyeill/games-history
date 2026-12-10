@@ -265,8 +265,14 @@ jobs:
       # ALWAYS save, even if harvest failed partway: a cold run that dies on
       # one bad ESPN response must not throw away the 300 files it did fetch
       # (2026-09-13).
+      # ...and a hiccup in GitHub's cache service is not a failed build. The
+      # cache only saves ESPN requests; the site has already been published
+      # by the time this runs, so a red X here would be exactly the kind of
+      # notification he does not want (2026-12-10). A lost cache costs the
+      # next run a longer harvest and nothing else.
       - name: Save the ESPN cache
         if: always() && steps.clock.outputs.go == 'yes'
+        continue-on-error: true
         uses: actions/cache/save@v4
         with:
           path: cache
