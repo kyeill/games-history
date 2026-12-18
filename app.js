@@ -819,7 +819,13 @@ function rowHtml(g, browse) {
     tags.push(chip("champ", g.champ + " " +
       (r.indexOf(" - ") > -1 ? r.split(" - ").pop() : "Championship")));
   } else if (g.event && !g.stage) {
-    tags.push(chip("champ", g.event));
+    // Champions Classic and CBS Sports Classic move every year, so their
+    // cards name the PLACE as well -- in the same chip, after a hyphen (his
+    // call 2026-12-18; it was a second blue chip from 2026-09-11, and a card
+    // never wants two of them side by side)
+    const evPlace = PLACE_TOO.some(e => sameName(e, g.event))
+      ? (g.offsite || (g.neutral && g.city) || null) : null;
+    tags.push(chip("champ", evPlace ? g.event + " - " + evPlace : g.event));
   } else if (g.bowl) {
     // a CFP game short of the final names its bowl, not the city (his call
     // 2026-09-11): Rose, Cotton, Peach, Fiesta, Orange or Sugar
@@ -831,11 +837,6 @@ function rowHtml(g, browse) {
   } else if (g.neutral && g.city) {
     tags.push(chip("champ", g.city));
   }
-  // Champions Classic and CBS Sports Classic move every year, so their cards
-  // name the place as a second chip (his call 2026-09-11)
-  if (g.event && !g.stage && PLACE_TOO.some(e => sameName(e, g.event)) &&
-      (g.offsite || (g.neutral && g.city)))
-    tags.push(chip("champ", g.offsite || g.city));
   showsOf(g).forEach(t => tags.push(chip("mine " + tagClass(t), t)));
   plainTags(g).forEach(t => tags.push(chip("mine " + tagClass(t), t)));
   // overtime underlines the winning score rather than adding a chip
