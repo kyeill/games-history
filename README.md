@@ -1,10 +1,23 @@
 # Games History
 
-A browsable archive of past college football and college basketball games that
-meet Kyle's criteria, 2021 through 2025-26. Two dimensions, which may overlap:
-**TV windows** (a recurring broadcast slot) and **game types** (ranking-driven),
-plus Power Five conference championships. Every game can also carry his own
-tags, editable from the app on any device.
+A browsable archive of past games that meet Kyle's criteria, across SEVEN
+sports. It began as college football and basketball and grew twice: college
+HOCKEY in September 2026, and the five pro teams he follows that October.
+
+Two populations sit side by side. The **college archive is a selection**,
+built on two dimensions that may overlap -- *TV windows* (a recurring
+broadcast slot) and *game types* (ranking-driven) -- plus Power Four/Five
+conference championships. The **team archives are complete**: every Michigan
+game, every Cornell game, and every game the Lions, Tigers, Red Wings,
+Pistons and Cavaliers played.
+
+**5,532 cards across 372 teams** -- CBB 1,890 - CFB 1,100 - CHK 1,097 -
+MLB 468 - NHL 428 - NBA 281 - NFL 268. College seasons run from 2009-10,
+football from 2011; the pro archives reach back to 1996. (A dozen games
+carry two cards, a Pistons-Cavaliers game sitting on both teams' tabs and a
+Michigan or Cornell hockey game on its own tab and in the college views.)
+
+Every game can also carry his own tags, editable from the app on any device.
 
 Read `NOTES.md` before changing anything — it records each trap that already
 cost a debugging pass.
@@ -13,19 +26,30 @@ Live at **https://kyeill.github.io/games-history/**
 
 ## The shape of the thing
 
-Past games never change. So unlike [sports-daily](../sports-daily) and
-[standings](../standings), this project **fetches once and freezes** — there is
-no daily build, no cron, and **no Actions workflow at all**. GitHub Pages
-serves `docs/` straight off `main`. `cache/` holds the raw ESPN responses, so a
-re-harvest costs nothing.
+Past games never change, so the archive itself is close to a freeze:
+`cache/` holds the raw ESPN responses and a re-harvest costs nothing. But the
+EDGES move -- last night's finals, the game types that only a result settles,
+the kickoff times and networks announced since, and the rows Kyle fills in on
+his Sheet. So `.github/workflows/daily.yml` rebuilds the site **twice a day,
+6am and 6pm Eastern**; see "Upcoming games and the daily build" below. GitHub
+Pages serves `docs/` straight off `main`.
+
+By hand, in this order:
 
 ```
-python harvest.py    ESPN -> output/games.json   (apply rules.py; run when a season ends)
+python harvest.py    ESPN + his Google Sheet -> output/games.json  (applies rules.py)
 python colors.py     the row-wash colour per team -> output/colors.json
 python seed_series.py  series + Buy Game tags -> docs/tags.json (merges)
 python series_scan.py  new series candidates -> output/series_review.txt (review first)
 python site.py       build the app -> docs/  (GitHub Pages serves this)
 ```
+
+**`output/` is gitignored, and that is a trap.** The daily build harvests
+into its own `output/` and commits what it produces; a local `site.py` run
+reads whatever `output/games.json` this machine happens to hold. So if a
+build has run since the last local harvest -- and two run every day --
+**re-harvest before building**, or the rebuild silently reverts every game
+the build added.
 
 Python is not on PATH:
 `C:\Users\kyleh\AppData\Local\Programs\Python\Python312-arm64\python.exe`
@@ -55,11 +79,11 @@ Big Ten Saturday Night began on NBC in 2023, CBS picked the Big Ten up in 2024
 — so the first two seasons are FOX Big Noon plus ABC at night and nothing else:
 13 and 13 a season, against ~120 from 2023 on.
 
-**CBB** — FOX · CBS · NBC · ABC · B1G Peacock · Big Monday · Super Tuesday ·
-*ESPN Sat night*.
+**CBB** — FOX Weekend · CBS Weekend · NBC Weekend · ABC Weekend · ESPN
+Saturday · B1G Peacock · Big Monday · Super Tuesday.
 
-ESPN Sat night sits last because it was in his original slot list but not in
-the order he later gave. He confirmed keeping it.
+ESPN Saturday was in his original slot list but not in the order he later
+gave; he confirmed keeping it.
 
 `B1G Peacock` is narrowed to **Big Ten vs Big Ten, Tue/Thu, at least one ranked
 team**. Peacock alone carries every Big Ten home non-conference game and
@@ -75,15 +99,15 @@ swallowed by the ranked-vs-ranked cases.
 
 | CFB | means | count |
 |---|---|---|
-| Top 10 Upsets | unranked beats a top-10 team, **or anyone beats #1** | 54 |
-| Ranked Upsets | worse-ranked team won, in top-10 v top-10 **or** ranked v ranked with a Big Ten team | 31 |
-| Ranked Games | the same two scopes, better-ranked team won | 36 |
+| Top 10 Upsets | unranked beats a top-10 team, **or anyone beats #1** | 136 |
+| Ranked Upsets | worse-ranked team won, in top-10 v top-10 **or** ranked v ranked with a Big Ten team | 77 |
+| Ranked Games | the same two scopes, better-ranked team won | 179 |
 
 | CBB | means | count |
 |---|---|---|
-| Top 5 Upsets | unranked beats a top-**5** team, **or anyone beats #1** | 82 |
-| Top 10 Games | top-10 v top-10, either winner | 75 |
-| Ranked Big Ten | any *other* ranked v ranked with a Big Ten team, **excluding the Big Ten Tournament before its Final** | 75 |
+| Top 5 Upsets | unranked beats a top-**5** team, **or anyone beats #1** | 266 |
+| Top 10 Games | top-10 v top-10, either winner | 321 |
+| Ranked Big Ten | any *other* ranked v ranked with a Big Ten team, **excluding the Big Ten Tournament before its Final** | 289 |
 
 CBB casts a tighter net on purpose — college basketball is far the bigger
 slate. An unranked win over a CBB #7 is deliberately *not* a category.
@@ -134,7 +158,11 @@ five. It is the last game of the season and belongs to neither package.
 
 ### What the rules return
 
-**1,659 games — CFB 470, CBB 1,189 — across 147 teams.**
+**2,165 games qualify on the rules — CFB 796, CBB 1,369 — across 130
+teams.** That is the population this section describes: a game with a TV
+window, a game type, or a title-game flag. The rest of the archive arrives
+another way and is not judged by these rules at all -- the team tabs take
+every game their team played, and a rival's loss is kept for the Rivals tab.
 
 Several TV windows have **no history before 2023-24**, and this is real rather
 than missing data: NBC 7:30 began with Big Ten Saturday Night in 2023, FOX
@@ -148,42 +176,57 @@ language throughout — `#16161a` ground, `#1e1e23` cards, `--rank` blue `#8fb0d
 for rankings, Source Sans 3, and `logos.py`'s measured crest variants. One
 column on a phone, **two from 900px**.
 
-**Tabs are the SPORT** — College Football, College Basketball, Browse — and a
-segmented control under them switches the **view**: *TV Windows* or *Key
-Games*. Kyle asked for this over a single mixed list: the two sports share no
-game types and no TV windows, and he wants to be able to isolate one population
-at a time. Four populations result:
+**Tabs are WHOSE GAMES THEY ARE**, and a second row under them picks the
+view. The shape settled on 2026-10-20, after the original sport tabs (College
+Football, College Basketball, Browse) were retired:
 
-| | TV Windows | Key Games |
-|---|---|---|
-| CFB | 422 | 113 |
-| CBB | 775 | 485 |
+| tab | views |
+|---|---|
+| **Michigan** | Football - Basketball - Hockey - Combined |
+| **College** | CFB - CBB - Cornell HKY - Cornell CBB |
+| **Rivals** | CFB - CBB - HKY |
+| **Detroit** | Tigers - Lions - Red Wings - Pistons - Cavaliers |
+
+College's CFB and CBB are the two **Combined** views -- TV Windows and Key
+Games at once, which is what he actually browses now -- and they keep every
+control either side had: Current and Marquee Windows from TV Windows, Upsets
+and Positive from Key Games, 2021-Onward, and the Game Type and TV Window
+dropdowns together further up. The old sport tabs each held TV Windows and
+Key Games separately; Combined is both at once, so they went, and their two
+views were swept out of the code on 2026-10-29. `tvShows` and `keyShows`
+remain, because `combShows` is built from them.
 
 Switching sport clears every filter (a CFB game type would empty a CBB list);
 switching view clears only game type and TV window, since the rest still apply.
 
-*Browse* takes a date range and queries **ESPN live from the browser** — ESPN
-sends `Access-Control-Allow-Origin: *`, so the page can call it directly and
-the site never ships all ~35,000 games. Anything found there can be pulled into
-the archive by hand.
+*Browse* -- a date range queried against ESPN live from the browser, so the
+site never shipped all ~35,000 games -- **went with the old tabs**. Nothing in
+the nav reaches it. (`rowHtml`'s `browse` parameter and the `IN ARCHIVE`
+marker are what is left of it; every caller passes `false`.)
 
 **Key Games hides what he does not want to relive:** no Michigan losses, and no
 Ohio State, Michigan State or Notre Dame wins. Both still appear under TV
 Windows, which is a record of what was *on*, not a highlight reel. Enforced in
 the app rather than the harvest, precisely so TV Windows keeps them.
 
-**Filters** are a sport toggle plus five dropdowns — his call, 2026-09-09:
+**Every filter is a dropdown** (his call 2026-09-09; the Tag filter is gone),
+with toggle buttons on the end of the row. Which ones appear depends on the
+view, because the three kinds of view cut by different things:
 
-| filter | control | source |
+| view | dropdowns | buttons |
 |---|---|---|
-| Year | dropdown, newest first | season |
-| Game type | dropdown, `rules.ORDER` sequence | `rules.game_type` |
-| TV window | dropdown, `rules.ORDER` sequence | whichever slot rule matched |
-| Week | dropdown, **football only** | 0-16, following the chosen season |
-| Month | dropdown, **basketball only** | season order (Nov first), following the season and the view |
-| Team | dropdown, **his order** | his teams and the rest of the Big Ten -- a divider -- the other power leagues -- a divider -- everyone else |
-| Marquee Windows | toggle button | `rules.is_marquee` — a rule, not a window list |
-| Sort | toggle button | Newest First (default) / Oldest First |
+| **College CFB / CBB** (Combined) | Year - Week (CFB) or Month (CBB) - Game type - TV window - Team | Current - Marquee Windows - Upsets - Positive - 2021-Onward - Sort |
+| **Michigan / Cornell / Detroit** (team views) | Year - Team - Network - Highlights - Uniforms | Wins - Postseason (Playoffs in the NBA) - Current - All Games/Completed/Upcoming - Sort |
+| **Rivals** | Rival - Year - Winner | Postseason - Sort |
+
+Sources: Year is the season; Game type is `rules.game_type` and TV window is
+whichever slot rule matched, both listed in `rules.ORDER` sequence rather
+than alphabetically and scoped to the sport, because CFB and CBB share none
+of their values; Week is 0-16 following the chosen season; Month is in SEASON
+order (November first); Team is in **his** order -- his teams and the rest of
+the Big Ten, a divider, the other power leagues, a divider, everyone else.
+Marquee Windows is `rules.is_marquee`, a rule rather than a window list. Sort
+toggles Newest First (default) and Oldest First.
 
 **Marquee Windows** is the games he plans a weekend around, and as of
 2026-09-10 it is a **rule of its own** rather than a set of windows the button
@@ -223,7 +266,12 @@ reproduces his reviewed list for 2021-2025 exactly (15 games, leaving out
 Fresno State-Kansas and Stanford-Hawai'i). ESPN has no week 0 -- it numbers
 those games week 1 -- so harvest finds them by date.
 
-**Rivals is a third view on each sport tab** (his call 2026-09-11): games
+**Rivals is a TAB of its own** (his call 2026-10-20; it began on
+2026-09-11 as a third view on each sport tab, and moved to College on
+2026-10-15 before getting its own). Nothing about the view changed in the
+move -- it is the same `rivals` view, read by `rivalsAllows`, `rivalPair` and
+the rest. On its own tab the labels need no sport, so they read CFB, CBB and
+HKY. It holds games
 Ohio State or Michigan State (both sports) or Notre Dame (football) LOST, when
 the loss meant something -- postseason or a conference tournament (any round),
 a ranked team on the field, a neutral site, a Marquee window, or a Home & Home
@@ -283,19 +331,19 @@ for the same reason.
 Years read **2025** on football and **2025-26** on basketball — football is one
 calendar year, basketball straddles two.
 
-**Opening state is not an empty state.** A sport tab opens on its **tab
-default** -- TV Windows, the newest season that has games *in that sport*,
-**Marquee Windows** on, sorted **Newest First** -- and clicking between College
-Football and College Basketball goes back to it (his call 2026-09-11). "In
-that sport" matters: basketball's newest season is empty from spring until
-November. **Newest First walks the blocks backwards but
+**Opening state is not an empty state.** A view opens on its **default** --
+the newest season that has games *in that sport*, **Marquee Windows** on,
+sorted **Newest First** -- and clicking back to a view returns it there (his
+call 2026-09-11). "In that sport" matters: basketball's newest season is
+empty from spring until November. The two Combined views additionally open
+on **Current**, which is the slice of the season happening now. **Newest First walks the blocks backwards but
 reads each one forwards** — week 14, then 13, then 12, and inside a week the
 Thursday game before the Saturday one. A football block is its week;
 basketball has no week, so its block is the date. TV Windows opens with **Marquee Windows** on;
 Key Games opens on **All Game Types**, so the whole year's shortlist is there
 before any narrowing.
 
-**Game type and TV window are built from the active sport tab**, because CFB
+**Game type and TV window are built from the active SPORT**, because CFB
 and CBB share none of their values — CFB offers 3 types and 5 windows, CBB 3
 and 8.
 
@@ -341,9 +389,11 @@ blue. In the CFP and the NCAA Tournament a ranking reads "NO. 3" rather than
 "#3". Every card shares one ranking column, so team names start in the same place and the last digit of "#10" lines up with "NO. 11". A football header that is only its week names the day when the game is
 not on a Saturday: "WEEK 1 (THU)".
 
-**Michigan** is the FIRST view on each tab, the one both tabs open on, newest
-first (his call 2026-09-11) -- every Michigan game
-from 2011 on (2011-12 in basketball), his call 2026-09-11. It began as a trial
+**Michigan is the FIRST TAB, and the one the app opens on** -- Football,
+Basketball, Hockey and Combined. It began on 2026-09-11 as the first view of
+each sport tab and became a tab of its own when the nav was reshaped on
+2026-10-20. Newest first, and every Michigan game from 2011 on (2011-12 in
+basketball; hockey joined in September 2026). It began as a trial
 on 2023 football and 2025-26 basketball. One card per Michigan game,
 every game that season, in three rows. The HEADER: his emoji, the game number
 in brackets ([nc1] non-conference, [NC1] when that opponent is a power-four /
@@ -384,21 +434,49 @@ home family, Big Noon, GameDay, anything else, his Big Ten note -- "Big Noon
 Kickoff" and "College GameDay" shorten to "Big Noon" and "GameDay" when the row
 would run onto a second line. A postseason win, or a win over Ohio State,
 Michigan State or Notre Dame, washes the whole card in the opponent's colour; a
-loss is dashed and muted. His details come from two spreadsheets read by
-`harvest.py`: `michigan.csv` (per game: emoji, border colour, caps Y/N as a
-manual OVERRIDE of the championship rule below, jersey /
-pants / accessories or one basketball uniform, note, and the box colours
-themselves -- score background and font, rank background and font -- which win
-over the uniform when he gives them) and `ratings.csv` (per
-opponent per season: SP+ or KenPom). With one season picked, tiles mark each
+loss is dashed and muted. His details come from HIS GOOGLE SHEET, read by `harvest.py` -- one tab per
+team archive (`SHEET_TABS`: Michigan CFB / CBB / HKY, Cornell HKY / CBB,
+Lions, Tigers, Red Wings, Pistons, Cavaliers) plus the ratings, locations,
+results and seeds tabs. Per game it carries his emoji, border colour, caps
+Y/N as a manual OVERRIDE of the championship rule below, jersey / pants /
+accessories or one basketball uniform, a note, and the box colours themselves
+-- score background and font, rank background and font -- which win over the
+uniform when he gives them; per opponent per season, his SP+ or KenPom
+rating. Every tab is cached row by row in `data/sheet-cache/` so he can keep
+rows COLLAPSED and still have the build see them: a live row always wins, a
+missing one falls back to the cache. The cache cannot forget, so a row is
+retired by BLANKING its cells, not deleting it (`harvest.py --resnap`, with
+everything expanded, rewrites the cache from scratch). With one season picked, tiles mark each
 football BYE and the start of the POSTSEASON, solid-bordered in team-name type;
 each takes one card slot, so the desktop's three-across stays in step. All
-Years hides them. Headers lead with the game number in
-brackets, both sports: [nc1] for non-conference, [g1] for conference games. Losses are dashed and muted. His own details come
-from two spreadsheets in the repo, read by `harvest.py`: `michigan.csv` (per
-game: emoji, border colour, caps Y/N, jersey / pants / accessories or one
-basketball uniform, note) and `ratings.csv` (per opponent per season: SP+ or
-KenPom). The "^" after a name marks last season's national champion.
+Years hides them.
+
+**Hockey** joined in September 2026 and is a team archive on both sides:
+Michigan HKY on the Michigan tab, Cornell HKY on College, and HKY on Rivals.
+Its one structural difference is that **a weekend is usually one card**. College
+hockey plays the same opponent on Friday and Saturday, so `hockeyGroups`
+collapses a run into a single unit -- with two exceptions he asked for by
+name: Michigan State is never combined (2026-09-22) and Cornell is never
+combined (2026-09-27), each game of the weekend getting its own card. A
+conference-tournament best-of-three groups the same way, which is what lets
+an ECAC series read "Game 2 (1-0)". The tournaments have their own stage
+colours, ECAC `#c0053c` and Ivy Madness `#0f6a37`. Rankings come from
+**USCHO** (`data/uscho`): ESPN carries college hockey polls only from about
+2021-22, so everything earlier has to come from somewhere else. (Sorting is
+not a hockey rule -- every Michigan sport view and Cornell hockey open
+Oldest First, Michigan's Combined view excepted; see `defaultSort`.)
+
+**Detroit** arrived in October 2026: Tigers, Lions, Red Wings, Pistons and
+Cavaliers, each its own view, each a complete archive of that team's games.
+Playoff rounds are named HIS way (`proStage`, his calls 2026-10-12) -- a
+"Conference" round names the conference instead, and in basketball
+Semifinals shortens to Semis, an abbreviation for these tabs only. **The
+conference is READ, never assumed**: the Red Wings played in the Western
+until 2012-13 and the Eastern since, so the same round is a different word
+on a 2008 card and a 2026 one. `pro_division` carries it down from the
+standings tree. NBA Cup knockout losses take a dashed border. The supporting
+data lives in `data/`: `pro-seeds.json`, `pro-place.json`, `pro-champs.json`,
+`nfl-key.json`, `nfl-seeds.json`, `mlb-walkoff.json` and `mlb-lines.json`.
 
 **The row** is variant C of the three mocked, minus the left rail: the winning
 team's line takes a lightened wash of its colour, the loser's line stays plain.
@@ -455,8 +533,8 @@ the left (his call 2026-09-10): the **date** against the header, the
 date carries no weekday. It also lives in the header row rather than the meta
 column -- that is the only way it can line up with the header -- so `.meta`
 stays the two-row grid that matches the two team lines exactly. Measured at
-0.00px on all 280 cards; see NOTES for the `align-content` trap that broke
-this silently.
+0.00px across the cards when it was built; see NOTES for the `align-content`
+trap that broke this silently.
 
 Only **one network** is shown. ESPN lists simulcasts alongside the broadcaster
 — "NBC, Peacock", "CBS, Paramount+", "ESPN, ESPN+" — so `primaryNet()` ranks
@@ -501,14 +579,20 @@ does not cover, and `CBS Sunday`. Everything else falls back to the weekday.
 No **game type** is drawn on any card, either view — the field survives only
 to drive the Game Type filter.
 
-**The purple chip is the conference championship OR the location, never both.**
+**The blue chip is the conference championship OR the location, never both.**
 A title game is played somewhere, but the title is the story; otherwise a
 neutral-site game shows its city, which is also what tells you it was neutral
 now that there is no neutral marker. An **OT** note follows where it applies.
-The one exception is basketball's two travelling showcases, Champions Classic and
-CBS Sports Classic, which name the event AND the place as a second chip (his
-call 2026-09-11). Most other one-off event names read as the city instead --
-see `event-overrides.json`.
+Most one-off event names read as the city instead -- see
+`event-overrides.json`.
+
+**A card never carries two blue chips** (his call 2026-12-18). The travelling
+showcases in `app.PLACE_TOO` -- Champions Classic, CBS Sports Classic and the
+Coast to Coast Challenge -- move venue every year, so their cards name the
+event AND the place; those used to be two chips side by side and are now one,
+joined by a hyphen: `Champions Classic - Madison Square Garden`. An edition
+played on a home floor rather than a neutral site (the 2020 Champions
+Classic, at Duke) has no place to append and reads as the event alone.
 
 Between those two sits a fourth case: a **home game played somewhere other
 than the home team's own building**, which shows the VENUE rather than a city
@@ -552,12 +636,33 @@ on **TV Windows and the Michigan view only**, carry no score and take none of
 the result styling -- no wash, no border, no capitals, no strikethrough. A game
 with no TV window is skipped unless Michigan is playing it.
 
-`.github/workflows/daily.yml` rebuilds the site at **6am Eastern every day**,
-which is what keeps that window moving and what brings in last night's finals,
-the game types that depend on results (an upset is only knowable afterwards)
-and the kickoff times and networks announced since. GitHub schedules in UTC, so
-the job fires at 10:00 and 11:00 UTC and exits unless it is really 6am in New
-York -- one run a day, across daylight saving.
+`.github/workflows/daily.yml` rebuilds the site **twice a day, 6am and 6pm
+Eastern** (his calls 2026-09-12 and 2026-10-12). That is what keeps the
+upcoming window moving, and what brings in last night's finals, the game
+types that only a result settles, and the kickoff times and networks
+announced since. **The evening build is for the networks**: ESPN names a
+football kickoff and its channel about twelve days out, usually on a Sunday
+night or Monday -- exactly when the morning build has just run.
+
+GitHub schedules in UTC only, so each build is ASKED FOR at several hours and
+the job decides which run is the one. The rule is "the first run of the New
+York day at or after 6am (or 6pm) that has not already built" -- not "the
+hour must be exactly 6", which is what broke it on 2026-09-27: GitHub was
+handing these out three and four hours late, every run failed the hour test
+and skipped, and three days passed with no build and nobody to say so. Each
+half of the day now gets FIVE chances; because a run builds only if that
+slot has not been built yet, the extras cost nothing on a normal day and
+quietly catch up on a bad one. The site carries a build stamp, so a build
+always leaves a commit behind and the check can never mistake a silent
+failure for work already done.
+
+**A build that cannot change the published result must not fail the run.**
+Saving the ESPN cache is `continue-on-error`, and the push step reckons with
+another build landing first: it fetches, resets onto what is published,
+re-stages only its own files and tries again, up to three times. A
+`git pull --rebase` cannot work here -- every generated file carries a build
+stamp, so two builds minutes apart differ on the same line and conflict every
+time (2026-12-11).
 
 It restores `cache/` from the Actions cache first, so it re-fetches only the
 current season and the upcoming week rather than the whole archive.
@@ -579,8 +684,11 @@ current season and the upcoming week rather than the whole archive.
 | `network-overrides.json` | networks for the games ESPN lists with none; the window rules then judge them |
 | `window-extras.json` | adds a window a game is only FILTERED under (and Marquee) |
 | `window-overrides.json` | re-files a game into a window, header and all. Empty since 2026-10-15 -- delayed kickoffs are fixed at the source in `data/kickoff.json` |
-| `data/sheet-cache/` | the last good read of each Google Sheet tab, row by row, so he can keep rows collapsed |
+| `data/sheet-cache/` | the last good read of each Google Sheet tab, row by row, so he can keep rows collapsed (`--resnap` rewrites it) |
 | `data/kickoff.json` | the date, time and networks each game was SCHEDULED for, before any delay |
 | `data/` (the rest) | what harvest works out once and keeps: champions, conference maps, final ranks, USCHO, pro seeds and places |
 | `docs/tags.json` | **the shared state the app writes.** Never rebuilt |
 | `cache/` | raw ESPN responses (gitignored, ~600 MB) |
+| `output/` | harvest's own output (gitignored) -- **re-harvest before building locally** |
+| `NOTES.md` | every trap that already cost a debugging pass. Read it first |
+| `.github/workflows/daily.yml` | the twice-daily build |
