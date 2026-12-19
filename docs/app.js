@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261218-230925";
+const BUILD = "20261218-190733";
 const CARD = [0x1e, 0x1e, 0x23];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -748,7 +748,8 @@ const TAG_CLASS = { "Big Noon Kickoff": "g-yellow", "College GameDay": "g-red",
                     "Buy Game": "g-grey" };
 function tagClass(t) { return TAG_CLASS[t] || ""; }
 
-const PLACE_TOO = ["Champions Classic", "CBS Sports Classic"];
+const PLACE_TOO = ["Champions Classic", "CBS Sports Classic",
+                   "Coast to Coast Challenge"];
 function chip(kind, text) {
   return '<span class="tag t-' + kind + '">' + esc(text) + "</span>";
 }
@@ -819,9 +820,9 @@ function rowHtml(g, browse) {
     tags.push(chip("champ", g.champ + " " +
       (r.indexOf(" - ") > -1 ? r.split(" - ").pop() : "Championship")));
   } else if (g.event && !g.stage) {
-    // Champions Classic and CBS Sports Classic move every year, so their
-    // cards name the PLACE as well -- in the same chip, after a hyphen (his
-    // call 2026-12-18; it was a second blue chip from 2026-09-11, and a card
+    // The PLACE_TOO events move venue every year, so their cards name the
+    // PLACE as well -- in the same chip, after a hyphen (his call
+    // 2026-12-18; it was a second blue chip from 2026-09-11, and a card
     // never wants two of them side by side)
     const evPlace = PLACE_TOO.some(e => sameName(e, g.event))
       ? (g.offsite || (g.neutral && g.city) || null) : null;

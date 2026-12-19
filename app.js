@@ -748,7 +748,8 @@ const TAG_CLASS = { "Big Noon Kickoff": "g-yellow", "College GameDay": "g-red",
                     "Buy Game": "g-grey" };
 function tagClass(t) { return TAG_CLASS[t] || ""; }
 
-const PLACE_TOO = ["Champions Classic", "CBS Sports Classic"];
+const PLACE_TOO = ["Champions Classic", "CBS Sports Classic",
+                   "Coast to Coast Challenge"];
 function chip(kind, text) {
   return '<span class="tag t-' + kind + '">' + esc(text) + "</span>";
 }
@@ -819,9 +820,9 @@ function rowHtml(g, browse) {
     tags.push(chip("champ", g.champ + " " +
       (r.indexOf(" - ") > -1 ? r.split(" - ").pop() : "Championship")));
   } else if (g.event && !g.stage) {
-    // Champions Classic and CBS Sports Classic move every year, so their
-    // cards name the PLACE as well -- in the same chip, after a hyphen (his
-    // call 2026-12-18; it was a second blue chip from 2026-09-11, and a card
+    // The PLACE_TOO events move venue every year, so their cards name the
+    // PLACE as well -- in the same chip, after a hyphen (his call
+    // 2026-12-18; it was a second blue chip from 2026-09-11, and a card
     // never wants two of them side by side)
     const evPlace = PLACE_TOO.some(e => sameName(e, g.event))
       ? (g.offsite || (g.neutral && g.city) || null) : null;
