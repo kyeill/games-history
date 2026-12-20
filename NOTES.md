@@ -1597,15 +1597,45 @@ basketball chip, 2026-09-11). `event-overrides.json` now forces the city for
 PK80, Phil Knight Invitational and Legacy, the Basketball Hall of Fame London
 Showcase, Milwaukee Hoops Showdown, Orlando Classic, Legends of Basketball
 Showcase, Las Vegas Clash, Holiday Hoopsgiving, Hall of Fame Tip-Off and the
-CBS Sports Thanksgiving Classic. Champions Classic and CBS Sports Classic keep
-their name AND add the place as a second chip (`PLACE_TOO` in app.js), since
-both move every year. The New York / Los Angeles / Chicago arena rule has one
-exception, `rules.CITY_NOT_VENUE`: Credit Union 1 Arena reads Chicago. A
-game with an event forced to the city still shows the ARENA when that city is
-one of those three metros -- the Thanksgiving Classic reads United Center.
+CBS Sports Thanksgiving Classic. Champions Classic, CBS Sports Classic and
+the Coast to Coast Challenge keep their name AND name the place after a
+hyphen in the SAME chip (`PLACE_TOO` in app.js), since all three move every
+year. It was a SECOND blue chip until 2026-12-18, when he ruled that a card
+never wants two of those side by side; the Coast to Coast Challenge joined
+the list the same day, for 12/13/26 USC-Texas Tech in Fort Worth. The New
+York / Los Angeles / Chicago arena rule has one exception,
+`rules.CITY_NOT_VENUE`: Credit Union 1 Arena reads Chicago. A game with an
+event forced to the city still shows the ARENA when that city is one of those
+three metros -- the Thanksgiving Classic reads United Center.
 Detroit joined those metros (his call 2026-09-11), so Little Caesars Arena
-and Ford Field show by name, and Uncasville reads "Connecticut"
-(`rules.CITY_OVERRIDES`) -- nobody knows where Mohegan Sun Arena is by town.
+and Ford Field show by name, and Uncasville reads "Mohegan Sun"
+(`rules.CITY_OVERRIDES`) -- nobody knows where that arena is by town. It read
+"Connecticut" until 2026-11-09, when he asked for the building instead.
+
+**NOTHING ELSE JOINS `PLACE_TOO`** (his call 2026-12-20). Every event in the
+archive was checked season by season for a venue that moves, and only one more
+genuinely wandered: the NIT Tip-Off, which reads New York (2012), Madison
+Square Garden (2013) and Brooklyn (2018) -- 6 cards, nothing since, and the
+first two are the same building under two labels. Two others moved exactly
+once, each for a reason: Maui went to Honolulu in 2023 after the Lahaina fire,
+and the Jimmy V Classic to Indianapolis in 2020. Adding either would print a
+place on some 20 cards that already carry it in the event's own name so that
+one card reads right, so he left all three alone. The rest are fixed to one
+place -- Crossroads and Indy (Indianapolis), the Great Lakes Invitational
+(Detroit), Fort Myers, the Legends Classic (Brooklyn), the Hall of Fame Tip-Off
+(Mohegan Sun), Players Era (Las Vegas), the Jumpman (Charlotte). DO NOT
+re-propose this list.
+
+**ONE SPELLING FOR THE BAHAMAS** (his call 2026-12-20). The Battle 4 Atlantis
+read "Nassau" in nine seasons and "Bahamas" in three (2015, 2019, 2023) -- the
+same island under two labels. ESPN carries `Nassau` as the city and `Bahamas`
+as the state on every one of those games; the three odd seasons came from nine
+hand-written `"city": "Bahamas"` entries in game-overrides.json, now dropped so
+ESPN's own value comes through. NOTHING VISIBLE CHANGED, and that was expected:
+all nine are Michigan cards, every one carries a round (Quarters, Consolation),
+so `mteCard` is false and the place is never lifted into the header -- header
+and chip both show the event alone. The fix is for the DATA, so the place
+reads one way the day something does print it.
 
 **Rank 99 means unranked**, not 99th. `curatedRank.current` is 99 for everyone
 outside the poll, and the ranks are the poll on the day of the game.
