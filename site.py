@@ -6,8 +6,8 @@ harvest.py writes, so the page calls nothing at run time but tags.json.
 
 His hand tags live in tags.json IN THE REPO. The app only READS it: the tag
 sheet and the GitHub write-back behind it came out on 2026-09-14, so git is
-the only way that file changes now. REPO and TAGS_PATH below are what the
-write-back used and nothing reads them any more.
+the only way that file changes now. The REPO and TAGS_PATH settings the
+write-back needed went with it on 2026-12-20, unused since.
 
 The daily build (.github/workflows/daily.yml) runs harvest, colors and this
 file twice a day and commits docs/ back.
@@ -20,15 +20,9 @@ import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "output")
-# GitHub Pages serves this folder directly from the default branch, so the
-# project needs no Actions workflow at all -- there is no daily build.
+# GitHub Pages serves this folder directly from the default branch, which is
+# why the daily build's last step is a commit of docs/ rather than a deploy.
 SITE = os.path.join(HERE, "docs")
-
-REPO = "kyeill/games-history"      # where tags.json is committed
-# The page fetches "tags.json" relative to itself (= docs/tags.json once
-# Pages serves docs/ as the site root), so the API path must match or a save
-# would write a file the app never reads.
-TAGS_PATH = "docs/tags.json"
 
 # The manual tags tags.json carries: DETAILS shown on a row, deliberately not
 # filter options (his call 2026-09-09). "Big Noon Kickoff" is FOX's pregame
