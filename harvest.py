@@ -4147,6 +4147,10 @@ def harvest():
     try:
         for gid, entry in json.load(open(os.path.join(HERE, "docs", "tags.json"),
                                          encoding="utf-8")).items():
+            # A key can carry a SPORT ("NHL:290418005") where ESPN's old
+            # date-based ids collide across sports -- see tagKey in app.js.
+            # Only the id matters here, and these series tags are college.
+            gid = gid.rsplit(":", 1)[-1]
             if set(entry.get("tags") or []) & {"Home & Home", "Neutral & Neutral",
                                                "Home & Neutral"}:
                 series_ids.add(gid)
@@ -4906,7 +4910,10 @@ def harvest():
     tagged = set()
     tpath = os.path.join(HERE, "docs", "tags.json")
     if os.path.exists(tpath):
-        tagged = set(json.load(open(tpath, encoding="utf-8")))
+        # a key can carry a sport (see tagKey in app.js); the id is the part
+        # that names the game
+        tagged = {k.rsplit(":", 1)[-1]
+                  for k in json.load(open(tpath, encoding="utf-8"))}
     seen, merged = {}, 0
     deduped = []
     for g in keep:

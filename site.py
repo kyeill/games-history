@@ -1,14 +1,16 @@
 """Build the Games History app into docs/, which GitHub Pages serves.
 
-A static GitHub Pages PWA. Three tabs: the two rule-driven collections Kyle
-defined (TV slots, big games) and a Browse mode that queries ESPN live so any
-game can be pulled in by hand -- ESPN sends
-`Access-Control-Allow-Origin: *`, so the browser can call it directly and the
-site never has to ship all ~35,000 games.
+A static GitHub Pages PWA. Four tabs -- Michigan, College, Rivals and Detroit
+-- each with its own views; the games ride along in docs/games.json, which
+harvest.py writes, so the page calls nothing at run time but tags.json.
 
-Tags live in tags.json IN THE REPO, which the page writes back to through
-GitHub's REST API (also CORS-open for PUT with an Authorization header). So a
-tag added on the phone is a commit, and every device sees it.
+His hand tags live in tags.json IN THE REPO. The app only READS it: the tag
+sheet and the GitHub write-back behind it came out on 2026-09-14, so git is
+the only way that file changes now. REPO and TAGS_PATH below are what the
+write-back used and nothing reads them any more.
+
+The daily build (.github/workflows/daily.yml) runs harvest, colors and this
+file twice a day and commits docs/ back.
 """
 import json
 import os

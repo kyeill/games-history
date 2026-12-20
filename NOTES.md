@@ -562,6 +562,36 @@ control that does nothing is worse than no control.
 ONLY there, folded back in by `visible()`. GIT IS NOW THE ONLY WAY IT CHANGES.
 `STARTER_TAGS` in site.py is documentation of what it holds, nothing more.
 
+**ESPN'S OLD GAME IDS ARE ONLY UNIQUE WITHIN A SPORT** (found and fixed
+2026-12-20). Before about 2013 ESPN numbered a game by its DATE -- 290418005
+is the fifth game of 18 April 2009 -- and it restarted that count for each
+sport. So the Pistons' playoff game that day and the Red Wings' playoff game
+that day carry the SAME id, and tags.json is keyed by id: one entry reached
+BOTH cards, and `hide` on either would have taken both out of the Detroit tab.
+That is the only cross-sport collision in the archive today.
+
+The fix is `tagKey(g)` in app.js. A key grows a sport ONLY where an id is
+genuinely shared across sports -- `NHL:290418005`, `NBA:290418005`. THE OTHER
+ELEVEN REPEATED IDS MUST NOT BE TOUCHED: each is one game on two cards (a
+Pistons game on the Pistons and Cavaliers tabs, a Michigan or Cornell hockey
+game on its team tab and in the college views) and they share their state on
+purpose. The set is computed from games.json at load (`crossSportIds`), so a
+second collision needs no code.
+
+Two things to know before editing the file by hand. A BARE key for a colliding
+id now reaches NEITHER card -- it has to name a sport -- and the app logs a
+console warning saying so, because a key that silently does nothing is the
+worse failure. And the pro cards do not render hand tags at all, so a tag on a
+Detroit game shows nowhere; `hide` and `add` do work there, through
+`visible()`. All 174 keys in the file are college games and none of them is a
+colliding id, so nothing needed migrating -- verified card by card: 174 tagged
+cards before the change and the same 174 after, with no game reading
+differently.
+
+harvest.py reads tags.json twice, both times as a set of ids (the series tags
+that reach Rivals, and the tagged id that wins ESPN's duplicate-event merge).
+Both now strip a `SPORT:` prefix before testing, so either key form works.
+
 ## The Google Sheet
 
 **COLUMNS ARE READ BY NAME, and a missing one is simply blank.** `load_sheet`

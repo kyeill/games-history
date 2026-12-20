@@ -181,8 +181,37 @@ function esc(s) {
 
 /* ---------- tag state --------------------------------------------------- */
 // tags.json as it stands -- there is no local overlay any more (2026-09-14)
-function eff(id) { return TAGS[id] || {}; }
-function myTags(id) { return eff(id).tags || []; }
+
+/* ESPN'S OLD IDS ARE ONLY UNIQUE WITHIN A SPORT (2026-12-20). Before about
+   2013 it numbered a game by the DATE -- 290418005 is the fifth game of 18
+   April 2009 -- and it restarted that count for each sport, so the Pistons'
+   playoff game that day and the Red Wings' playoff game that day carry the
+   SAME id. tags.json is keyed by id, so a single entry would have tagged,
+   hidden or archived BOTH of those cards at once -- `hide` on either would
+   have taken both out of the Detroit tab.
+   Every OTHER id this archive repeats is one game on two cards -- a Pistons
+   game on two team tabs, a Michigan hockey game on its own tab and in the
+   college views -- and those MUST keep sharing their state. So the key grows
+   a sport ONLY where an id is genuinely shared ACROSS sports, which makes it
+   "NHL:290418005" and "NBA:290418005". The set is worked out from the data
+   rather than typed, so a second collision needs no code. Nothing in
+   tags.json carries a key in that form today: the one collision in the
+   archive has no tags, so all 174 keys there still read a game. */
+let CROSS_SPORT_IDS = new Set();
+function crossSportIds(games) {
+  const sportOf = new Map(), out = new Set();
+  games.forEach(g => {
+    const seen = sportOf.get(g.id);
+    if (seen === undefined) sportOf.set(g.id, g.sport);
+    else if (seen !== g.sport) out.add(g.id);
+  });
+  return out;
+}
+function tagKey(g) {
+  return CROSS_SPORT_IDS.has(g.id) ? g.sport + ":" + g.id : g.id;
+}
+function eff(g) { return TAGS[tagKey(g)] || {}; }
+function myTags(g) { return eff(g).tags || []; }
 const SHOW_TAGS = ["Big Noon Kickoff", "College GameDay"];
 // HIS LOCATIONS TAB IS THE ONLY SOURCE for the two shows (his call
 // 2026-09-13). tags.json still holds the old hand-seeded copies, but they are
@@ -194,10 +223,10 @@ function showsOf(g) {
   return SHOW_TAGS.filter(t => out.indexOf(t) > -1);
 }
 function plainTags(g) {
-  return myTags(g.id).filter(t => SHOW_TAGS.indexOf(t) < 0);
+  return myTags(g).filter(t => SHOW_TAGS.indexOf(t) < 0);
 }
-function isHidden(id) { return !!eff(id).hide; }
-function isAdded(id) { return !!eff(id).add; }
+function isHidden(g) { return !!eff(g).hide; }
+function isAdded(g) { return !!eff(g).add; }
 
 /* ---------- rendering --------------------------------------------------- */
 function fmtDate(d) {
@@ -842,7 +871,7 @@ function rowHtml(g, browse) {
   plainTags(g).forEach(t => tags.push(chip("mine " + tagClass(t), t)));
   // overtime underlines the winning score rather than adding a chip
 
-  const inArch = GAMES.some(x => x.id === g.id) || isAdded(g.id);
+  const inArch = GAMES.some(x => x.id === g.id) || isAdded(g);
   const mark = browse && inArch ? ' <span class="inarch">IN ARCHIVE</span>' : "";
   // Header: football reads "WEEK 1", with the window after a pipe when there
   // is one. Basketball reads the window, or the day of the week when there is
@@ -1621,7 +1650,7 @@ function michCard(g, p) {
   // GameDay, anything else, his Big Ten note -- with Michigan's rank box held
   // to the right, under the score. The two long show tags carry a short form
   // for trimMichChips.
-  const mine = myTags(g.id);
+  const mine = myTags(g);
   const SERIES_FAMILY = ["Home & Home", "Neutral & Neutral", "Home & Neutral",
                          "Annual", "Buy Game"];
   // shortened only when the row would otherwise wrap (his call 2026-09-13),
@@ -2357,7 +2386,7 @@ function rivalsAllows(g) {
   if (g.rivals) return true;
   if (!g.rival_loss) return false;
   const series = ["Home & Home", "Neutral & Neutral", "Home & Neutral"];
-  return myTags(g.id).some(t => series.indexOf(t) > -1);
+  return myTags(g).some(t => series.indexOf(t) > -1);
 }
 
 /* KEY GAMES (his call 2026-09-20) is wider than its categories: a Marquee
@@ -2812,7 +2841,7 @@ function highlightOf(g, kind) {
     // the series the card itself shows: his hand tag wins over the derived one
     const FAMILY = ["Home & Home", "Neutral & Neutral", "Home & Neutral"];
     // (a weekend home-and-away is no longer a series at all -- see harvest)
-    const hand = myTags(g.id).filter(t => FAMILY.indexOf(t) > -1);
+    const hand = myTags(g).filter(t => FAMILY.indexOf(t) > -1);
     const notreDame = g.teams.some(t => t.id === "87");
     // (Combined leaves out hockey's series -- his call 2026-09-18)
     const series = !notreDame && !(combined && g.sport === "CHK") &&
@@ -3122,11 +3151,15 @@ function tvShows(g) {
             || g.showcase || g.kickoff || g.standin);
 }
 function visible() {
-  let list = GAMES.filter(g => !isHidden(g.id));
-  // games added by hand live only in tags.json, so fold them back in
-  Object.keys(TAGS).forEach(id => {
-    const e = eff(id);
-    if (e.add && e.game && !list.some(g => g.id === id)) list.push(e.game);
+  let list = GAMES.filter(g => !isHidden(g));
+  // Games added by hand live only in tags.json, so fold them back in. The KEY
+  // can carry a sport (see tagKey), so what the archive is checked against is
+  // the game the entry holds, not the key itself.
+  Object.values(TAGS).forEach(e => {
+    if (!e.add || !e.game) return;
+    const have = list.some(g => g.id === e.game.id &&
+      (!e.game.sport || g.sport === e.game.sport));
+    if (!have) list.push(e.game);
   });
   if (SPORT_OF[TAB]) list = list.filter(g => g.sport === SPORT_OF[TAB]);
   // A championship game shows on TV Windows even with no broadcast window --
@@ -4353,6 +4386,8 @@ async function init() {
     fetch("colors.json" + v).then(x => x.json()).catch(() => ({})),
     fetch("crests.json" + v).then(x => x.json()).catch(() => ({}))]);
   GAMES = r[0].games; TEAMS = r[0].teams; COLORS = r[1]; CRESTS = r[2];
+  // which ids two SPORTS share, so their tag keys carry one (see tagKey)
+  CROSS_SPORT_IDS = crossSportIds(GAMES);
   ORDER = r[0].order || {};
   SEASONS = r[0].seasons || [];
   HEADER_TINT = r[0].header_tint || {};
@@ -4375,6 +4410,11 @@ async function init() {
     const t = await fetch("tags.json?" + Date.now(), { cache: "no-store" });
     if (t.ok) TAGS = await t.json();
   } catch (e) { }
+  // A key that is a BARE cross-sport id reaches no card at all -- it has to
+  // say which sport (see tagKey) -- so say so rather than let it look applied.
+  Object.keys(TAGS).filter(k => CROSS_SPORT_IDS.has(k)).forEach(k =>
+    console.warn("tags.json: " + k + " is used by two sports; the key needs " +
+      "one of them, e.g. NHL:" + k));
 
   draw();
 

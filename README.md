@@ -603,17 +603,20 @@ derives it by counting each home team's venues per season and flagging any it
 used at most twice. See NOTES for why that is an absolute cutoff and not a
 percentage.
 
-**Tagging.** Tap any game for a sheet with the tag chips, a free-text box for
-new tags, a note field, and an add/remove-from-archive toggle. Changes save to
-the device immediately and batch into the sync bar.
+**His own tags.** `docs/tags.json` holds the tags he put on games by hand --
+174 of them, all on college football and basketball games, and the file is
+never rebuilt. The app READS it and nothing more: the tag sheet the page used
+to carry, and the GitHub write-back behind it, came out on 2026-09-14, so git
+is now the only way that file changes. `seed_series.py` writes the series and
+Buy Game tags into it; everything else is typed.
 
-**Sync.** `docs/tags.json` lives in the repo and the page writes it back
-through GitHub's REST API, which is also CORS-open for `PUT` with an
-`Authorization` header. So a tag added on the phone becomes a commit and every
-device sees it. A save re-reads the current file first and merges, so two
-devices don't clobber each other. The token is a fine-grained PAT scoped to
-Contents:write on this repo alone, stored in the browser and pasted once per
-device.
+Each entry is keyed by the ESPN game id -- except where two SPORTS share one
+id, which ESPN's pre-2013 date-based numbering allows: `290418005` is a 2009
+Pistons playoff game AND a 2009 Red Wings playoff game. Those keys carry the
+sport, `NHL:290418005`, so one entry can no longer reach both cards; a bare
+key for such an id reaches neither and says so in the console. Every id the
+archive repeats WITHIN a sport is one game on two cards and keeps sharing its
+state, which is why the sport is added only across sports. See NOTES.
 
 ## Colours (`colors.py`)
 
@@ -687,7 +690,7 @@ current season and the upcoming week rather than the whole archive.
 | `data/sheet-cache/` | the last good read of each Google Sheet tab, row by row, so he can keep rows collapsed (`--resnap` rewrites it) |
 | `data/kickoff.json` | the date, time and networks each game was SCHEDULED for, before any delay |
 | `data/` (the rest) | what harvest works out once and keeps: champions, conference maps, final ranks, USCHO, pro seeds and places |
-| `docs/tags.json` | **the shared state the app writes.** Never rebuilt |
+| `docs/tags.json` | **his hand tags, read-only to the app.** Never rebuilt; keyed by game id, or `SPORT:id` where two sports share one |
 | `cache/` | raw ESPN responses (gitignored, ~600 MB) |
 | `output/` | harvest's own output (gitignored) -- **re-harvest before building locally** |
 | `NOTES.md` | every trap that already cost a debugging pass. Read it first |
