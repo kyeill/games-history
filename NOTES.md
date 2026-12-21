@@ -2192,6 +2192,14 @@ a late kickoff shifts the Eastern date. Of 73 Big Noon rows, 63 matched and the
 travelled to Thursday-night openers, 3:30 and 4pm kickoffs, an ESPN 10pm game
 and the Mountain West Championship. A useful cross-check on the window rules.
 
+**Superseded 2026-09-13: `seed_tags.py` and `show_games()` are gone.** The
+three paragraphs above are history. Which games a show broadcast from now
+comes from his Locations tab (`load_locations()`), matched a day either side
+through `harvest.norm()` -- the name flattener lifted out of the retired
+script, still routed through `rules.display_name`. The `show` flag that admits
+a game to TV Windows is held to the archive era; older show games get the chip
+only. The show tags seed_tags.py had written were removed from tags.json.
+
 **ESPN can answer a whole week with NOTHING, and the cache believed it.**
 Basketball is fetched a week at a time from 1 November. For the opening week
 of 2023-24, 2024-25 and 2025-26 ESPN returned zero events -- 213, 289 and 360
