@@ -647,6 +647,10 @@ announced since. **The evening build is for the networks**: ESPN names a
 football kickoff and its channel about twelve days out, usually on a Sunday
 night or Monday -- exactly when the morning build has just run.
 
+cron-job.org starts both builds, at 6:05am and 6:05pm Eastern (Kyle's own jobs,
+"Games History" and "Games History PM"). GitHub's own schedule, below, is the
+backup.
+
 GitHub schedules in UTC only, so each build is ASKED FOR at several hours and
 the job decides which run is the one. The rule is "the first run of the New
 York day at or after 6am (or 6pm) that has not already built" -- not "the
