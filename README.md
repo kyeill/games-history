@@ -172,9 +172,16 @@ ABC/CBS/FOX.
 ## The app (`docs/`)
 
 A static GitHub Pages PWA, installable, dark only, Sports Daily's visual
-language throughout — `#16161a` ground, `#1e1e23` cards, `--rank` blue `#8fb0d8`
-for rankings, Source Sans 3, and `logos.py`'s measured crest variants. One
-column on a phone, **two from 900px**.
+language throughout: his Deep Winter palette, the Charcoal theme (his call
+2026-12-29) — `#121414` ground, `#1c1f20` cards, `--rank` blue `#6ab4e3` for
+rankings, yellow `#f8ee58` for the selected tab and upsets, Google Sans with
+Roboto Slab for the title, and `logos.py`'s measured crest variants. One column on a
+phone, **two from 900px**.
+
+The icon is a rewind arrow around a football, maize on Michigan blue (his pick of
+two). `art/icon.svg` is the drawing and the six PNGs beside it are what the build
+copies out; nothing here can draw them again, so a new drawing means exporting
+all six.
 
 **Tabs are WHOSE GAMES THEY ARE**, and a second row under them picks the
 view. The shape settled on 2026-10-20, after the original sport tabs (College
@@ -382,7 +389,8 @@ scheduling agreement makes those return trips a rotation, not a series.
 
 **Rankings change colour** (his call 2026-09-11), on every tab. On an upset --
 a ranked team beaten by an unranked or worse-ranked one -- both rankings turn
-the orange Sports Daily uses for an upset in progress (#e0834f). On any game
+the yellow Sports Daily uses for an upset in progress (#f8ee58; orange until
+2026-12-29, his call, over an aqua that sat too close to the usual blue). On any game
 Michigan lost, or Ohio State, Michigan State or Notre Dame won, they turn grey
 instead, even when it was also an upset. Every other game keeps the usual
 blue. In the CFP and the NCAA Tournament a ranking reads "NO. 3" rather than
@@ -682,6 +690,7 @@ current season and the upcoming week rather than the whole archive.
 | `harvest.py` | ESPN + his Google Sheet -> `output/games.json` |
 | `site.py` | builds `docs/` -- HTML, CSS, icons, manifest, service worker |
 | `app.js` | the whole client app; `site.py` fills its `__PLACEHOLDERS__` |
+| `art/` | the app icon: `icon.svg` and the PNGs `site.py` copies into `docs/` |
 | `colors.py` | row-wash colour per team (`--write` refreshes new teams) |
 | `logos.py` | ported from sports-daily; measures both crest variants |
 | `seed_series.py` | Home & Home / Neutral & Neutral / Annual / Buy Game tags |

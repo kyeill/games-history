@@ -1997,8 +1997,24 @@ build timestamp and navigations are `no-store` — the same fix standings needed
 
 **An explicit `<link rel="icon">` is required.** The manifest covers only the
 *installed* icon; without the link the browser asks for `/favicon.ico`, 404s,
-and the tab shows a blank globe. `purpose: "any maskable"` is what makes the
-installed icon crop to the launcher's own shape.
+and the tab shows a blank globe. The `maskable` entries are what make the
+installed icon crop to the launcher's own shape. Three rules since 2026-12-29:
+`any` and `maskable` are separate entries, never `"any maskable"` on one; the
+tab icon is its own file (`favicon-32.png`), because sharing one with the
+manifest stopped Android shaping the Sports Daily icon; and the files shown
+uncropped have rounded corners (his call: circles or rounded corners, never
+pointy squares) while `maskable-*` and `icon-180` stay full squares for the phone
+to crop.
+
+**The daily build does not commit the icons.** Its `git add` list names the docs
+files it owns and the PNGs are not among them, so a new icon has to be committed
+in `docs/` by hand along with `art/`.
+
+**Google Sans's digits run wider than Source Sans 3's did, and its default 1 is
+much narrower than its 0** (hence `tabular-nums` on `body`), so the sizes in
+`site.CSS` were cut by about 8% for numbers and 5% for names on 2026-12-29. The
+fixed columns (20px for a ranking, the score boxes in `ch`) were measured to
+still fit at 375, 412 and 1280px. Measure them again before raising a size.
 
 **`localStorage` can throw**, not just return null — a locked-down browser
 raises on the accessor itself. Every read and write is wrapped.

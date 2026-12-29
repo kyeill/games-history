@@ -4,23 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Games History</title>
-<meta name="theme-color" content="#16161a">
+<meta name="theme-color" content="#121414">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto+Slab:wght@700&display=swap">
 <style>
 :root{
-  --bg:#16161a; --card:#1e1e23; --ink:#ececea; --muted:#9a9a95;
-  --line:#2b2b31; --rank:#8fb0d8; --accent:#e0834f; --ok:#7fb98a;
+  --slab:"Roboto Slab",Rockwell,Georgia,serif;
+  --bg:#121414; --card:#1c1f20; --ink:#fffff7; --muted:#a3a9ab;
+  --line:#343839; --rank:#6ab4e3; --accent:#f8ee58; --ok:#7fb98a;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14.2px;line-height:1.53;
+  /* its default 1 is far narrower than its 0, so every figure is fixed-width */
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
   overscroll-behavior-y:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px}
 
@@ -28,8 +31,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
    otherwise flex computes the baseline off different boxes and the count
    rides low against the title. */
 header{display:flex;align-items:baseline;gap:9px;padding:18px 0 10px}
-h1{font-size:22px;margin:0;letter-spacing:-.2px;font-weight:700;line-height:1.2}
-.count{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;
+h1{font-family:var(--slab);font-size:20.8px;margin:0;letter-spacing:-.2px;font-weight:700;line-height:1.2}
+.count{color:var(--muted);font-size:12.8px;font-variant-numeric:tabular-nums;
   line-height:1.2}
 /* THE SEASON LINE STACKS ON A PHONE (his calls 2026-09-29, 2026-09-30): one
    part a line, the bars that separated them gone with the single line, and
@@ -56,14 +59,14 @@ h1{white-space:nowrap}
 .count .srole{opacity:.72}
 .spacer{flex:1}
 .iconbtn{background:none;border:1px solid var(--line);color:var(--muted);
-  border-radius:7px;padding:4px 9px;font:inherit;font-size:13px;cursor:pointer}
-.iconbtn:hover{color:var(--ink);border-color:#3b3b43}
+  border-radius:7px;padding:4px 9px;font:inherit;font-size:12.3px;cursor:pointer}
+.iconbtn:hover{color:var(--ink);border-color:#4a5052}
 .iconbtn:focus-visible{outline:2px solid var(--rank);outline-offset:2px}
 
 nav{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;gap:2px;
   border-bottom:1px solid var(--line);margin-bottom:10px}
 nav button{flex:1;background:none;border:0;border-bottom:2px solid transparent;
-  color:var(--muted);font:inherit;font-size:14.5px;font-weight:600;
+  color:var(--muted);font:inherit;font-size:13.7px;font-weight:600;
   padding:9px 4px;cursor:pointer}
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
@@ -73,12 +76,12 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .viewbar{display:inline-flex;gap:0;margin:0 0 12px;border:1px solid var(--line);
   border-radius:8px;overflow:hidden;background:var(--card)}
 .viewbar button{background:none;border:0;color:var(--muted);font:inherit;
-  font-size:13.5px;font-weight:600;padding:6px 16px;cursor:pointer}
-.viewbar button[aria-selected="true"]{background:#2e3a48;color:#cfe0f2}
+  font-size:12.8px;font-weight:600;padding:6px 16px;cursor:pointer}
+.viewbar button[aria-selected="true"]{background:#244798;color:#fffff7}
 /* five views on Detroit (2026-09-18): no name breaks in two, and on a phone
    the buttons tighten up so the row fits */
 .viewbar button{white-space:nowrap}
-@media (max-width:480px){.viewbar button{padding:6px 10px;font-size:13px}}
+@media (max-width:480px){.viewbar button{padding:6px 10px;font-size:12.3px}}
 /* ...and SEVEN on College (2026-10-15) do not fit on a phone however tight
    they are: 491px of buttons in a 410px window pushed the whole PAGE sideways,
    the bar being inline-flex with its overflow hidden. It wraps instead, which
@@ -92,16 +95,16 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .f{border:1px solid var(--line);background:var(--card);color:var(--muted);
-  border-radius:999px;padding:3px 11px;font:inherit;font-size:13px;
+  border-radius:999px;padding:3px 11px;font:inherit;font-size:12.3px;
   cursor:pointer;white-space:nowrap}
-.f[aria-pressed="true"]{background:#2e3a48;border-color:#3f5064;color:#cfe0f2}
+.f[aria-pressed="true"]{background:#244798;border-color:#244798;color:#fffff7}
 .f:focus-visible{outline:2px solid var(--rank);outline-offset:2px}
 .fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fsel{background:var(--card);border:1px solid var(--line);color:var(--ink);
-  border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;
+  border-radius:999px;padding:5px 10px;font:inherit;font-size:12.3px;
   max-width:210px;cursor:pointer}
 .fsel:focus-visible{outline:2px solid var(--rank);outline-offset:2px}
-.flabel{font-size:11px;text-transform:uppercase;letter-spacing:.07em;
+.flabel{font-size:10.4px;text-transform:uppercase;letter-spacing:.07em;
   color:var(--muted);font-weight:700;margin-right:2px}
 /* the quick-action group carries no label, so it must not keep the gap */
 .flabel:empty{margin-right:0}
@@ -137,9 +140,9 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    right, where it lines up with the network and time in the column below. */
 .sport{grid-area:sport;display:flex;align-items:baseline;
   justify-content:space-between;gap:10px;
-  font-size:13px;font-weight:400;letter-spacing:.05em;
+  font-size:12.3px;font-weight:400;letter-spacing:.015em;
   text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.hdate{flex:none;font-size:13px;font-weight:400;letter-spacing:0;
+.hdate{flex:none;font-size:12.3px;font-weight:400;letter-spacing:0;
   text-transform:none;color:var(--muted);font-variant-numeric:tabular-nums}
 /* the week takes the header's colour, tinted or plain -- no orange of its own
    (his call: an untinted header should read entirely plain) */
@@ -174,12 +177,12 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .crest{width:21px;height:21px;object-fit:contain;display:block}
 /* the ranking is CENTRED in its column (his call 2026-09-11), so a one-digit
    ranking sits under the middle of a two-digit one rather than hard right */
-.rk{color:var(--rank);font-size:12.5px;font-weight:600;
+.rk{color:var(--rank);font-size:11.4px;font-weight:600;
   font-variant-numeric:tabular-nums;text-align:center}
 .rk:not(:empty)::before{content:"#"}
 /* the ranking lines up on its VISUAL MIDDLE with the name (his call
    2026-09-11, after trying the shared baseline) -- .tl centres every cell */
-/* rankings: orange on an upset (Sports Daily's accent); grey when Michigan
+/* rankings: yellow on an upset (Sports Daily's accent); grey when Michigan
    lost or Ohio State / Michigan State / Notre Dame won */
 .row.rk-upset .rk{color:var(--accent)}
 .row.rk-grey .rk{color:var(--muted)}
@@ -191,12 +194,12 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    box is the width of the rank column it replaces, with the digits right
    aligned and the column itself dropped -- so both names on a card start
    together, and in the same place as on every non-postseason card. */
-.rkin{color:var(--rank);font-size:12.5px;font-weight:600;
+.rkin{color:var(--rank);font-size:11.4px;font-weight:600;
   font-variant-numeric:tabular-nums;
   display:inline-block;min-width:20px;text-align:right;margin-right:8px}
 .row.rk-no .rk{display:none}
 /* a conference-tournament card's poll ranking, after the name (2026-09-16) */
-.rkaft{margin-left:6px;font-size:12px;font-weight:400;color:var(--muted);
+.rkaft{margin-left:6px;font-size:11px;font-weight:400;color:var(--muted);
   /* its own box, so a struck-through name does not strike the ranking after
      it (his call 2026-09-18) */
   display:inline-block;text-decoration:none}
@@ -209,7 +212,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   text-align:inherit}
 .row.rk-upset .rkin{color:var(--accent)}
 .row.rk-grey .rkin{color:var(--muted)}
-.nm{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm{font-size:14.6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tl.won .nm{font-weight:600}
 /* a rival win carries no bold (his calls 2026-09-12, widened to every CFB and
    CBB view 2026-10-02) -- these views are a record of what was on, not a
@@ -224,8 +227,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* overtime: the winning score is underlined, instead of an OT chip */
 .row.ot .tl.won .sc{text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:2px}
-.tl:not(.won) .nm,.tl:not(.won) .sc{color:#a5a5a0}
-.sc{font-size:16px;font-variant-numeric:tabular-nums;font-weight:600;
+.tl:not(.won) .nm,.tl:not(.won) .sc{color:#a9afb0}
+.sc{font-size:14.6px;font-variant-numeric:tabular-nums;font-weight:600;
   min-width:30px;text-align:right}
 /* just the kickoff time now -- the network moved back to the bottom left */
 /* Network on the away team's line, time on the home team's. Same row count
@@ -236,11 +239,11 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .meta{grid-area:meta;padding-left:14px;border-left:1px solid var(--line);
   min-width:92px;align-self:stretch;display:grid;grid-template-rows:1fr 1fr;gap:3px}
 .mrow{display:flex;align-items:center;justify-content:flex-end;
-  font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+  font-size:12.3px;color:var(--ink);font-variant-numeric:tabular-nums}
 .tags{grid-area:tags;display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;
   align-items:center}
 .tags:empty{display:none}
-.tag{font-size:11.5px;border-radius:4px;padding:2px 7px;letter-spacing:.02em;
+.tag{font-size:10.9px;border-radius:4px;padding:2px 7px;letter-spacing:.02em;
   border:1px solid transparent;white-space:nowrap}
 /* TV window chips carry the network's own colour: FOX yellow, CBS a lighter
    blue, NBC grey, ABC a darker blue. Anything else (ESPN, Peacock) keeps the
@@ -248,7 +251,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .t-slot{background:#232f3a;border-color:#31414f;color:#a9c6dd}
 .t-slot.n-fox{background:#3a3218;border-color:#584a1d;color:#e8c766}
 .t-slot.n-cbs{background:#1b3340;border-color:#2b4d61;color:#8fc9e4}
-.t-slot.n-nbc{background:#2c2c31;border-color:#414147;color:#bcbcb7}
+.t-slot.n-nbc{background:#282c2d;border-color:#3d4244;color:#c3c8c9}
 .t-slot.n-abc{background:#1b2440;border-color:#2b3860;color:#93a9dc}
 .t-slot.n-espn{background:#3a1d1f;border-color:#5a2c2f;color:#e69a9a}
 /* conference championship / event name / neutral-site location -- BLUE,
@@ -257,8 +260,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .t-mine{background:#1f2e28;border-color:#2f4539;color:#9ecab0}
 .t-mine.g-yellow{background:#3a3218;border-color:#584a1d;color:#e8c766}
 .t-mine.g-red{background:#3a1d1f;border-color:#5a2c2f;color:#e69a9a}
-.t-mine.g-grey{background:#2c2c31;border-color:#414147;color:#bcbcb7}
-.t-grey{background:#2c2c31;border-color:#414147;color:#bcbcb7}
+.t-mine.g-grey{background:#282c2d;border-color:#3d4244;color:#c3c8c9}
+.t-grey{background:#282c2d;border-color:#3d4244;color:#c3c8c9}
 /* MICHIGAN view (trial, 2026-09-11): the header (TV details after a bar unless
    a window label fills it; stage cards put the day beside the date), one
    opponent line -- a colour stripe from the crest through the rating, then the
@@ -268,7 +271,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* the date is piped onto the end of the header rather than pinned to the right
    edge (his call 2026-09-11), so it takes the header style: same size, same
    colour, uppercase, same letter-spacing. Tabular figures stay. */
-.row.mich .hdate{text-transform:uppercase;letter-spacing:.05em;padding-right:0;
+.row.mich .hdate{text-transform:uppercase;letter-spacing:.015em;padding-right:0;
   color:inherit}
 .row.mich .mnum{text-transform:none}
 /* THE LIONS' header is a TV Windows header (his call 2026-09-18): the date
@@ -307,7 +310,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.mich .tl{grid-template-columns:minmax(0,1fr) auto;column-gap:6px;
   padding:0;margin-left:0;background:none}
 /* the stripe: crest, a rank column that holds exactly "NO. 16" (35.4px
-   measured in Source Sans 3), then the name and rating. It stops before the
+   measured in the old Source Sans 3), then the name and rating. It stops before the
    boxes (his call). */
 /* ONE HEIGHT, 26px, for the stripe and both boxes (his call 2026-09-11), so
    the score lines up with the highlight top and bottom. The stripe carries no
@@ -327,7 +330,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    2026-09-11): the rating, the seed, the rank */
 .row.mich .nm.mnm{display:flex;align-items:baseline;min-width:0}
 .row.mich .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.row.mich .mfin{flex:none;margin-left:6px;font-size:12px;font-weight:400;
+.row.mich .mfin{flex:none;margin-left:6px;font-size:11.3px;font-weight:400;
   color:var(--muted);font-style:normal}
 /* the score (jersey) and Michigan's rank (pants): one height, one type size;
    the accessories colour is the text (inline styles) */
@@ -337,7 +340,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    digit, so the widths hold whatever the numbers are. */
 .row.mich .sc.mbox,.row.mich .mrank{display:inline-flex;align-items:center;
   justify-content:center;box-sizing:border-box;height:26px;padding:0 8px;
-  border-radius:4px;font-size:14.5px;font-weight:400;
+  border-radius:4px;font-size:13.3px;font-weight:400;
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .row.mich .sc.mbox{min-width:calc(7.2ch + 16px)}
 /* THE LIONS' TWO SCORE BOXES (his call 2026-10-29): his team's figure and the
@@ -379,14 +382,14 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* the third row: his details at the left, Michigan's rank box at the right,
    under the score and the same width as it (his call 2026-09-11) */
 .row.mich .tags.mdets{display:grid;grid-template-columns:minmax(0,1fr) auto;
-  gap:6px;align-items:center;font-size:13px;font-weight:400;letter-spacing:.05em;
+  gap:6px;align-items:center;font-size:12.3px;font-weight:400;letter-spacing:.05em;
   text-transform:none;color:var(--muted);margin-top:5px}
 /* HE WAS THERE (his call 2026-09-13): a maize asterisk under the crest, on
    the third row, grey when Michigan lost. Absolutely placed so it cannot
    disturb the detail text or the rank box beside it. */
 .row.mich .tags.mdets{position:relative}
 .row.mich .mstar{position:absolute;left:0;top:50%;transform:translateY(-50%);
-  width:22px;text-align:center;color:#ffcb05;font-weight:700;font-size:16px;
+  width:22px;text-align:center;color:#ffcb05;font-weight:700;font-size:15.1px;
   line-height:1}
 .row.mich.dimmed .mstar{color:#8a8a92}
 /* a hockey series card: the team's own rank, under the opponent's rank column
@@ -396,7 +399,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    is what he saw on Cornell (his catch 2026-09-27); this lands them level. */
 .row.mich .mrk2{position:absolute;left:29px;top:50%;
   transform:translateY(calc(-50% + 0.3px));
-  width:20px;text-align:center;font-size:12.5px;font-weight:600;
+  width:20px;text-align:center;font-size:11.4px;font-weight:600;
   letter-spacing:normal;font-variant-numeric:tabular-nums;line-height:inherit}
 /* ...the SAME TYPE as the opponent's rank above it (12.5px, none of the
    footer's letter-spacing), on the footer's line height so the two share a
@@ -418,35 +421,35 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    three-across desktop row. One step above the card, so the row reads as three
    solid blocks and the bye is still the quietest of them. */
 .mgap{display:flex;align-items:center;justify-content:center;min-height:38px;
-  padding:6px 10px;background:#22222a;
+  padding:6px 10px;background:#25292a;
   border:1px solid var(--line);border-radius:9px;color:var(--ink);
-  font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+  font-size:12.3px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
 /* ...and its TEXT wears its tournament's colour, the border left alone (his
-   call 2026-09-14). NCAA blue manages only 2.5:1 on #22222a, so that one is
+   call 2026-09-14). NCAA blue manages only 2.5:1 on #25292a, so that one is
    lightened until it reads; the other two clear 4:1 as they are. */
 .mgap.g-b1g{color:#0088ce}
 .mgap.g-ncaa{color:#4d9ae0}
 .mgap.g-cfp{color:#c28c19}
-.row.mich .mm .nm{font-size:12.5px;color:var(--muted);font-style:normal}
+.row.mich .mm .nm{font-size:11.8px;color:var(--muted);font-style:normal}
 .row.mdense .meta{grid-template-rows:1fr;min-width:0}
 /* Dense: network over time, small, inside one team line -- side by side they
    took 40px from the opponent name on a phone */
-.t-uni{background:#2c2c31;border-color:#414147;color:#d6d6d1}
+.t-uni{background:#282c2d;border-color:#3d4244;color:#d6d6d1}
 .t-uni i{display:inline-block;width:9px;height:9px;border-radius:2px;
   margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px #55555c}
 
-.empty{color:var(--muted);text-align:center;padding:44px 10px;font-size:14.5px}
+.empty{color:var(--muted);text-align:center;padding:44px 10px;font-size:13.7px}
 .daterow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
 .daterow input{background:var(--card);border:1px solid var(--line);
-  color:var(--ink);border-radius:7px;padding:5px 9px;font:inherit;font-size:14px}
+  color:var(--ink);border-radius:7px;padding:5px 9px;font:inherit;font-size:13.2px}
 .daterow input:focus-visible{outline:2px solid var(--rank);outline-offset:1px}
-.go{background:#2e3a48;border:1px solid #3f5064;color:#cfe0f2;border-radius:7px;
-  padding:5px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.inarch{color:var(--ok);font-size:11.5px;font-weight:700;letter-spacing:.05em}
+.go{background:#244798;border:1px solid #244798;color:#fffff7;border-radius:7px;
+  padding:5px 14px;font:inherit;font-size:13.2px;font-weight:600;cursor:pointer}
+.inarch{color:var(--ok);font-size:10.9px;font-weight:700;letter-spacing:.05em}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:30;
   background:#2b3a2e;border:1px solid #3d5442;color:#c8e6cf;padding:8px 16px;
-  border-radius:8px;font-size:14px;display:none}
+  border-radius:8px;font-size:13.2px;display:none}
 .toast.on{display:block}
 .toast.bad{background:#3a2a28;border-color:#54413d;color:#e6cdc8}
 
@@ -455,8 +458,10 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
      stacking it would lose the away/home alignment that is the point of it */
   .row{column-gap:10px}
   .meta{min-width:78px;padding-left:10px}
-  h1{font-size:20px}
+  h1{font-size:18.9px}
 }
+/* the narrowest phones only: keeps the long names whole */
+@media (max-width:400px){.nm{letter-spacing:-.015em}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -484,6 +489,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261229-110849"></script>
+<script src="app.js?v=20261229-153442"></script>
 </body>
 </html>
