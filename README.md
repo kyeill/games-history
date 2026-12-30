@@ -181,7 +181,11 @@ exception to the palette (his call 2026-12-29): Michigan's official maize
 phone, **two from 900px**.
 
 The icon is a rewind arrow around a football, maize on Michigan blue (his pick of
-two). `art/icon.svg` is the drawing and the six PNGs beside it are what the build
+two). Redrawn 2026-12-29 because the first one felt too cute beside his Material
+icons: it is now Google's own Material Symbols shapes (Sharp, weight 500), the
+arrow from `settings_backup_restore` and the ball from `sports_football`, with
+the ball's stripes cut wider so they show at small sizes. The furthest mark is
+0.395 from the centre, inside Android's 0.40. `art/icon.svg` is the drawing and the six PNGs beside it are what the build
 copies out; nothing here can draw them again, so a new drawing means exporting
 all six.
 
