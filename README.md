@@ -174,8 +174,10 @@ ABC/CBS/FOX.
 A static GitHub Pages PWA, installable, dark only, Sports Daily's visual
 language throughout: his Deep Winter palette, the Charcoal theme (his call
 2026-12-29) — `#121414` ground, `#1c1f20` cards, `--rank` blue `#6ab4e3` for
-rankings, yellow `#f8ee58` for the selected tab and upsets, Google Sans with
-Roboto Slab for the title, and `logos.py`'s measured crest variants. One column on a
+rankings, yellow `#f8ee58` for upsets, Google Sans with
+Roboto Slab for the title, and `logos.py`'s measured crest variants. The selected tab is the one
+exception to the palette (his call 2026-12-29): Michigan's official maize
+`#ffcb05` for the bar and blue `#00274c` for the view button. One column on a
 phone, **two from 900px**.
 
 The icon is a rewind arrow around a football, maize on Michigan blue (his pick of

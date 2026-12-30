@@ -16,6 +16,9 @@
   --slab:"Roboto Slab",Rockwell,Georgia,serif;
   --bg:#121414; --card:#1c1f20; --ink:#fffff7; --muted:#a3a9ab;
   --line:#343839; --rank:#6ab4e3; --accent:#f8ee58; --ok:#7fb98a;
+  /* Michigan's official maize and blue, for the TABS only: a deliberate
+     exception to the Deep Winter palette (his call 2026-12-29) */
+  --maize:#ffcb05; --mblue:#00274c;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -68,7 +71,7 @@ nav{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;gap:2px;
 nav button{flex:1;background:none;border:0;border-bottom:2px solid transparent;
   color:var(--muted);font:inherit;font-size:13.7px;font-weight:600;
   padding:9px 4px;cursor:pointer}
-nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--maize)}
 nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 /* the two populations within a sport -- a segmented control, not more tabs,
@@ -77,7 +80,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   border-radius:8px;overflow:hidden;background:var(--card)}
 .viewbar button{background:none;border:0;color:var(--muted);font:inherit;
   font-size:12.8px;font-weight:600;padding:6px 16px;cursor:pointer}
-.viewbar button[aria-selected="true"]{background:#244798;color:#fffff7}
+.viewbar button[aria-selected="true"]{background:var(--mblue);color:#fffff7}
 /* five views on Detroit (2026-09-18): no name breaks in two, and on a phone
    the buttons tighten up so the row fits */
 .viewbar button{white-space:nowrap}
@@ -489,6 +492,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261229-231016"></script>
+<script src="app.js?v=20261229-194059"></script>
 </body>
 </html>
