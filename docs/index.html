@@ -130,7 +130,10 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   grid-template-columns:1fr auto;
   /* meta occupies ONLY the teams row, so its two rows can be made to match
      the two team lines exactly. Spanning the header row too put it 64px out. */
-  grid-template-areas:"sport sport" "teams meta" "tags tags";
+  /* ...and the teams row is really TWO tracks, one per team line, which
+     .teams and .meta both borrow (subgrid). A name that wraps makes its own
+     line taller, and the network or time beside it follows (2026-12-31). */
+  grid-template-areas:"sport sport" "teams meta" "teams meta" "tags tags";
   /* align-content:start is what makes the meta column line up. A card is
      stretched to the height of the tallest card beside it, and the default
      align-content:stretch spreads that slack across ALL THREE tracks -- so
@@ -149,8 +152,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   text-transform:none;color:var(--muted);font-variant-numeric:tabular-nums}
 /* the week takes the header's colour, tinted or plain -- no orange of its own
    (his call: an untinted header should read entirely plain) */
-.teams{grid-area:teams;display:flex;flex-direction:column;gap:3px}
-.tl{display:grid;grid-template-columns:22px 20px 1fr auto;align-items:center;
+.teams{grid-area:teams;display:grid;grid-template-rows:subgrid;row-gap:3px}
+.tl{display:grid;grid-template-columns:22px 20px minmax(0,1fr) auto;align-items:center;
   gap:8px;padding:2px 6px 2px 7px;margin-left:-7px;border-radius:5px}
 .tl.won{background:var(--winwash)}
 /* a Rivals loss that matters fills the whole card (his call 2026-09-17) */
@@ -215,7 +218,10 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   text-align:inherit}
 .row.rk-upset .rkin{color:var(--accent)}
 .row.rk-grey .rkin{color:var(--muted)}
-.nm{font-size:14.6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* A NAME TOO LONG FOR ITS LINE WRAPS, and is never cut (his call 2026-12-31):
+   Google Sans runs wider than the old font, and SOUTHERN CALIFORNIA lost its
+   last letters on his phone. */
+.nm{font-size:14.6px;line-height:1.53;min-width:0;overflow-wrap:break-word}
 .tl.won .nm{font-weight:600}
 /* a rival win carries no bold (his calls 2026-09-12, widened to every CFB and
    CBB view 2026-10-02) -- these views are a record of what was on, not a
@@ -240,7 +246,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    home line. The date is NOT here -- it sits in the header row above, which is
    the only way it can align with the header. */
 .meta{grid-area:meta;padding-left:14px;border-left:1px solid var(--line);
-  min-width:92px;align-self:stretch;display:grid;grid-template-rows:1fr 1fr;gap:3px}
+  min-width:92px;align-self:stretch;display:grid;grid-template-rows:subgrid;row-gap:3px}
 .mrow{display:flex;align-items:center;justify-content:flex-end;
   font-size:12.3px;color:var(--ink);font-variant-numeric:tabular-nums}
 .tags{grid-area:tags;display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;
@@ -325,14 +331,15 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    has no baseline, so it keeps to the centre. */
 .row.mich .mstripe{display:grid;grid-template-columns:22px 20px minmax(0,1fr);
   column-gap:7px;align-items:baseline;align-content:center;min-width:0;
-  height:26px;padding:0 6px 0 7px;margin-left:-7px;border-radius:5px}
+  min-height:26px;padding:0 6px 0 7px;margin-left:-7px;border-radius:5px}
 .row.mich .mstripe .crest{align-self:center}
 .row.mich .tl.won .mstripe{background:var(--winwash)}
-/* name then rating: the name shortens first, the rating stays whole */
+/* name then rating: the name wraps first, the rating stays whole. The stripe
+   grows with a wrapped name; the score box keeps its 26px, centred on it. */
 /* every piece of the team line centres against the name (his call
    2026-09-11): the rating, the seed, the rank */
 .row.mich .nm.mnm{display:flex;align-items:baseline;min-width:0}
-.row.mich .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.row.mich .mn{min-width:0}
 .row.mich .mfin{flex:none;margin-left:6px;font-size:11.3px;font-weight:400;
   color:var(--muted);font-style:normal}
 /* the score (jersey) and Michigan's rank (pants): one height, one type size;
@@ -492,6 +499,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261230-231057"></script>
+<script src="app.js?v=20261231-022328"></script>
 </body>
 </html>

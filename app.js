@@ -2108,11 +2108,14 @@ function trimStageHeads() {
 
 function trimMichChips() {
   // SWEET SIXTEEN and ELITE EIGHT after an opponent's name shorten to S16 and
-  // E8 only when the name would otherwise be cut (his call 2026-09-18)
+  // E8 only when the name would otherwise not fit (his call 2026-09-18). A long
+  // name WRAPS now, so that is a second line rather than a cut (2026-12-31)
   document.querySelectorAll(".row.mich .mfin[data-short]").forEach(f => {
     if (f.dataset.full) f.textContent = f.dataset.full;
     const nm = f.parentElement && f.parentElement.querySelector(".mn");
-    if (nm && nm.scrollWidth > nm.clientWidth + 1) {
+    if (!nm) return;
+    const lh = parseFloat(getComputedStyle(nm).lineHeight) || 22;
+    if (nm.getBoundingClientRect().height > lh * 1.5) {
       f.dataset.full = f.textContent;
       f.textContent = f.dataset.short;
     }

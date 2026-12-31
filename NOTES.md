@@ -2016,6 +2016,17 @@ much narrower than its 0** (hence `tabular-nums` on `body`), so the sizes in
 fixed columns (20px for a ranking, the score boxes in `ch`) were measured to
 still fit at 375, 412 and 1280px. Measure them again before raising a size.
 
+**A TEAM NAME WRAPS, it is never cut** (his call 2026-12-31). The names were on
+one line with an ellipsis, and Google Sans is wide enough that SOUTHERN
+CALIFORNIA lost its end at 410px, though only when it WON (bold). Every name on
+every view was measured: at 410px the others were Southern Methodist, Virginia
+Commonwealth, Michigan State and Minnesota Duluth on one Michigan card each, and
+three Boston University cards on Cornell hockey, all with a finish or rating
+beside the name. Two things hang off it: `.teams` and `.meta` share the card's
+two row tracks through SUBGRID, so the network and time stay level with a team
+line that has grown; and the S16/E8 trim now tests the name's HEIGHT, since
+nothing overflows any more.
+
 **`localStorage` can throw**, not just return null — a locked-down browser
 raises on the accessor itself. Every read and write is wrapped.
 
