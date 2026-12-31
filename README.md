@@ -522,6 +522,9 @@ final outranks the `border` column in `michigan.csv`.
 with the opponent's colour where the Sheet's **Shade** column says so, and only
 on a win. Every other win is the same colour as a fade.)
 
+Every border, solid or dashed, is 3px and drawn inward, so a framed card is the
+same size as a plain one.
+
 **A coloured border flags a result he wants to see: Michigan won, or a rival
 lost.** A full maize box was tried first and was too loud, so the frame carries
 the flag and the winner's line keeps its own colour. A Michigan win is maize; a

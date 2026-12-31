@@ -181,18 +181,21 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.rwash .tl.won{background:transparent}
 /* A coloured border marks a result he wants to see: Michigan won (maize), or a
    rival lost (the colour of whoever beat them). A full maize box was too loud,
-   so the winner's line keeps its own wash and only the frame carries the flag.
+   so the winner's line keeps its own colour and only the frame carries the flag.
+   THREE PIXELS, ON EVERY BORDER (his pick 2026-12-30): one pixel vanished once
+   cards were filled with real team colours. It is an OUTLINE drawn inward, so a
+   framed card is the same size as its neighbour and nothing inside it moves.
    Both colours are computed per row in app.js -- do NOT hardcode maize here,
    which is exactly the bug that made every border look like a Michigan win. */
-.row.celebrate{border-color:var(--celeb,#ffcb05);
-  box-shadow:0 0 0 1px var(--celebring,#ffcb0544)}
+.row.celebrate{border-color:transparent;background-origin:border-box;
+  outline:3px solid var(--celeb,#ffcb05);outline-offset:-3px}
 .row.celebrate:hover{filter:brightness(1.12)}
 /* a Michigan loss on the other views: dashed, never mistaken for a grey
    winner. The Michigan view keeps a plain frame (his calls 2026-09-11) */
-.row.celebrate.mloss{border-style:dashed;box-shadow:none}
+.row.celebrate.mloss{outline-style:dashed}
 /* ...and on COMBINED a rival winning a conference title reads the same way
    (his call 2026-10-14). `mloss` cannot say it: Michigan is not in the game */
-.row.celebrate.dsh{border-style:dashed;box-shadow:none}
+.row.celebrate.dsh{outline-style:dashed}
 /* a rival won, or Michigan lost: both team lines go italic */
 /* a rival won, or Michigan lost: the WINNER's name is struck through -- no
    italics anywhere any more (his call 2026-09-11) */
@@ -446,7 +449,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    2026-09-23) */
 /* a preseason tournament LOSS: the grey frame goes dashed (his call
    2026-09-13), so a win and a loss in the same tournament read apart */
-.row.mich.predash{border-style:dashed}
+.row.mich.predash{outline-style:dashed}
 /* a bye / postseason tile: one card slot, slim on a phone. It carries a FILL
    (his call 2026-09-14) -- outlined alone it read as a hole punched in a
    three-across desktop row. One step above the card, so the row reads as three

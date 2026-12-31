@@ -1101,12 +1101,12 @@ function rowHtml(g, browse) {
     const c = /big ten/i.test(imx.border) ? "#0088ce"
       : brighten(teamColor(w || g.teams[0]), 130);
     flag = true;
-    ring = [c, c + "44"];
+    ring = c;
   }
   if (VIEW === "rivals") {
     const c = rivalsBorder(g);
     flag = !!c;
-    ring = c ? [c, c + "44"] : null;
+    ring = c;
   }
   const filled = !!((paint ? paint.fill
       : (VIEW === "rivals" && rivalsFill(g)) || keyFill(g) || marqueeFill(g))
@@ -1132,7 +1132,7 @@ function rowHtml(g, browse) {
     // a seeded game drops the rank column: the seed rides with the name
     ((seedOnly(g) || rankAfter(g)) ? " rk-no" : "") +
     '" data-id="' + g.id + '" style="' + (bg && filled ? colourVars(bg, true) : "") +
-    (ring ? "--celeb:" + ring[0] + ";--celebring:" + ring[1] : "") + '">' +
+    (ring ? "--celeb:" + ring : "") + '">' +
     // The header row: slot label left, DATE right. The date sits here rather
     // than in the meta column because this is the only way it lines up with
     // the header. No weekday -- his call 2026-09-10.
@@ -2086,7 +2086,7 @@ function michCard(g, p) {
   let ring = "";
   if (bc) {
     cls += " celebrate";
-    ring = ";--celeb:" + bc + ";--celebring:" + bc + "44";
+    ring = ";--celeb:" + bc;
   }
   // A TOURNAMENT HEADER WEARS ITS TOURNAMENT'S COLOUR (his call 2026-09-14),
   // the same three the championship rings and the divider tiles use. NCAA blue
@@ -2662,7 +2662,7 @@ function keyRing(g) {
      Combined carries the whole season ahead, so it meets one at once. */
   if (upcoming(g)) return null;
   const stage = keyStage(g);
-  if (stage) return [stage, stage + "44"];
+  if (stage) return stage;
   const m = michTeam(g);
   if (m) {
     const beat = g.teams.find(t => t.id !== MICHIGAN);
@@ -2692,8 +2692,8 @@ function keyRing(g) {
    grey when a rival won it -- the same "bad news" look a Michigan loss gets.
    The CFP keeps its gold (his call 2026-10-02); he did not ask for it to go,
    and it is the one colour that outranks a conference title. */
-const COMB_MAIZE = ["#ffcb05", "#ffcb0544"];
-const COMB_GREY = ["#7a7a82", "#7a7a8244"];
+const COMB_MAIZE = "#ffcb05";
+const COMB_GREY = "#7a7a82";
 function combPaint(g) {
   const none = { ring: null, fill: false, dash: false };
   if (upcoming(g)) return none;          // nobody has won it yet
@@ -2703,7 +2703,7 @@ function combPaint(g) {
   const rivalWon = g.teams.some(t => isRival(t) && t.win);
   const ofWinner = () => {
     const c = brighten(teamColor(winner), 130);
-    return [c, c + "44"];
+    return c;
   };
   // A SURVIVING RIVAL PAIR WEARS NO BORDER OF ITS OWN (2026-10-14): it is
   // here for the marquee window, and whoever won it is still a rival. One on
@@ -2721,8 +2721,8 @@ function combPaint(g) {
      games with Michigan or a losing rival in them were falling through to the
      ordinary rules. The NIT is deliberately NOT here, matching football, where
      "a bowl that is not a CFP game earns nothing extra". */
-  const natl = (g.stage || "").indexOf("CFP") === 0 ? ["#c28c19", "#c28c1944"]
-    : (g.stage || "").indexOf("NCAA Tournament") === 0 ? ["#0053b8", "#0053b844"]
+  const natl = (g.stage || "").indexOf("CFP") === 0 ? "#c28c19"
+    : (g.stage || "").indexOf("NCAA Tournament") === 0 ? "#0053b8"
     : null;
   if (natl && (m || g.teams.some(t => isRival(t) && !t.win))) {
     return { ring: natl, fill: true, dash: false };
@@ -3154,10 +3154,9 @@ function celebrateColor(g) {
   // reads Indiana red.
   const m = michTeam(g);
   if (m) {
-    return m.win ? ["#ffcb05", "#ffcb0544"] : ["#7a7a82", "#7a7a8244"];
+    return m.win ? "#ffcb05" : "#7a7a82";
   }
-  const solid = brighten(teamColor(g.teams.find(t => t.win)), 130);
-  return [solid, solid + "44"];
+  return brighten(teamColor(g.teams.find(t => t.win)), 130);
 }
 
 /* WHO LEADS A SHARED KICKOFF (his calls 2026-10-07). Two games at the same
