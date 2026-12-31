@@ -242,6 +242,21 @@ function bandColours(c) {
   if (c === "#0088ce") c = "#0076b3";
   return [c, contrast([255, 255, 255], hexRgb(c)) >= 4.5 ? "#ffffff" : "#111111"];
 }
+// the event a Michigan game belongs to, as a band colour; null for a plain one
+function eventColour(g) {
+  const st = g.stage || "";
+  return st.indexOf("CFP") === 0 || ny6Bowl(g) ? "#c28c19"
+    : st.indexOf("NCAA Tournament") === 0 ? "#005eb8"
+    : g.preseason || g.frame ? "#8a8a92" : null;
+}
+/* THE LINE under a smaller tournament win's header: their second colour, the
+   same one in the corner of a shaded card. White where that would not show on
+   the card -- Montana's grey on maroon, or black on a card that fades to dark. */
+function lineColour(t, filled) {
+  const c = secondColor(t) || ringColor(t), rgb = hexRgb(c);
+  return contrast(rgb, winFill(t)) < 2.1 || (!filled && contrast(rgb, PAGE) < 2)
+    ? RING_WHITE : c;
+}
 /* A ONE-TEAM CARD, coloured: `html` is michCard's, and every sport's branch of
    it comes through here. */
 function oppCard(g, html) {
@@ -2181,13 +2196,30 @@ function michCard(g, p) {
   // strip, and the border goes back to the opponent, so a school can wear yellow.
   // Wins only -- a loss keeps its dashed grey -- and no other tab: College and
   // the rest have their own rules.
+  // An EARLY-SEASON TOURNAMENT or NCAA win comes in two sizes, by whether he
+  // marked it "Opponent" (his call the same day):
+  //   not marked   a line under the header in their second colour, no border
+  //   marked       a grey or NCAA blue band, and the opponent's border
+  // A MAIZE win that is also one of those, or the CFP, splits its band 50/50
+  // between the two (the Alabama Rose Bowl is why).
+  const special = VIEW === "michigan" && bc &&
+    oppLine.indexOf('class="tl won"') > -1;
+  const event = special ? eventColour(g) : null;
+  const his = bword === "opponent";
+  const band = !special ? null : his ? (event && !bowlGame ? event : null)
+    : bc === "#8a8a92" ? null : bc;
   if (VIEW === "michigan") cls += " mv";
-  const band = VIEW === "michigan" && bc && bword !== "opponent" &&
-    oppLine.indexOf('class="tl won"') > -1 ? bandColours(bc) : null;
-  if (bc) {
-    cls += " celebrate" + (band ? " hb" : "");
-    ring = ";--celeb:" + (band ? ringColor(opp) + ";--band:" + band[0] +
-      ";--bandink:" + band[1] : bc);
+  if (special && !his && !band) {
+    cls += " ln";
+    ring = ";--lnc:" + lineColour(opp, bigWin);
+  } else if (bc) {
+    const ink = band && bandColours(band);
+    const two = band === "#ffcb05" && event ? bandColours(event) : null;
+    cls += " celebrate" + (band ? " hb" : "") + (two ? " hb2" : "");
+    ring = ";--celeb:" + (special ? ringColor(opp) : bc) +
+      (two ? ";--band:" + two[0] + ";--bandink:" + two[1] +
+        ";--band2:" + ink[0] + ";--bandink2:" + ink[1]
+      : band ? ";--band:" + ink[0] + ";--bandink:" + ink[1] : "");
   }
   // A TOURNAMENT HEADER WEARS ITS TOURNAMENT'S COLOUR (his call 2026-09-14),
   // the same three the championship rings and the divider tiles use. NCAA blue
@@ -2493,6 +2525,29 @@ function fitFades() {
     turn.forEach(([e, c]) => { e.dataset.fade = e.style.color; e.style.color = c; });
   });
 }
+/* A TWO-COLOUR HEADER changes its type between letters, never through one: the
+   change moves to the letter edge nearest SPLIT, where white and navy read
+   equally well on the blend (site.py's .hb2 draws both). Kept in px, not %, so
+   it stays on that edge if the card's width shifts before the next fit. */
+const SPLIT = .484;
+function fitSplits() {
+  const range = document.createRange();
+  document.querySelectorAll("#list .hb2 .sport").forEach(s => {
+    const R = s.getBoundingClientRect(), walk = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+    let best = SPLIT, off = 1;
+    while (walk.nextNode()) {
+      const n = walk.currentNode;
+      for (let i = 0; i < n.length; i++) {
+        range.setStart(n, i);
+        range.setEnd(n, i + 1);
+        const q = range.getBoundingClientRect(), at = (q.right - R.left) / R.width;
+        if (q.width && Math.abs(at - SPLIT) < off) { best = at; off = Math.abs(at - SPLIT); }
+      }
+    }
+    // text that stops short of the middle needs no change at all
+    s.style.setProperty("--sw", ((off < .03 ? best : SPLIT) * R.width).toFixed(1) + "px");
+  });
+}
 function fitCards() {
   // back to full size first, or the trims below would measure a tightened row
   document.querySelectorAll("#list .mdl[data-fit]").forEach(row => {
@@ -2502,6 +2557,7 @@ function fitCards() {
   if (teamView()) { trimMichChips(); fitFooters(); } else trimStageHeads();
   fitNames();
   fitFades();
+  fitSplits();
 }
 // the first draw can beat the web font, and is then measured in the wrong one
 if (document.fonts && document.fonts.addEventListener)

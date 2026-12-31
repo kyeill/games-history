@@ -1763,6 +1763,17 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   by card). Headers on the whole tab moved up 3px (4 "looks a little too high") so
   banded and plain cards line up. `bandColours` in app.js, `.hb` and `.mv` in site.py;
   `SPECIAL.michigan` is empty now, so the fallback border may be gold there.
+- **SMALLER TOURNAMENT WINS GET A LINE, BIGGER ONES A BAND** (his picks 2026-12-31).
+  The first build gave every grey-framed win a grey band AND the opponent's border,
+  so a First Round win outshone a Final Four one. Now an unmarked early-season or NCAA
+  win has only a line under its header, in the opponent's second colour (his idea; it
+  matches the card's corner), and one marked "Opponent" has a grey or NCAA blue band
+  plus the border. He passed on bands for both, and on dark and bright bands.
+- **A win that is special twice splits its band 50/50** (his call, for the Alabama
+  Rose Bowl): event colour first, fading to maize. Eight of them. The type switches
+  colour mid-header with `background-clip:text`, because no one colour reads on both
+  NCAA blue and maize; `fitSplits` puts the switch between letters. 3.6:1 is the lowest,
+  on one letter beside it.
 - **ESPN's second colour is often missing or wrong** (black for green-and-white
   Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.
 - He passed on brightening NCAA blue where the card is dark blue.

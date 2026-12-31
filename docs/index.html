@@ -303,6 +303,21 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   padding:7px var(--px) 3px;border-radius:8px 8px 0 0;
   background:var(--band)}
 .row.mich.hb .sport,.row.mich.hb .sport *{color:var(--bandink)!important}
+/* TWO COLOURS, HALF EACH, for a maize win that is also a CFP, NCAA or
+   early-season tournament game. The type changes colour where the band does, so
+   it is drawn as a second gradient clipped to the letters, at the point where
+   white and navy read equally well on the blend. A browser without that keeps the
+   event's band alone. fitSplits in app.js moves the change to a letter's edge. */
+@supports (background-clip:text) or (-webkit-background-clip:text){
+.row.mich.hb2 .sport{
+  background:linear-gradient(90deg,var(--bandink) var(--sw,48.4%),var(--bandink2) var(--sw,48.4%)),
+    linear-gradient(90deg,var(--band) 42%,var(--band2) 58%);
+  -webkit-background-clip:text,border-box;background-clip:text,border-box}
+.row.mich.hb2 .sport,.row.mich.hb2 .sport *{color:transparent!important}
+}
+/* the smaller tournament wins: a line where the band would end */
+.row.mich.ln .sport{margin:-10px calc(0px - var(--px)) 5px;
+  padding:7px var(--px) 1px;border-bottom:2px solid var(--lnc)}
 /* the date is piped onto the end of the header rather than pinned to the right
    edge (his call 2026-09-11), so it takes the header style: same size, same
    colour, uppercase, same letter-spacing. Tabular figures stay. */
@@ -526,6 +541,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261231-135627"></script>
+<script src="app.js?v=20261231-141422"></script>
 </body>
 </html>
