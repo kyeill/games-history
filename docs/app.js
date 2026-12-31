@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-082010";
+const BUILD = "20261231-091413";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -184,7 +184,9 @@ function secondColor(t) {
      it cannot be SEEN: black or navy on the dark page, or too near its own fill
        -> white (lifting their own colour made Chicago and Georgia pink).
    White too when the lifted colour would itself read as a special border or as
-   the grey of a loss. Every grey is one silver, clear of that grey. */
+   the grey of a loss. Every grey is one silver, clear of that grey.
+   ALL OF THAT IS THE FALLBACK since 2026-12-31, when he picked a border for every
+   opponent then showing one: COLORS.ring (BORDERS in colors.py) comes first. */
 const SPECIAL = { michigan: ["#ffcb05", "#0088ce", "#005eb8", "#c28c19"],
                   cornell: ["#4d9ae0", "#0f6a37"], detroit: [] };
 const SPECIAL_ELSE = ["#ffcb05", "#0088ce", "#0053b8", "#c28c19"];
@@ -207,6 +209,8 @@ function ringColor(t) {
   const zone = TOP === "detroit" ? "detroit" : VIEW;
   const own = viewColor(t).toLowerCase(), key = zone + t.id + own;
   if (RINGS[key]) return RINGS[key];
+  const his = COLORS.ring || {}, picked = his[zone + ":" + t.id] || his[t.id];
+  if (picked) return (RINGS[key] = "#" + picked);
   const special = (SPECIAL[zone] || SPECIAL_ELSE).map(hexRgb);
   const clash = c => special.some(s => apart(c, s) < 28);
   const fill = winFill(t), white = [255, 255, 255];

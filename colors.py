@@ -172,6 +172,168 @@ SECOND = {
     "nfl-33": "9e7c0c",  # Ravens, gold
 }
 
+# HIS BORDER FOR EVERY OPPONENT (his picks, 2026-12-31), made team by team on a
+# review page: every team whose border was showing that day. app.js's ringColor
+# takes these before its own rule, which still picks for everybody else. They are
+# his even where they break that rule -- black and navy he chose knowing they are
+# faint on the dark page. A key is a team id, or "view:id" for a team bordered
+# differently from tab to tab ("both" is the College view). Shipped as "ring" in
+# colors.json.
+BORDERS = {
+    "2": "f26522",     # Auburn
+    "8": "f4f5f0",     # Arkansas
+    "both:9": "b77187", # Arizona State, College
+    "cornell:9": "ffc627", # Arizona State, Cornell
+    "michigan:9": "b77187", # Arizona State, Michigan
+    "rivals:9": "b77187", # Arizona State, Rivals
+    "12": "003366",    # Arizona
+    "24": "f4f5f0",    # Stanford
+    "26": "93bad7",    # UCLA
+    "30": "000000",    # Southern California
+    "both:38": "cfb87c", # Colorado, College
+    "michigan:38": "000000", # Colorado, Michigan
+    "41": "d0d3d6",    # Connecticut
+    "43": "f4f5f0",    # Yale
+    "46": "a7a9ac",    # Georgetown
+    "52": "ceb888",    # Florida State
+    "57": "fa4616",    # Florida
+    "59": "b39051",    # Georgia Tech
+    "61": "2c2a29",    # Georgia
+    "66": "000000",    # Iowa State
+    "77": "f4f5f0",    # Northwestern
+    "84": "f4f5f0",    # Indiana
+    "michigan:87": "062340", # Notre Dame, Michigan
+    "96": "f4f5f0",    # Kentucky
+    "97": "f4f5f0",    # Louisville
+    "99": "896ea7",    # Louisiana State
+    "103": "dbcca6",   # Boston College
+    "104": "f4f5f0",   # Boston University
+    "108": "d0d3d6",   # Harvard
+    "111": "d0d3d6",   # Northeastern
+    "113": "f4f5f0",   # Massachusetts
+    "120": "000000",   # Maryland
+    "127": "f4f5f0",   # Michigan State
+    "cornell:128": "ffc425", # Northern Michigan, Cornell
+    "cornell:134": "ffb71b", # Minnesota Duluth, Cornell
+    "michigan:134": "ae6373", # Minnesota Duluth, Michigan
+    "rivals:134": "ae6373", # Minnesota Duluth, Rivals
+    "135": "a59d91",   # Minnesota
+    "142": "7b7b7b",   # Missouri
+    "145": "cf142b",   # Ole Miss
+    "150": "f4f5f0",   # Duke
+    "152": "f4f5f0",   # NC State
+    "153": "f4f5f0",   # North Carolina
+    "154": "c0b9aa",   # Wake Forest
+    "155": "000000",   # North Dakota
+    "158": "f4f5f0",   # Nebraska
+    "159": "f4f5f0",   # Dartmouth
+    "160": "d0d3d6",   # New Hampshire
+    "163": "000000",   # Princeton
+    "164": "000000",   # Rutgers
+    "183": "000e54",   # Syracuse
+    "193": "f4f5f0",   # Miami (OH)
+    "194": "a8adb4",   # Ohio State
+    "201": "f4f5f0",   # Oklahoma
+    "204": "000000",   # Oregon State
+    "213": "f4f5f0",   # Penn State
+    "221": "587ab9",   # Pittsburgh
+    "222": "13b5ea",   # Villanova
+    "228": "552d80",   # Clemson
+    "235": "d0d3d6",   # Memphis
+    "238": "cfae70",   # Vanderbilt
+    "239": "608275",   # Baylor
+    "245": "f4f5f0",   # Texas A&M
+    "248": "f4f5f0",   # Houston
+    "251": "f4f5f0",   # Texas
+    "254": "f4f5f0",   # Utah
+    "258": "f84c1e",   # Virginia
+    "259": "cf4520",   # Virginia Tech
+    "264": "e8d3a2",   # Washington
+    "269": "5e7e9e",   # Marquette
+    "275": "f4f5f0",   # Wisconsin
+    "311": "003263",   # Maine
+    "333": "f4f5f0",   # Alabama
+    "349": "000000",   # Army
+    "356": "13294b",   # Illinois
+    "2099": "dda50f",  # Canisius
+    "cornell:2137": "ffcd00", # Clarkson, Cornell
+    "2142": "f4f5f0",  # Colgate
+    "2144": "ffcd00",  # Colorado College
+    "2172": "a8996e",  # Denver
+    "cornell:2222": "ffd043", # Ferris State, Cornell
+    "michigan:2222": "d0d3d6", # Ferris State, Michigan
+    "2250": "6d7d91",  # Gonzaga
+    "both:2294": "7b7879", # Iowa, College
+    "michigan:2294": "231f20", # Iowa, Michigan
+    "rivals:2294": "7b7879", # Iowa, Rivals
+    "2305": "e8000d",  # Kansas
+    "2306": "f4f5f0",  # Kansas State
+    "2349": "cf1f2f",  # UMass Lowell
+    "2350": "d0d3d6",  # Loyola Chicago
+    "2390": "2e6f54",  # Miami
+    "2392": "c8bb85",  # Michigan Tech
+    "2483": "004d30",  # Oregon
+    "2507": "f4f5f0",  # Providence
+    "2509": "000000",  # Purdue
+    "cornell:2514": "e8c34a", # Quinnipiac, Cornell
+    "michigan:2514": "6d7b92", # Quinnipiac, Michigan
+    "rivals:2514": "6d7b92", # Quinnipiac, Rivals
+    "2528": "f4f5f0",  # Rensselaer
+    "2550": "d0d3d6",  # Seton Hall
+    "2567": "0033a1",  # Southern Methodist
+    "2594": "f4f5f0",  # St. Cloud State
+    "2599": "101010",  # St. John's
+    "2633": "f4f5f0",  # Tennessee
+    "2641": "000000",  # Texas Tech
+    "2711": "8d756b",  # Western Michigan
+    "2752": "727c8f",  # Xavier
+    "2779": "cc7c88",  # St. Lawrence
+    "2785": "000000",  # Union
+    "mlb-5": "002b5c", # Cleveland
+    "mlb-10": "d0d3d6", # NY Yankees
+    "mlb-11": "efb21e", # Oakland
+    "mlb-18": "002d62", # Houston
+    "nba-2": "f4f5f0", # Boston
+    "nba-4": "000000", # Chicago
+    "nba-5": "bc945c", # Cleveland
+    "nba-11": "0c2340", # Indiana
+    "nba-13": "fdb927", # LA Lakers
+    "nba-14": "f9a01b", # Miami
+    "nba-15": "eee1c6", # Milwaukee
+    "nba-17": "f4f5f0", # Brooklyn
+    "nba-19": "d0d3d6", # Orlando
+    "nba-20": "e01234", # Philadelphia
+    "nba-28": "000000", # Toronto
+    "nfl-3": "e64100", # Chicago
+    "nfl-6": "b0b7bc", # Dallas
+    "nfl-7": "0a2343", # Denver
+    "nfl-13": "000000", # Las Vegas
+    "nfl-14": "3861ac", # LA Rams
+    "nfl-16": "ffc62f", # Minnesota
+    "nfl-18": "000000", # New Orleans
+    "nfl-19": "c9243f", # NY Giants
+    "nfl-21": "a5acaf", # Philadelphia
+    "nfl-24": "ffc20e", # LA Chargers
+    "nfl-27": "65615d", # Tampa Bay
+    "nfl-33": "9e7c0c", # Baltimore
+    "nhl-3": "f1be48", # Calgary
+    "nhl-4": "000000", # Chicago
+    "nhl-7": "000000", # Carolina
+    "nhl-8": "f4f5f0", # LA Kings
+    "nhl-9": "000000", # Dallas
+    "nhl-15": "000000", # Philadelphia
+    "nhl-16": "000000", # Pittsburgh
+    "nhl-17": "0a64a7", # Colorado
+    "nhl-18": "000000", # San Jose
+    "nhl-19": "fdb71a", # St. Louis
+    "nhl-22": "008752", # Vancouver
+    "nhl-23": "0b1f41", # Washington
+    "nhl-24": "e2d6b5", # Phoenix
+    "nhl-25": "b9975b", # Anaheim
+    "nhl-27": "002d62", # Nashville
+    "nhl-29": "5f7b9c", # Columbus
+}
+
 NEAR_BLACK = 36      # luminance below this reads as black on a light wash
 FLAT = 26            # channel spread below this is a grey/black, not a hue
 
@@ -222,7 +384,7 @@ def build(verbose=True):
         out[tid] = hexc
         if why != "ESPN primary":
             notes.append((t["short"], hexc, why))
-    json.dump(dict(out, mich=MICH_VIEW, alt=SECOND), open(os.path.join(OUT, "colors.json"), "w",
+    json.dump(dict(out, mich=MICH_VIEW, alt=SECOND, ring=BORDERS), open(os.path.join(OUT, "colors.json"), "w",
                         encoding="utf-8"), separators=(",", ":"), sort_keys=True)
     if verbose:
         print("%d teams -> output/colors.json" % len(out))

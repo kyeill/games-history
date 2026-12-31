@@ -509,7 +509,7 @@ colouring the winner would celebrate a rival.
 (On the **Michigan view** a loss carries NO border at all -- his call
 2026-09-11. Only a border colour he gives in `michigan.csv` lights the frame
 there.)
-| a rival lost to anyone else | the winner's second colour | upright |
+| a rival lost to anyone else | the winner's border colour | upright |
 | two rivals played each other | none | *italic* |
 | a rival won | none | *italic* |
 | nobody's team | none | upright |
@@ -530,15 +530,18 @@ On a loss (every dashed border, and a solid one on a defeat) it is 1px.
 **A coloured border flags a result he wants to see: Michigan won, or a rival
 lost.** A full maize box was tried first and was too loud, so the frame carries
 the flag and the winner's line keeps its own colour. A Michigan win is maize; a
-rival losing takes **the second colour of whoever beat them** — Florida State
+rival losing takes **the border colour of whoever beat them** — Florida State
 over a rival reads gold. So an Oregon win over Ohio State is
 marked with Michigan nowhere near it (17 such games in CFB alone), and a
 Michigan loss is never flagged, including when a rival does it.
 
-`ringColor()` picks a team's border: its second colour (ESPN's alternate,
-corrected by `SECOND` in `colors.py`), or its own colour lifted if the second
+`ringColor()` picks a team's border. **He chose one himself for every opponent whose
+border was showing on 2026-12-31**: `BORDERS` in `colors.py`, a few of them different
+from tab to tab. Anybody else gets the rule: the second colour (ESPN's alternate,
+corrected by `SECOND` in `colors.py`), or their own colour lifted if the second
 would pass for one of that tab's special borders, or white if the second is too
-dark to see.
+dark to see. The corner of a shaded card is always the second colour, whatever the
+border is.
 
 **The row** heads with what the game WAS, not when it was. Football reads
 **`WEEK 1`**, or **`WEEK 1 | ABC PRIMETIME`** when the slot has a name — ESPN

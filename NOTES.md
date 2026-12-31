@@ -1739,6 +1739,13 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   second colour cannot be seen on a black page and becomes WHITE; lifting the
   team's own instead made Chicago, Carolina and Georgia pink. Over half of them
   come out white, mostly because white IS the second colour.
+- **HE THEN PICKED THE BORDER FOR EVERY OPPONENT SHOWING ONE** (2026-12-31, 148 of
+  them, 59 changed from the rule's choice), on a review page. They are `BORDERS` in
+  colors.py, shipped as "ring" in colors.json, and they beat the rule above, which is
+  now only for a team that had no border that day. Many are black or navy, which the
+  rule would have refused: he was shown each on the dark page and warned. Not to be
+  undone. A team bordered differently by tab has a "view:id" key (Arizona State is
+  gold on Cornell alone). The corner of a shaded card did not follow the picks.
 - **ESPN's second colour is often missing or wrong** (black for green-and-white
   Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.
 - He passed on brightening NCAA blue where the card is dark blue.
