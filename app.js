@@ -209,8 +209,10 @@ function apart(a, b) {
 }
 // A SECOND COLOUR OF WHITE MAKES NO BORDER (his call 2026-12-31): the team wears a
 // lighter shade of its own instead -- Oklahoma a brighter red. Lightened in OKLCH,
-// which keeps the hue and the strength; mixing in white turned the reds pink.
-function shadeOf(fill) {
+// which keeps the hue and the strength; mixing in white turned the reds pink. Where
+// that shade would pass for one of the tab's special borders (Duke's blue for the Big
+// Ten's), it goes on lightening until it does not.
+function shadeOf(fill, clash) {
   const lin = v => (v /= 255) <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
   const gam = v => 255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055);
   const [r, g, b] = fill.map(lin);
@@ -231,7 +233,7 @@ function shadeOf(fill) {
     let k = 1;
     while (k > 0 && at(L, k).some(v => v < -.0005 || v > 1.0005)) k -= .02;
     const c = at(L, k).map(v => Math.round(gam(Math.max(0, Math.min(1, v)))));
-    if (contrast(c, fill) >= 2.2 && contrast(c, PAGE) >= 3) return rgbHex(c);
+    if (contrast(c, fill) >= 2.2 && contrast(c, PAGE) >= 3 && !clash(c)) return rgbHex(c);
   }
   return RING_WHITE;
 }
@@ -248,10 +250,7 @@ function ringColor(t) {
   const pick = () => {
     if (second) {
       const c = hexRgb(second), lab = labOf(c);
-      if (apart(c, white) < 12) {
-        const own = shadeOf(fill);
-        return clash(hexRgb(own)) ? RING_WHITE : own;
-      }
+      if (apart(c, white) < 12) return shadeOf(fill, clash);
       if (lab[0] > 50 && Math.hypot(lab[1], lab[2]) < 9) return RING_SILVER;
       // a deep blue may need a touch of light to show; past a quarter it has
       // stopped being that colour (black never gets there)

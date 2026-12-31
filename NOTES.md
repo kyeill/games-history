@@ -1757,7 +1757,8 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 - **THEN TWO GROUPS OF THOSE PICKS WENT** (his calls later on 2026-12-31, before a full
   repick on the Opponent Colors page). WHITE borders on a team whose second colour is
   white, on every tab: `shadeOf` lightens the team's own colour in OKLCH until it is
-  2.2:1 on the card (mixing in white had turned reds pink). It took black off Maryland
+  2.2:1 on the card (mixing in white had turned reds pink), and further where it would
+  pass for a special border (Duke, Kentucky and Penn State on College). It took black off Maryland
   and Rutgers too. And the 15 GOLD ones he had overridden came back, Michigan tab only,
   since elsewhere gold beside maize would pass for a Michigan win. White stays where
   the second colour is not white (North Carolina, Providence, St. Cloud State). His
