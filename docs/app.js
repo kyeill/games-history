@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-141422";
+const BUILD = "20261231-141812";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -144,8 +144,10 @@ function colourVars(bg, filled, second) {
    State's) takes a hairline instead -- and one too close to the second colour,
    which the boxes at the right sit half on. */
 function inlineOn(html, bg, filled, second) {
-  html = html.replace(/style="color:(#[0-9a-f]{6})/gi,
-    (m, c) => 'style="color:' + fitText(c, bg));
+  // a MARQUEE game's window or network colour is printed exactly as it is (his
+  // call 2026-12-31), readable or not; only maize still turns it navy
+  html = html.replace(/style="color:(#[0-9a-f]{6})(;--mq:1)?/gi,
+    (m, c, mq) => mq && bg !== MAIZE ? m : 'style="color:' + fitText(c, bg));
   return !filled ? html : html.replace(/style="background:(#[0-9a-f]{6});/gi,
     (m, c) => {
       const box = hexRgb(c), own = contrast(box, bg) < 1.8;
@@ -1116,7 +1118,9 @@ function rowHtml(g, browse) {
   const bigTen = g.teams.some(t => t.conf === BIG_TEN[g.sport]);
   const headCol = (VIEW === "rivals" && stageColor(g)) || (bigTen ? winCol : null);
   const timeCol = winCol;
-  const col = c => (c ? ' style="color:' + c + '"' : "");
+  // marked so inlineOn leaves it alone
+  const mqCol = g.mq ? winCol : null;
+  const col = c => (c ? ' style="color:' + c + (c === mqCol ? ";--mq:1" : "") + '"' : "");
   const DAYS = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday",
                  Thu: "Thursday", Fri: "Friday", Sat: "Saturday",
                  Sun: "Sunday" };
@@ -1187,7 +1191,7 @@ function rowHtml(g, browse) {
       }
     }
     return oppCard(g, michCard(g, { tags: tags, when: when, lead: lead, tail: tail,
-                         headCol: one, netCol: one, timeCol: one }));
+                         headCol: one, netCol: one, timeCol: one, mqCol: mqCol }));
   }
   // A coloured BORDER flags a Michigan win or a rival loss. A full maize box
   // was too loud, so the winner's line keeps its own colour either way.
@@ -1438,7 +1442,7 @@ function michCard(g, p) {
   const fin = live ? ""
     : mx.finish ? mx.finish : mx.final ? (bowlFin ? "" : "#" + mx.final)
     : mx.rating ? (mx.rating === "DII" ? "DII" : mx.rating + "+") : "";
-  const col = c => (c ? ' style="color:' + c + '"' : "");
+  const col = c => (c ? ' style="color:' + c + (c === p.mqCol ? ";--mq:1" : "") + '"' : "");
   // HEADER (his calls 2026-09-11). The TV details follow a bar -- "[nc1] WEEK 1
   // | PEACOCK 12:00PM" -- unless a window label already fills the header. A
   // STAGE card drops its own bar and the word "Tournament", takes the TV

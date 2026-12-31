@@ -1774,6 +1774,11 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   colour mid-header with `background-clip:text`, because no one colour reads on both
   NCAA blue and maize; `fitSplits` puts the switch between letters. 3.6:1 is the lowest,
   on one letter beside it.
+- **MARQUEE HEADERS KEEP THEIR EXACT COLOUR** (his call 2026-12-31, "put the original
+  colors back for the Marquee games"). `fitText` had lifted CBS and NBC blue to
+  near-white on bright cards; an `mqCol` colour is now marked `--mq:1` and `inlineOn`
+  skips it. Some barely read (NBC blue on Oregon green 1.2:1): he was told. Maize
+  fills still turn it navy, and a header band still sets its own type colour.
 - **ESPN's second colour is often missing or wrong** (black for green-and-white
   Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.
 - He passed on brightening NCAA blue where the card is dark blue.
