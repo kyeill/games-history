@@ -75479,7 +75479,7 @@
 "name":"at Nashville",
 "attended":false,
 "case":"",
-"shade":true,
+"shade":false,
 "border":"",
 "note":"",
 "footer":"",
@@ -75494,8 +75494,7 @@
 "jersey":""
 },
 "flags":[
-"box",
-"shade"
+"box"
 ]
 }
 ],
@@ -75512,7 +75511,7 @@
 "attended":false,
 "case":"",
 "shade":true,
-"border":"Opponent",
+"border":"",
 "note":"",
 "footer":"",
 "box":{
@@ -75526,7 +75525,6 @@
 "jersey":""
 },
 "flags":[
-"border",
 "box",
 "shade"
 ]
@@ -75544,8 +75542,8 @@
 "name":"at Nashville",
 "attended":false,
 "case":"",
-"shade":false,
-"border":"",
+"shade":true,
+"border":"Opponent",
 "note":"",
 "footer":"",
 "box":{
@@ -75559,7 +75557,9 @@
 "jersey":""
 },
 "flags":[
-"box"
+"border",
+"box",
+"shade"
 ]
 }
 ],
@@ -76975,9 +76975,9 @@
 "row":{
 "name":"Dallas",
 "attended":false,
-"case":"UPPER",
-"shade":true,
-"border":"Opponent",
+"case":"",
+"shade":false,
+"border":"",
 "note":"",
 "footer":"",
 "box":{
@@ -76991,10 +76991,7 @@
 "jersey":""
 },
 "flags":[
-"border",
-"box",
-"case",
-"shade"
+"box"
 ]
 }
 ],
@@ -77009,9 +77006,9 @@
 "row":{
 "name":"at Dallas",
 "attended":false,
-"case":"",
-"shade":false,
-"border":"",
+"case":"UPPER",
+"shade":true,
+"border":"Opponent",
 "note":"",
 "footer":"",
 "box":{
@@ -77025,7 +77022,10 @@
 "jersey":""
 },
 "flags":[
-"box"
+"border",
+"box",
+"case",
+"shade"
 ]
 }
 ],
