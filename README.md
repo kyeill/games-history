@@ -445,7 +445,8 @@ home family, Big Noon, GameDay, anything else, his Big Ten note -- "Big Noon
 Kickoff" and "College GameDay" shorten to "Big Noon" and "GameDay" when the row
 would run onto a second line. A win fades across the card from the opponent's
 real colour; a win with the Sheet's Shade column set fills the whole card with
-it; a loss is muted. His details come from HIS GOOGLE SHEET, read by `harvest.py` -- one tab per
+it, running into the team's second colour at the bottom right; a loss is muted; a
+game not played yet colours the opponent's line alone. His details come from HIS GOOGLE SHEET, read by `harvest.py` -- one tab per
 team archive (`SHEET_TABS`: Michigan CFB / CBB / HKY, Cornell HKY / CBB,
 Lions, Tigers, Red Wings, Pistons, Cavaliers) plus the ratings, locations,
 results and seeds tabs. Per game it carries his emoji, border colour, caps
@@ -493,8 +494,8 @@ data lives in `data/`: `pro-seeds.json`, `pro-place.json`, `pro-champs.json`,
 team's line takes its REAL colour, fading out to the right (his calls
 2026-12-30; a lightened wash before that), and the loser's line stays plain.
 Kyle chose the line over the whole row, which turns a long list into a colour
-chart. A result that mattered fills the whole card. Michigan's own wins are solid
-maize with navy type. See "Colours" below.
+chart. A result that mattered fills the whole card, running into the winner's
+second colour at the bottom right. Michigan's own wins are maize with navy type. See "Colours" below.
 
 **Row borders and italics, in one table.** Michigan's presence decides first,
 and two rivals playing each other cancel out -- one of them had to win, so
@@ -520,7 +521,8 @@ final outranks the `border` column in `michigan.csv`.
 
 (On the one-team views -- **Michigan, Cornell, Detroit** -- the whole card fills
 with the opponent's colour where the Sheet's **Shade** column says so, and only
-on a win. Every other win is the same colour as a fade.)
+on a win. Every other win is the same colour as a fade, and a game not played yet
+is that fade on the opponent's line alone.)
 
 A border is 2px, drawn inward so a framed card is the same size as a plain one.
 On a loss (every dashed border, and a solid one on a defeat) it is 1px.
@@ -641,8 +643,8 @@ state, which is why the sport is added only across sports. See NOTES.
 
 | card | an ordinary win | a win that is filled |
 |---|---|---|
-| one team (Michigan, Cornell, Detroit) | the card fades from the opponent's colour | the whole card, solid |
-| two teams (College, Rivals) | the winner's line fades | the whole card, solid |
+| one team (Michigan, Cornell, Detroit) | the card fades from the opponent's colour, straight across, to the dark card | the whole card, into the second colour at the bottom right corner |
+| two teams (College, Rivals) | the winner's line fades | the same |
 
 Which games fill, frame or dash did not change. Three things keep it readable,
 all in `app.js`: `trueFill` darkens a colour only until white reads on it,
@@ -651,7 +653,11 @@ all in `app.js`: `trueFill` darkens a colour only until white reads on it,
 logo, falling back to the all-white one where the team's own would vanish; the
 daily build runs it for new teams, and a miss never fails the build.
 
-- **Michigan's wins are maize** with navy type, solid rather than faded.
+- **The corner of a filled card** (his call 2026-12-31) is a 150-degree fade in
+  `site.py` (`.row.rwash,.row.mich.mwash`), in the colour `secondColor()` gives.
+  `fitFades()` in `app.js` then starts it later on any card whose text would run
+  into it. A team with no second colour stays solid.
+- **Michigan's wins are maize** with navy type; an ordinary one does not fade.
 - **On the Michigan tab only**, Notre Dame and the black-and-gold schools (Iowa,
   Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`.
   Everywhere else those schools are grey, so yellow there means Michigan.

@@ -176,8 +176,13 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* restated on every coloured surface: inherited type keeps the BODY's white,
    and colourVars' navy never reaches it (found on Michigan's maize) */
 .tl.won,.row.rwash,.row.mwash,.row.wfade{color:var(--ink)}
-/* a Rivals loss that matters fills the whole card (his call 2026-09-17) */
-.row.rwash{background:var(--winwash)}
+/* a Rivals loss that matters fills the whole card (his call 2026-09-17), as
+   does a win he shades on a one-team card. It runs into the team's SECOND
+   colour at the bottom right (his call 2026-12-31): tilted, so the header stays
+   on the first, and so it is never taken for an ordinary win's straight fade.
+   fitFades in app.js reads this same angle and start, and moves the start */
+.row.rwash,.row.mich.mwash{background:linear-gradient(150deg,
+  var(--winwash) var(--from,68%),var(--second,var(--winwash)))}
 .row.rwash .tl.won{background:transparent}
 /* A coloured border marks a result he wants to see: Michigan won (maize), or a
    rival lost (the colour of whoever beat them). A full maize box was too loud,
@@ -360,6 +365,9 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   column-gap:7px;align-items:baseline;align-content:center;min-width:0;
   height:26px;padding:0 6px 0 7px;margin-left:-7px;border-radius:5px}
 .row.mich .mstripe .crest{align-self:center}
+/* a game not played yet: this line alone wears the colour (his call 2026-12-31) */
+.row.mich .tl.bar .mstripe{background:linear-gradient(90deg,var(--winwash) 30%,var(--card))}
+.row.mich .tl.bar.flat .mstripe{background:var(--winwash)}
 /* ...and on a one-team card the fade is the CARD's, header and footer with it */
 .row.mich.wfade{background:linear-gradient(90deg,var(--winwash) 12%,var(--card) 78%)}
 /* a win OVER Michigan (Cornell's) keeps its maize to the edge, for the navy */
@@ -413,8 +421,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    painted grey inline, so a game with no uniform cannot inherit maize */
 .row.mich .mrank{min-width:calc(7.2ch + 16px)}
 .row.mich.mich-cfb .mrank{min-width:calc(5.4ch + 16px)}
-/* a win he shaded in the Sheet: the whole card in the opponent's colour */
-.row.mich.mwash{background:var(--winwash)}
 /* the detail row reads like the header -- plain grey text, no chips (his call
    2026-09-11): finish, location, event, series, shows, his Big Ten note */
 /* the third row: his details at the left, Michigan's rank box at the right,

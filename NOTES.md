@@ -1706,6 +1706,20 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 `--winwash`) now means that colour. His calls inside it:
 
 - **Team logos, not all-white ones**, except where the team's own would vanish.
+- **A filled card runs into the team's SECOND colour** (his idea and call
+  2026-12-31), TILTED so it arrives from the bottom right corner. He took the tilt
+  over a straight fade once he saw both beside ordinary wins. Black second colours
+  (Iowa, Purdue) fade to black; he was offered solid and white and said black is
+  ok. Straight failed on the text: it left 194 of 1,041 filled cards with a line
+  that read badly, long headers over white worst of all.
+- **A game not played yet colours the opponent's LINE alone** on a one-team card
+  (his call 2026-12-31), like the stripe Michigan's upcoming games wear on
+  College. A whole card of colour looked like a win. Cornell hockey's stay plain:
+  only a win wears its band.
+- **He does not like the same thing written two ways** (2026-12-31), a kickoff
+  time white on one Michigan win and navy on the next. So `fitFades` moves the
+  FADE out of the way of the text, card by card, and recolours text only where
+  that is not enough (10 of 1,041 cards on a desktop, none on a phone).
 - **Michigan's wins are MAIZE** on College and Rivals, filled cards included
   (he saw navy cards with maize type and said "let's just go maize"). Solid,
   never faded: navy type needs maize behind all of it.
@@ -1743,6 +1757,10 @@ What it cost to get right:
   then run it with `--all`.
 - Checked by reading the contrast of every piece of text on a coloured card, all
   16 views over all years: nothing under 4.4:1. Run that again after a change.
+  A filled card's text has to be measured against the FADE under it, at both ends
+  of each piece, and at several widths (343, 384 and 570px): the corner reaches
+  further into a narrow card. After 2026-12-31 the lowest is 4.2:1, on eight
+  desktop cards. `FADE` in app.js and the gradient in site.py must agree.
 
 **The colours do not come from the shared `Colors` sheet tab**, which
 sports-daily and standings read (his instruction when this project started).
@@ -2653,7 +2671,7 @@ name. Michigan's rank became a navy-on-maize box at the far right of the
 uniform row (`.mrank`, margin-right 6px so it sits under the score, whose line
 carries 6px of right padding). The Dense / Compact switch is gone: with the
 rows fixed there was nothing left for it to move. A win he shades fills the
-whole card (`.mwash`).
+whole card (`.mwash`), into the second colour since 2026-12-31.
 Then the uniform moved INTO the score and rank boxes (jersey behind the
 score, pants behind Michigan's rank, accessories as the text), Michigan's
 rank moved beside the score, the TV details went into the header only when

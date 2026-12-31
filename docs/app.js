@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-111110";
+const BUILD = "20261231-082010";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -74,10 +74,13 @@ let SORT = defaultSort();
 
      ONE-TEAM CARD (Michigan, Cornell, Detroit)
        a win                        the colour, fading out to the right
-       a win he shaded in the Sheet the whole card, no fade
+       a win he shaded in the Sheet the whole card, ending in the team's SECOND
+                                    colour at the bottom right corner
+       a game not played yet        the opponent's line alone, as on a two-team
+                                    card: the whole card read as a win
      TWO-TEAM CARD (College, Rivals)
        a win                        the same fade, on the winner's line alone
-       a result that mattered       the whole card, no fade
+       a result that mattered       the whole card, into the second colour
 
    WHICH cards fill, frame or dash is untouched -- only the colour changed.
    Everything printed on a colour has to survive it, and three rules see to
@@ -128,8 +131,9 @@ function fitText(hex, bg) {
    card (or the line) they cascade to everything printed on it */
 const TEXT_VARS = { ink: "#fffff7", muted: "#a3a9ab", rank: "#6ab4e3",
                     accent: "#f8ee58", maize: "#ffcb05", loser: "#a9afb0" };
-function colourVars(bg, filled) {
-  return "--winwash:" + rgbHex(bg) + Object.keys(TEXT_VARS).map(k =>
+// `second` is a FULL card's far corner (secondColor), and only a full card's
+function colourVars(bg, filled, second) {
+  return "--winwash:" + rgbHex(bg) + (filled && second ? ";--second:" + second : "") + Object.keys(TEXT_VARS).map(k =>
     ";--" + k + ":" + fitText(TEXT_VARS[k], bg)).join("") +
     (filled ? ";--line:" + rgbHex(bg === MAIZE ? mixRgb(bg, hexRgb(NAVY), .3)
       : mixRgb(bg, [255, 255, 255], .16)) : "") + ";";
@@ -137,13 +141,18 @@ function colourVars(bg, filled) {
 /* ...and the colours written INLINE on a card -- a FOX header, a CFP gold --
    refitted the same way. A score or rank box carries its own background, so its
    type is left alone; on a full card one too close to the card (navy on Penn
-   State's) takes a hairline instead. */
-function inlineOn(html, bg, filled) {
+   State's) takes a hairline instead -- and one too close to the second colour,
+   which the boxes at the right sit half on. */
+function inlineOn(html, bg, filled, second) {
   html = html.replace(/style="color:(#[0-9a-f]{6})/gi,
     (m, c) => 'style="color:' + fitText(c, bg));
   return !filled ? html : html.replace(/style="background:(#[0-9a-f]{6});/gi,
-    (m, c) => contrast(hexRgb(c), bg) >= 1.8 ? m
-      : m + "box-shadow:inset 0 0 0 1px " + (bg === MAIZE ? NAVY : "#ffffff59") + ";");
+    (m, c) => {
+      const box = hexRgb(c), own = contrast(box, bg) < 1.8;
+      if (!own && !(second && contrast(box, hexRgb(second)) < 1.8)) return m;
+      return m + "box-shadow:inset 0 0 0 1px " + (own && bg === MAIZE ? NAVY
+        : lumOf(box) > .4 ? "#00000059" : "#ffffff59") + ";";
+    });
 }
 /* THE MICHIGAN VIEW'S OWN COLOURS (COLORS.mich, written by colors.py): Notre
    Dame's antique gold (his call 2026-09-16) and the black-and-gold schools in
@@ -154,6 +163,16 @@ function viewColor(t) {
 }
 function winFill(t) {
   return t.id === MICHIGAN ? MAIZE : trueFill(viewColor(t));
+}
+/* A TEAM'S SECOND COLOUR: ESPN's alternate (or colors.py's correction of it),
+   or its PRIMARY for a team drawn in the alternate already. Null when it has
+   none that differs. Borders and the corner of a full card both start here. */
+function secondColor(t) {
+  const T = TEAMS[t.id] || {}, own = hexRgb("#" + viewColor(t).toLowerCase());
+  const h = [(COLORS.alt || {})[t.id] || T.alt, T.color]
+    .map(h => (h || "").toLowerCase())
+    .find(h => HEX6.test(h) && apart(hexRgb("#" + h), own) > 25);
+  return h ? "#" + h : null;
 }
 /* A BORDER WEARS THE TEAM'S SECOND COLOUR (his call 2026-12-30): in its own
    colour a frame disappeared into a card already filled with it. One team, one
@@ -191,13 +210,10 @@ function ringColor(t) {
   const special = (SPECIAL[zone] || SPECIAL_ELSE).map(hexRgb);
   const clash = c => special.some(s => apart(c, s) < 28);
   const fill = winFill(t), white = [255, 255, 255];
-  // ESPN's alternate, or its PRIMARY for a team drawn in the alternate already
-  const T = TEAMS[t.id] || {};
-  const second = [(COLORS.alt || {})[t.id] || T.alt, T.color].map(h => (h || "").toLowerCase())
-    .find(h => HEX6.test(h) && apart(hexRgb("#" + h), hexRgb("#" + own)) > 25);
+  const second = secondColor(t);
   const pick = () => {
     if (second) {
-      const c = hexRgb("#" + second), lab = labOf(c);
+      const c = hexRgb(second), lab = labOf(c);
       if (apart(c, white) < 12) return RING_WHITE;
       if (lab[0] > 50 && Math.hypot(lab[1], lab[2]) < 9) return RING_SILVER;
       // a deep blue may need a touch of light to show; past a quarter it has
@@ -222,10 +238,18 @@ function oppCard(g, html) {
   if (!filled && html.indexOf('<div class="tl won"') < 0) return html;
   const opp = g.teams.find(t => t.id !== (g.focus || focusId()));
   const bg = winFill(opp);
-  html = inlineOn(html, bg, filled)
+  // NOT PLAYED YET (his call 2026-12-31): the opponent's line wears the colour
+  // and nothing else, so it is not mistaken for a win. The header and footer
+  // are on the dark card then and keep their own colours exactly.
+  if (!filled && upcoming(g))
+    return html.replace(/(<img class="crest"[^>]*? src=")[^"]*/, (m, a) => a + winCrest(opp))
+      .replace('<div class="tl won"', '<div class="tl won bar' + (bg === MAIZE ? " flat" : "") +
+        '" style="' + colourVars(bg) + '"');
+  const second = filled ? secondColor(opp) : null;
+  html = inlineOn(html, bg, filled, second)
     .replace(/(<img class="crest"[^>]*? src=")[^"]*/, (m, a) => a + winCrest(opp));
   return html.replace('<div class="row', '<div class="row' + (filled ? "" : bg === MAIZE ? " wfade flat" : " wfade"))
-    .replace('style="', 'style="' + colourVars(bg, filled));
+    .replace('style="', 'style="' + colourVars(bg, filled, second));
 }
 /* THE CONFERENCE FILTER (his call 2026-09-24). Each view lists the
    conferences he cares about, in his order, under a bar at the foot of the
@@ -1174,6 +1198,7 @@ function rowHtml(g, browse) {
   // the winner's colour, under its own line or under the whole card
   const bg = win && (win.win || michAhead(g)) ? winFill(win) : null;
   const on = bg && { bg: bg, filled: filled };
+  const second = bg && filled ? secondColor(win) : null;
   const html = '<div class="row' + (flag ? " celebrate" : "") +
     (dimmed(g) ? " dimmed" : "") + (struck(g) ? " struck" : "") +
     (flatWin(g) ? " flatwin" : "") + (g.ot ? " ot" : "") +
@@ -1191,7 +1216,7 @@ function rowHtml(g, browse) {
     (dimmed(g) ? " rk-grey" : isUpset(g) ? " rk-upset" : "") +
     // a seeded game drops the rank column: the seed rides with the name
     ((seedOnly(g) || rankAfter(g)) ? " rk-no" : "") +
-    '" data-id="' + g.id + '" style="' + (bg && filled ? colourVars(bg, true) : "") +
+    '" data-id="' + g.id + '" style="' + (bg && filled ? colourVars(bg, true, second) : "") +
     (ring ? "--celeb:" + ring : "") + '">' +
     // The header row: slot label left, DATE right. The date sits here rather
     // than in the meta column because this is the only way it lines up with
@@ -1209,7 +1234,7 @@ function rowHtml(g, browse) {
       esc(netLabel(primaryNet(g.nets)) || "—") + '</div><div class="mrow"' +
       col(timeCol) + ">" + fmtTime(g.time) + "</div></div>" +
     '<div class="tags">' + tags.join("") + "</div></div>";
-  return bg && filled ? inlineOn(html, bg, true) : html;
+  return bg && filled ? inlineOn(html, bg, true, second) : html;
 }
 
 /* MICHIGAN view (trial, his call 2026-09-11). One card per Michigan game, in
@@ -2387,6 +2412,63 @@ function fitFooters() {
       row.removeAttribute("style");
     });
 }
+/* A FULL CARD'S FADE KEEPS OUT OF ITS TEXT (2026-12-31). Its type is fitted to
+   the team's own colour, and the second colour arrives from the bottom right
+   corner, so what matters is where each piece ends -- and only the laid-out
+   card knows that. Two answers:
+     the fade WAITS, card by card, until the last piece on it reads -- a long
+       footer ("Red Hot Hockey | ..."), or the kickoff time on a two-team card,
+       which sits in the corner itself;
+     only where waiting to the very end is not enough does a corner piece turn
+       white or near-black. Turning it sooner gave a bigger corner, but the
+       same kickoff read white on one Michigan win and navy on the next, and he
+       does not want one thing written two ways.
+   FADE is the gradient in site.py's .rwash rule: change one, change both.
+   Everything is measured before anything is written, so a long list lays out
+   once and not once per card. */
+const FADE = { deg: 150, from: .68, last: .92 };
+function fitFades() {
+  document.querySelectorAll("#list [data-fade]").forEach(e => {
+    e.style.color = e.dataset.fade;
+    delete e.dataset.fade;
+  });
+  const sx = Math.sin(FADE.deg * Math.PI / 180), sy = -Math.cos(FADE.deg * Math.PI / 180);
+  const range = document.createRange(), jobs = [];
+  const rgbOf = e => getComputedStyle(e).color.match(/[\d.]+/g).slice(0, 3).map(Number);
+  document.querySelectorAll("#list .rwash,#list .mwash").forEach(row => {
+    const second = row.style.getPropertyValue("--second").trim();
+    if (!second) return;
+    const a = hexRgb(row.style.getPropertyValue("--winwash").trim()), b = hexRgb(second);
+    const R = row.getBoundingClientRect();
+    const len = R.width * sx + R.height * sy;
+    const place = (x, y) => ((x - R.left - R.width / 2) * sx +
+      (y - R.top - R.height / 2) * sy) / len + .5;
+    const at = (p, from) => mixRgb(a, b, Math.max(0, Math.min(1, (p - from) / (1 - from))));
+    const box = e => { range.selectNodeContents(e); return range.getBoundingClientRect(); };
+    let from = FADE.from;
+    const bare = e => getComputedStyle(e).backgroundColor === "rgba(0, 0, 0, 0)";
+    row.querySelectorAll(".sport>span:first-child,.nm,.mdl,.mdl span,.sc.mbox").forEach(e => {
+      const q = box(e), c = rgbOf(e), p = place(q.right, q.top + q.height * .7);
+      if (!q.width || !bare(e)) return;
+      while (from < FADE.last && contrast(c, at(p, from)) < 4.4) from += .02;
+    });
+    const corner = [];
+    row.querySelectorAll(".hdate,.mrow,.sc:not(.mbox)").forEach(e => {
+      const q = box(e);
+      if (q.width && bare(e)) corner.push([e, rgbOf(e),
+        [q.left, q.right].map(x => place(x, q.top + q.height * .6))]);
+    });
+    const reads = (k, ps) => Math.min(contrast(k, at(ps[0], from)), contrast(k, at(ps[1], from)));
+    while (from < FADE.last && corner.some(([, c, ps]) => reads(c, ps) < 4.4)) from += .02;
+    const turn = corner.filter(([, c, ps]) => reads(c, ps) < 4.4).map(([e, c, ps]) =>
+      [e, rgbHex([c, [255, 255, 255], [10, 12, 12]].sort((x, y) => reads(y, ps) - reads(x, ps))[0])]);
+    jobs.push([row, from, turn]);
+  });
+  jobs.forEach(([row, from, turn]) => {
+    row.style.setProperty("--from", (from * 100).toFixed(0) + "%");
+    turn.forEach(([e, c]) => { e.dataset.fade = e.style.color; e.style.color = c; });
+  });
+}
 function fitCards() {
   // back to full size first, or the trims below would measure a tightened row
   document.querySelectorAll("#list .mdl[data-fit]").forEach(row => {
@@ -2395,6 +2477,7 @@ function fitCards() {
   });
   if (teamView()) { trimMichChips(); fitFooters(); } else trimStageHeads();
   fitNames();
+  fitFades();
 }
 // the first draw can beat the web font, and is then measured in the wrong one
 if (document.fonts && document.fonts.addEventListener)
