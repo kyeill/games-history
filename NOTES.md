@@ -1764,6 +1764,18 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   the second colour is not white (North Carolina, Providence, St. Cloud State). His
   black and navy picks were left alone, though a special win over Notre Dame, Purdue,
   Illinois and four more therefore looks as if it has no border.
+- **NO TEXT WRAPS TO AN EXTRA ROW** (his call 2026-12-31, after Google Sans came in
+  wider than the old font). Short forms are tried first, then letter spacing, then
+  type size, on the one line that needs it: `fitNames`, `fitFooters`, `fitLines`
+  (headers and College's chips) and `fitCount` (the season line beside the title,
+  which was where a 412px phone showed it: 38 lines, against 10 in the old font). All
+  16 views were measured at 360, 375, 393, 412, 950 and 1250px. Left on two lines: the
+  three-way Big Ten titles of 2011 and 2019 (he will fix those himself later). At 380px and under the button reads
+  "Clear" and the title is smaller. **Trap:** a height test for a wrap must leave out
+  PADDING (`twoLines`). The header bands have some, so from 23d8439 on every banded win
+  was taken for two lines and shortened: "NCAA Final Four" for "NCAA Tournament Final
+  Four". To measure a phone, use an iframe of that width with the scrollbar hidden:
+  headless Chrome will not go under 500px, and its scrollbar takes 15.
 - **THE MICHIGAN TAB'S CORNERS ARE ONE SIZE** (his call 2026-12-31): `FADE.michigan`
   starts them at 80%. He asked why UCLA's was a sliver and Michigan State's huge.
 - **SPECIAL WINS MOVED FROM THE BORDER TO THE HEADER on the Michigan tab** (his

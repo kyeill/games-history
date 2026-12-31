@@ -53,7 +53,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 header{display:flex;align-items:baseline;gap:9px;padding:18px 0 10px}
 h1{font-family:var(--slab);font-size:20.8px;margin:0;letter-spacing:-.2px;font-weight:700;line-height:1.2}
 .count{color:var(--muted);font-size:12.8px;font-variant-numeric:tabular-nums;
-  line-height:1.2}
+  line-height:1.2;white-space:nowrap;min-width:0}
 /* THE SEASON LINE STACKS ON A PHONE (his calls 2026-09-29, 2026-09-30): one
    part a line, the bars that separated them gone with the single line, and
    the RECORDS dropped -- they were what pushed the line over its width and
@@ -76,10 +76,13 @@ h1{font-family:var(--slab);font-size:20.8px;margin:0;letter-spacing:-.2px;font-w
   .count .sshort{display:inline}
 }
 h1{white-space:nowrap}
+.iconbtn,.spacer{flex-shrink:0}
+@media (max-width:480px){header{gap:7px}}
 .count .srole{opacity:.72}
 .spacer{flex:1}
 .iconbtn{background:none;border:1px solid var(--line);color:var(--muted);
-  border-radius:7px;padding:4px 9px;font:inherit;font-size:12.3px;cursor:pointer}
+  border-radius:7px;padding:4px 9px;font:inherit;font-size:12.3px;cursor:pointer;
+  white-space:nowrap}
 .iconbtn:hover{color:var(--ink);border-color:#4a5052}
 .iconbtn:focus-visible{outline:2px solid var(--rank);outline-offset:2px}
 
@@ -526,7 +529,9 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   .meta{min-width:78px;padding-left:10px}
   h1{font-size:18.9px}
 }
-/* the narrowest phones only: keeps the long names whole */
+/* the narrowest phones only: room for the season line beside the title */
+@media (max-width:380px){h1{font-size:16.4px}.clong{display:none}}
+/* ...and keeps the long names whole */
 @media (max-width:400px){.nm{letter-spacing:-.015em}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 """
@@ -537,7 +542,7 @@ BODY = """
   <h1>Games History</h1>
   <span class="count" id="count"></span>
   <span class="spacer"></span>
-  <button class="iconbtn" id="clearbtn">Clear Filters</button>
+  <button class="iconbtn" id="clearbtn">Clear<span class="clong"> Filters</span></button>
 </header>
 
 <nav>

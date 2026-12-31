@@ -2396,8 +2396,7 @@ function trimMichChips() {
     const shorts = Array.prototype.slice.call(head.querySelectorAll("[data-short]"));
     if (!shorts.length) return;
     shorts.forEach(s => { if (s.dataset.full) s.textContent = s.dataset.full; });
-    const lh = parseFloat(getComputedStyle(head).lineHeight) || 19;
-    const wrapped = () => head.getBoundingClientRect().height > lh * 1.5;
+    const wrapped = () => twoLines(head);
     if (!wrapped()) return;
     shorts.sort((a, b) => (+a.dataset.trim || 5) - (+b.dataset.trim || 5));
     for (let i = 0; i < shorts.length; i++) {
@@ -2412,9 +2411,7 @@ function trimMichChips() {
     if (!shorts.length) return;
     // every pass starts from the FULL text: a wider window gives room back
     shorts.forEach(s => { if (s.dataset.full) s.textContent = s.dataset.full; });
-    const first = row.firstElementChild;
-    const wrapped = () => Array.prototype.some.call(row.children,
-      c => c.offsetTop > first.offsetTop + 2);
+    const wrapped = () => footWraps(row);
     if (!wrapped()) return;
     // AS FEW PIECES AS POSSIBLE (his call 2026-09-14). Shortening everything
     // the moment a row wrapped left "LCA | N&N" on a card with room for
@@ -2467,22 +2464,74 @@ function fitNames() {
 /* THE THIRD ROW KEEPS TO ONE LINE THE SAME WAY (his call 2026-12-31): once
    trimMichChips has shortened all it can, a row that still wraps closes up its
    letter spacing and gaps, then gives up a little type size. */
-const FOOT_FLOOR = 10.5;                      // px of type
-function footWraps(row) {
-  const kids = row.children;
-  return kids.length > 1 && Array.prototype.some.call(kids,
-    c => c.offsetTop > kids[0].offsetTop + 8);
+const FOOT_FLOOR = 10;                        // px of type
+// by HEIGHT: a footer of one long piece breaks inside itself, and comparing the
+// pieces' tops never saw it ("Hall of Fame London Showcase", 2026-12-31)
+// PADDING IS NOT A SECOND LINE: a header band has some, and a test on the bare
+// height shortened and shrank every banded header that fitted (2026-12-31)
+function twoLines(e) {
+  const cs = getComputedStyle(e);
+  return e.getBoundingClientRect().height - parseFloat(cs.paddingTop) -
+    parseFloat(cs.paddingBottom) > (parseFloat(cs.lineHeight) || 18) * 1.5;
+}
+const footWraps = twoLines;
+/* THE HEADER AND THE CHIPS KEEP TO ONE LINE TOO (his call 2026-12-31, "make sure no
+   text wraps to an extra row"). Runs after the short forms have been tried. Same
+   order as a name: letter spacing, then type size. The line height is pinned, so
+   the card stays the height of its neighbours. Only its own properties are ever
+   cleared, because a header's style also carries its colour. */
+const HEAD_FLOOR = 10;                        // px of type
+const FIT_PROPS = ["font-size", "letter-spacing", "line-height", "column-gap"];
+function unfitLines() {
+  document.querySelectorAll("#list [data-line]").forEach(e => {
+    FIT_PROPS.forEach(p => e.style.removeProperty(p));
+    if (e.classList.contains("tag")) e.style.removeProperty("padding");
+    delete e.dataset.line;
+  });
+}
+function fitLines() {
+  const mark = (e, p, v) => { e.dataset.line = "1"; e.style.setProperty(p, v); };
+  const all = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  const heads = all("#list .sport").filter(twoLines);
+  const chips = all("#list .tags:not(.mdets)").filter(e => e.children.length > 1 &&
+    e.lastElementChild.offsetTop > e.firstElementChild.offsetTop + 8);
+  heads.forEach(e => {
+    const parts = [e].concat(Array.prototype.slice.call(e.querySelectorAll(".hdate")));
+    const base = parseFloat(getComputedStyle(e).fontSize);
+    const wraps = () => twoLines(e);
+    mark(e, "line-height", getComputedStyle(e).lineHeight);
+    for (let t = 0.01; t >= -0.021; t -= 0.005) {
+      parts.forEach(x => mark(x, "letter-spacing", t.toFixed(3) + "em"));
+      if (!wraps()) return;
+    }
+    mark(e, "column-gap", "6px");
+    for (let px = base - 0.2; px >= HEAD_FLOOR; px -= 0.2) {
+      parts.forEach(x => mark(x, "font-size", px.toFixed(1) + "px"));
+      if (!wraps()) return;
+    }
+  });
+  chips.forEach(e => {
+    const kids = Array.prototype.slice.call(e.children);
+    const wraps = () => kids[kids.length - 1].offsetTop > kids[0].offsetTop + 8;
+    for (const [gap, pad, ls, px] of [[4, 5, 0, 10.9], [3, 4, -.01, 10.9], [3, 4, -.01, 10.4], [3, 3, -.02, 10]]) {
+      mark(e, "column-gap", gap + "px");
+      kids.forEach(k => { mark(k, "padding", "2px " + pad + "px");
+        mark(k, "letter-spacing", ls + "em"); mark(k, "font-size", px + "px"); });
+      if (!wraps()) return;
+    }
+  });
 }
 function fitFooters() {
   Array.prototype.slice.call(document.querySelectorAll("#list .row.mich .mdl"))
     .filter(footWraps).forEach(row => {
       const base = parseFloat(getComputedStyle(row).fontSize);
       row.dataset.fit = "1";
-      for (let t = 0.04; t >= -0.011; t -= 0.01) {
+      for (let t = 0.04; t >= -0.021; t -= 0.01) {
         row.style.letterSpacing = t.toFixed(2) + "em";
         row.style.columnGap = (4 + 60 * Math.max(t, 0)).toFixed(1) + "px";
         if (!footWraps(row)) return;
       }
+      row.style.columnGap = "3px";
       for (let px = base - 0.2; px >= FOOT_FLOOR; px -= 0.2) {
         row.style.fontSize = px + "px";
         if (!footWraps(row)) return;
@@ -2581,13 +2630,37 @@ function fitSplits() {
     s.style.setProperty("--sw", ((off < .03 ? best : SPLIT) * R.width).toFixed(1) + "px");
   });
 }
+/* THE SEASON LINE beside the title, the same way (2026-12-31): in Google Sans the
+   Tigers' "World Series: Milwaukee" broke in two on the page he opens. */
+const COUNT_FLOOR = 9;                        // px of type
+function fitCount() {
+  const e = document.getElementById("count");
+  e.removeAttribute("style");
+  const over = () => nameOver(e) > 0.05;
+  if (!over()) return;
+  const base = parseFloat(getComputedStyle(e).fontSize);
+  for (let t = 0.005; t <= 0.021; t += 0.005) {
+    e.style.letterSpacing = -t + "em";
+    if (!over()) return;
+  }
+  for (let px = base - 0.2; px >= COUNT_FLOOR - 1e-6; px -= 0.2) {
+    e.style.fontSize = px.toFixed(1) + "px";
+    if (!over()) return;
+  }
+  // a three-way Big Ten title (2011, 2019) fits at no size worth reading, so it
+  // takes two lines, as it did in the old font
+  e.style.cssText = "white-space:normal;letter-spacing:-.02em;font-size:11px";
+}
 function fitCards() {
+  fitCount();
   // back to full size first, or the trims below would measure a tightened row
   document.querySelectorAll("#list .mdl[data-fit]").forEach(row => {
     row.removeAttribute("style");
     delete row.dataset.fit;
   });
+  unfitLines();
   if (teamView()) { trimMichChips(); fitFooters(); } else trimStageHeads();
+  fitLines();
   fitNames();
   fitFades();
   fitSplits();
