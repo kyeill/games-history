@@ -2016,16 +2016,14 @@ much narrower than its 0** (hence `tabular-nums` on `body`), so the sizes in
 fixed columns (20px for a ranking, the score boxes in `ch`) were measured to
 still fit at 375, 412 and 1280px. Measure them again before raising a size.
 
-**A TEAM NAME WRAPS, it is never cut** (his call 2026-12-31). The names were on
-one line with an ellipsis, and Google Sans is wide enough that SOUTHERN
-CALIFORNIA lost its end at 410px, though only when it WON (bold). Every name on
-every view was measured: at 410px the others were Southern Methodist, Virginia
-Commonwealth, Michigan State and Minnesota Duluth on one Michigan card each, and
-three Boston University cards on Cornell hockey, all with a finish or rating
-beside the name. Two things hang off it: `.teams` and `.meta` share the card's
-two row tracks through SUBGRID, so the network and time stay level with a team
-line that has grown; and the S16/E8 trim now tests the name's HEIGHT, since
-nothing overflows any more.
+**A TEAM NAME STAYS ON ONE LINE AND IS NEVER CUT** (his call 2026-12-31; a
+second line was built first and he turned it down). Google Sans is wide enough
+that SOUTHERN CALIFORNIA lost its end at 410px, though only when it WON (bold).
+`fitNames` measures every name after a draw and, on the few that do not fit,
+closes up the letter spacing and then shrinks the type, each only as far as it
+has to. At 410px Southern California needs spacing alone, and the smallest name
+on any card is 13.4px; a 375px phone goes down to about 10. It runs again when
+the web font lands, because the first draw can be measured in the fallback.
 
 **`localStorage` can throw**, not just return null — a locked-down browser
 raises on the accessor itself. Every read and write is wrapped.

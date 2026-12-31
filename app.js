@@ -2108,14 +2108,11 @@ function trimStageHeads() {
 
 function trimMichChips() {
   // SWEET SIXTEEN and ELITE EIGHT after an opponent's name shorten to S16 and
-  // E8 only when the name would otherwise not fit (his call 2026-09-18). A long
-  // name WRAPS now, so that is a second line rather than a cut (2026-12-31)
+  // E8 only when the name would otherwise be cut (his call 2026-09-18)
   document.querySelectorAll(".row.mich .mfin[data-short]").forEach(f => {
     if (f.dataset.full) f.textContent = f.dataset.full;
     const nm = f.parentElement && f.parentElement.querySelector(".mn");
-    if (!nm) return;
-    const lh = parseFloat(getComputedStyle(nm).lineHeight) || 22;
-    if (nm.getBoundingClientRect().height > lh * 1.5) {
+    if (nm && nm.scrollWidth > nm.clientWidth + 1) {
       f.dataset.full = f.textContent;
       f.textContent = f.dataset.short;
     }
@@ -2161,12 +2158,51 @@ function trimMichChips() {
     }
   });
 }
+/* A TEAM NAME STAYS ON ONE LINE, WHOLE (his call 2026-12-31: never a second
+   line, never cut). Google Sans runs wider than the old font, so SOUTHERN
+   CALIFORNIA lost its end on his phone. A name that does not fit closes up its
+   letter spacing first, only as far as it needs, and then gives up type size.
+   The line height is pinned so a smaller name leaves the card's rows alone.
+   Everything is measured in one pass before anything is changed, because a
+   list can hold 3,000 names and only a handful ever need this. */
+const NAME_TIGHT = 0.03, NAME_FLOOR = 10;   // em of spacing, px of type
+function nameOver(el) {
+  // subpixel on purpose: scrollWidth rounds, and a third of a pixel still cuts
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  return r.getBoundingClientRect().width - el.getBoundingClientRect().width;
+}
+function fitNames() {
+  const names = Array.prototype.slice.call(
+    document.querySelectorAll("#list .nm:not(.mnm), #list .mn"));
+  names.forEach(el => {
+    if (el.dataset.fit) { el.removeAttribute("style"); delete el.dataset.fit; }
+  });
+  names.filter(el => nameOver(el) > 0.05).forEach(el => {
+    const cs = getComputedStyle(el), base = parseFloat(cs.fontSize);
+    el.dataset.fit = "1";
+    el.style.lineHeight = cs.lineHeight;
+    for (let t = 0.005; t <= NAME_TIGHT + 1e-6; t += 0.005) {
+      el.style.letterSpacing = -t + "em";
+      if (nameOver(el) <= 0.05) return;
+    }
+    for (let px = base - 0.2; px >= NAME_FLOOR; px -= 0.2) {
+      el.style.fontSize = px + "px";
+      if (nameOver(el) <= 0.05) return;
+    }
+  });
+}
+function fitCards() {
+  if (teamView()) trimMichChips(); else trimStageHeads();
+  fitNames();
+}
+// the first draw can beat the web font, and is then measured in the wrong one
+if (document.fonts && document.fonts.addEventListener)
+  document.fonts.addEventListener("loadingdone", fitCards);
 let MICH_RESIZE = null;
 window.addEventListener("resize", () => {
   clearTimeout(MICH_RESIZE);
-  MICH_RESIZE = setTimeout(() => {
-    if (teamView()) trimMichChips(); else trimStageHeads();
-  }, 150);
+  MICH_RESIZE = setTimeout(fitCards, 150);
 });
 
 /* Dividers in the Michigan view (his call 2026-09-11), only when one season
@@ -4287,8 +4323,7 @@ function draw() {
     ? (teamView() ? michListHtml(list)
       : list.map(g => rowHtml(g, false)).join(""))
     : '<p class="empty">Nothing matches those filters.</p>';
-  if (teamView()) trimMichChips();
-  else trimStageHeads();
+  fitCards();
 }
 
 /* ---------- saving to GitHub -------------------------------------------- */
