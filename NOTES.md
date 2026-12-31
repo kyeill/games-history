@@ -328,7 +328,7 @@ Peacock game outside the bracket keeps the plain day, which is why one or two
 read "TUESDAY | PEACOCK" instead. Label and window agree on all 530 cards.
 
 **THE GREY FRAME MARKS A TOURNAMENT WIN HE HAS NOT COLOURED** (2026-09-14; on a
-Michigan-tab WIN it is a grey header band since 2026-12-31).
+Michigan-tab WIN it is a darker-shade or NCAA blue header band since 2026-12-31).
 #8a8a92 goes on a preseason-tournament game and on ANY POSTSEASON GAME he has
 not coloured himself -- an ordinary bowl, the CFP, the NCAA Tournament -- all
 of them DASHED on a loss (his calls 2026-09-14). The Big Ten Championship Game
@@ -1763,12 +1763,14 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   by card). Headers on the whole tab moved up 3px (4 "looks a little too high") so
   banded and plain cards line up. `bandColours` in app.js, `.hb` and `.mv` in site.py;
   `SPECIAL.michigan` is empty now, so the fallback border may be gold there.
-- **SMALLER TOURNAMENT WINS GET A LINE, BIGGER ONES A BAND** (his picks 2026-12-31).
-  The first build gave every grey-framed win a grey band AND the opponent's border,
-  so a First Round win outshone a Final Four one. Now an unmarked early-season or NCAA
-  win has only a line under its header, in the opponent's second colour (his idea; it
-  matches the card's corner), and one marked "Opponent" has a grey or NCAA blue band
-  plus the border. He passed on bands for both, and on dark and bright bands.
+- **EVERY TOURNAMENT WIN HAS A BAND; THE BORDER SAYS IT MATTERED** (his calls
+  2026-12-31). An NCAA win is always blue and an early-season one always its own band,
+  and only one he marked "Opponent" or Maize has the opponent's border. Two builds
+  came first the same day: a grey band AND a border on the unmarked ones, so a First
+  Round win outshone a Final Four one; then a thin line in place of the band ("I
+  actually hate the tournament line"). Do not bring the line back. The early-season
+  band was grey ("jarring") until he picked a DARKER SHADE of the card's own colour,
+  42% toward black, over charcoal, slate, teal and plum.
 - **A win that is special twice splits its band 50/50** (his call, for the Alabama
   Rose Bowl): event colour first, fading to maize. Eight of them. The type switches
   colour mid-header with `background-clip:text`, because no one colour reads on both

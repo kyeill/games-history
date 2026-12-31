@@ -517,18 +517,18 @@ there.)
 **On the Michigan tab a special win is marked by a HEADER BAND, not its border**
 (his call 2026-12-31), so a border there always means the opponent and a school can
 wear yellow. The header strip fills with the special colour: maize where
-`michigan.csv` says so, Big Ten blue, NCAA blue `#005eb8`, CFP gold `#c28c19`, grey.
-Navy type on maize, white on the blues (Big Ten blue deepens to `#0076b3` for it),
-near-black on gold and grey. Losses keep their dashed grey border.
+`michigan.csv` says so, Big Ten blue, NCAA blue `#005eb8`, CFP gold `#c28c19`, or,
+for an early-season tournament, a darker shade of the card's own colour.
+Navy type on maize, white on the blues (Big Ten blue deepens to `#0076b3` for it)
+and the darker shades, near-black on gold. Losses keep their dashed grey border.
 
 | a win in an early-season tournament (or the GLI), or the NCAA Tournament | header | border |
 |---|---|---|
-| he gave it no border | a line in the opponent's second colour | none |
-| he marked it "Opponent" | grey band, or NCAA blue | the opponent's |
+| he gave it no border | darker band, or NCAA blue | none |
+| he marked it "Opponent" | darker band, or NCAA blue | the opponent's |
 | he marked it Maize | the event's colour fading to maize, half each | the opponent's |
 
-A CFP win marked Maize splits the same way, gold to maize. The line turns white where
-the second colour would not show (`lineColour`: Montana, Chaminade, VCU). Every header
+A CFP win marked Maize splits the same way, gold to maize. Every header
 on that tab sits 3px higher than elsewhere so the two kinds of card line up. No other
 tab has bands: College, Rivals, Cornell and Detroit keep their own rules.
 

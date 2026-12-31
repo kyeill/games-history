@@ -332,9 +332,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   -webkit-background-clip:text,border-box;background-clip:text,border-box}
 .row.mich.hb2 .sport,.row.mich.hb2 .sport *{color:transparent!important}
 }
-/* the smaller tournament wins: a line where the band would end */
-.row.mich.ln .sport{margin:-10px calc(0px - var(--px)) 5px;
-  padding:7px var(--px) 1px;border-bottom:2px solid var(--lnc)}
 /* the date is piped onto the end of the header rather than pinned to the right
    edge (his call 2026-09-11), so it takes the header style: same size, same
    colour, uppercase, same letter-spacing. Tabular figures stay. */

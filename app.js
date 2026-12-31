@@ -244,20 +244,14 @@ function bandColours(c) {
   if (c === "#0088ce") c = "#0076b3";
   return [c, contrast([255, 255, 255], hexRgb(c)) >= 4.5 ? "#ffffff" : "#111111"];
 }
-// the event a Michigan game belongs to, as a band colour; null for a plain one
-function eventColour(g) {
+// the event a Michigan game belongs to, as a band colour; null for a plain one.
+// An early-season tournament has no colour of its own: its band is a darker shade
+// of the card (his pick 2026-12-31, over grey, charcoal, slate, teal and plum)
+function eventColour(g, opp) {
   const st = g.stage || "";
   return st.indexOf("CFP") === 0 || ny6Bowl(g) ? "#c28c19"
     : st.indexOf("NCAA Tournament") === 0 ? "#005eb8"
-    : g.preseason || g.frame ? "#8a8a92" : null;
-}
-/* THE LINE under a smaller tournament win's header: their second colour, the
-   same one in the corner of a shaded card. White where that would not show on
-   the card -- Montana's grey on maroon, or black on a card that fades to dark. */
-function lineColour(t, filled) {
-  const c = secondColor(t) || ringColor(t), rgb = hexRgb(c);
-  return contrast(rgb, winFill(t)) < 2.1 || (!filled && contrast(rgb, PAGE) < 2)
-    ? RING_WHITE : c;
+    : g.preseason || g.frame ? rgbHex(mixRgb(winFill(opp), [0, 0, 0], .42)) : null;
 }
 /* A ONE-TEAM CARD, coloured: `html` is michCard's, and every sport's branch of
    it comes through here. */
@@ -2196,30 +2190,27 @@ function michCard(g, p) {
     cls += " predash";
   let ring = "";
   // A SPECIAL WIN ON THE MICHIGAN TAB SAYS SO IN ITS HEADER, not its border (his
-  // call 2026-12-31): maize, Big Ten, NCAA, CFP and grey each fill the header
+  // call 2026-12-31): maize, Big Ten, NCAA, CFP and early-season each fill the header
   // strip, and the border goes back to the opponent, so a school can wear yellow.
   // Wins only -- a loss keeps its dashed grey -- and no other tab: College and
   // the rest have their own rules.
-  // An EARLY-SEASON TOURNAMENT or NCAA win comes in two sizes, by whether he
-  // marked it "Opponent" (his call the same day):
-  //   not marked   a line under the header in their second colour, no border
-  //   marked       a grey or NCAA blue band, and the opponent's border
+  // An EARLY-SEASON TOURNAMENT or NCAA win always wears its event's band, and
+  // the opponent's border only when he marked it (his call 2026-12-31: a line in
+  // place of the band, for the unmarked ones, lasted an hour -- "I hate it").
   // A MAIZE win that is also one of those, or the CFP, splits its band 50/50
   // between the two (the Alabama Rose Bowl is why).
   const special = VIEW === "michigan" && bc &&
     oppLine.indexOf('class="tl won"') > -1;
-  const event = special ? eventColour(g) : null;
+  const event = special ? eventColour(g, opp) : null;
   const his = bword === "opponent";
-  const band = !special ? null : his ? (event && !bowlGame ? event : null)
-    : bc === "#8a8a92" ? null : bc;
+  const plain = special && !his && bc === "#8a8a92";
+  const band = !special ? null
+    : his || plain ? (event && !bowlGame ? event : null) : bc;
   if (VIEW === "michigan") cls += " mv";
-  if (special && !his && !band) {
-    cls += " ln";
-    ring = ";--lnc:" + lineColour(opp, bigWin);
-  } else if (bc) {
+  if (bc && (!plain || band)) {
     const ink = band && bandColours(band);
     const two = band === "#ffcb05" && event ? bandColours(event) : null;
-    cls += " celebrate" + (band ? " hb" : "") + (two ? " hb2" : "");
+    cls += (plain ? "" : " celebrate") + (band ? " hb" : "") + (two ? " hb2" : "");
     ring = ";--celeb:" + (special ? ringColor(opp) : bc) +
       (two ? ";--band:" + two[0] + ";--bandink:" + two[1] +
         ";--band2:" + ink[0] + ";--bandink2:" + ink[1]
