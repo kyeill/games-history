@@ -4,9 +4,9 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-024125";
+const BUILD = "20261230-221538";
 const CARD = [0x1c, 0x1f, 0x20];
-let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, TAGS = {};
+let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
 // VIEW switches between the two collections within it.
 // TOP is the tab along the top (his order, 2026-09-16): Michigan, CFB, CBB --
@@ -68,21 +68,105 @@ let SORT = defaultSort();
 // Key Games opens on the upset category -- it is the longest list and the one
 // he actually came for. TV Windows opens unfiltered.
 
-/* ---------- colour: the same wash maths as colors.py -------------------- */
-function shade(hex, lighten, strength) {
-  lighten = lighten === undefined ? 0.42 : lighten;
-  strength = strength === undefined ? 0.34 : strength;
-  hex = (hex || "6a6a70").replace("#", "");
-  if (hex.length !== 6) hex = "6a6a70";
-  const p = [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16))
-    .map(c => Math.round(c + (255 - c) * lighten));
-  return "#" + p.map((c, i) => Math.round(CARD[i] + (c - CARD[i]) * strength)
-    .toString(16).padStart(2, "0")).join("");
+/* ---------- colour: a win wears the winner's REAL colour ---------------- */
+/* TRUE COLOURS, EVERY TAB (his calls 2026-12-30). A win used to be a muted wash
+   of the team's colour; it is now the colour itself.
+
+     ONE-TEAM CARD (Michigan, Cornell, Detroit)
+       a win                        the colour, fading out to the right
+       a win he shaded in the Sheet the whole card, no fade
+     TWO-TEAM CARD (College, Rivals)
+       a win                        the same fade, on the winner's line alone
+       a result that mattered       the whole card, no fade
+
+   WHICH cards fill, frame or dash is untouched -- only the colour changed.
+   Everything printed on a colour has to survive it, and three rules see to
+   that rather than a list of exceptions:
+     trueFill  darkens a colour only until white reads on it (4.6:1) -- Purdue's
+               gold, Tennessee's orange -- and lifts a near-black off the page;
+     fitText   keeps a header's own hue and lifts it toward white only until it
+               reads (4.5:1), so FOX stays yellow wherever it can;
+     winCrest  the logo ESPN draws for the team's own colour (wincrests.py).
+   MICHIGAN IS THE EXCEPTION: true maize, undarkened and unfaded, with navy
+   type -- his pick over navy cards with maize type. */
+const MAIZE = [255, 203, 5], NAVY = "#00274c", INK = [255, 255, 247];
+const PAGE = [18, 20, 20];
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgbHex = c => "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+const mixRgb = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+function lumOf(c) {
+  const v = c.map(x => (x /= 255) <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4));
+  return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
 }
-// THE MICHIGAN VIEW'S OWN WASH, where it differs from every other view: Notre
-// Dame's card stays antique gold there while the rest of the site reads navy
-// (his call 2026-09-16). A border marked "Opponent" still uses teamColor.
-const MICH_WASH = { "87": "c99700" };
+function contrast(a, b) {
+  const x = lumOf(a), y = lumOf(b);
+  return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
+}
+const FILLS = {}, FITS = {};
+// -> [r, g, b]. wincrests.py's `fill` is this same sum; keep them in step
+function trueFill(hex) {
+  hex = (hex || "").replace("#", "").toLowerCase();
+  if (!/^[0-9a-f]{6}$/.test(hex)) hex = "6a6a70";
+  if (FILLS[hex]) return FILLS[hex];
+  let c = hexRgb("#" + hex), t = 0;
+  while (contrast(INK, mixRgb(c, [0, 0, 0], t)) < 4.6 && t < .8) t += .01;
+  c = mixRgb(c, [0, 0, 0], t);
+  t = 0;
+  while (contrast(mixRgb(c, [255, 255, 255], t), PAGE) < 1.75 && t < .5) t += .01;
+  return (FILLS[hex] = mixRgb(c, [255, 255, 255], t).map(Math.round));
+}
+function fitText(hex, bg) {
+  if (bg === MAIZE) return NAVY;
+  const key = hex + bg;
+  if (FITS[key]) return FITS[key];
+  const c = hexRgb(hex);
+  let t = 0;
+  while (contrast(mixRgb(c, INK, t), bg) < 4.5 && t < 1) t += .02;
+  return (FITS[key] = rgbHex(mixRgb(c, INK, Math.min(t, 1))));
+}
+/* the page's own text colours, refitted for one coloured surface: set on the
+   card (or the line) they cascade to everything printed on it */
+const TEXT_VARS = { ink: "#fffff7", muted: "#a3a9ab", rank: "#6ab4e3",
+                    accent: "#f8ee58", maize: "#ffcb05", loser: "#a9afb0" };
+function colourVars(bg, filled) {
+  return "--winwash:" + rgbHex(bg) + Object.keys(TEXT_VARS).map(k =>
+    ";--" + k + ":" + fitText(TEXT_VARS[k], bg)).join("") +
+    (filled ? ";--line:" + rgbHex(bg === MAIZE ? mixRgb(bg, hexRgb(NAVY), .3)
+      : mixRgb(bg, [255, 255, 255], .16)) : "") + ";";
+}
+/* ...and the colours written INLINE on a card -- a FOX header, a CFP gold --
+   refitted the same way. A score or rank box carries its own background, so its
+   type is left alone; on a full card one too close to the card (navy on Penn
+   State's) takes a hairline instead. */
+function inlineOn(html, bg, filled) {
+  html = html.replace(/style="color:(#[0-9a-f]{6})/gi,
+    (m, c) => 'style="color:' + fitText(c, bg));
+  return !filled ? html : html.replace(/style="background:(#[0-9a-f]{6});/gi,
+    (m, c) => contrast(hexRgb(c), bg) >= 1.8 ? m
+      : m + "box-shadow:inset 0 0 0 1px " + (bg === MAIZE ? NAVY : "#ffffff59") + ";");
+}
+/* THE MICHIGAN VIEW'S OWN COLOURS (COLORS.mich, written by colors.py): Notre
+   Dame's antique gold (his call 2026-09-16) and the black-and-gold schools in
+   dark gold (2026-12-30). Every other tab keeps those schools grey, so yellow
+   there is Michigan's alone -- he looked at both and chose. */
+function viewColor(t) {
+  return (VIEW === "michigan" && (COLORS.mich || {})[t.id]) || teamColor(t);
+}
+function winFill(t) {
+  return t.id === MICHIGAN ? MAIZE : trueFill(viewColor(t));
+}
+/* A ONE-TEAM CARD, coloured: `html` is michCard's, and every sport's branch of
+   it comes through here. */
+function oppCard(g, html) {
+  const filled = /^<div class="row[^"]* mwash\b/.test(html);
+  if (!filled && html.indexOf('<div class="tl won"') < 0) return html;
+  const opp = g.teams.find(t => t.id !== (g.focus || focusId()));
+  const bg = winFill(opp);
+  html = inlineOn(html, bg, filled)
+    .replace(/(<img class="crest"[^>]*? src=")[^"]*/, (m, a) => a + winCrest(opp));
+  return html.replace('<div class="row', '<div class="row' + (filled ? "" : bg === MAIZE ? " wfade flat" : " wfade"))
+    .replace('style="', 'style="' + colourVars(bg, filled));
+}
 /* THE CONFERENCE FILTER (his call 2026-09-24). Each view lists the
    conferences he cares about, in his order, under a bar at the foot of the
    Teams dropdown. A game counts when a team was in that conference THAT
@@ -144,14 +228,31 @@ function crest(t) {
   return CRESTS[t.id] ||
     "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/" + t.id + ".png";
 }
-// ON A FILLED RIVALS CARD the winner's crest sits on its own colour, where the
-// dark-ground logo can vanish -- Michigan's maize M on the maize fill (found
-// 2026-09-18). ESPN's light-ground logo is outlined, so it is used there.
-function washedWinner(t, g) {
-  return !!(g && VIEW === "rivals" && t.win && rivalsFill(g));
+/* THE LOGO ON A COLOURED CARD (his calls 2026-12-30: "Ohio State looks
+   terrible", then team logos over all-white ones). An ordinary crest is drawn
+   for a dark page and vanishes into its own colour, so the winner wears ESPN's
+   version for that colour, or its white one where that does not read --
+   wincrests.py measures which. A crest from another ERA is his and stays. */
+function guidCrest(id, name) {
+  return "https://a.espncdn.com/combiner/i?img=/guid/" + WINCRESTS[id].g + "/logos/" +
+    name + ".png&amp;w=96&amp;h=96";
 }
-function crestOnColour(t) {
-  return CRESTS[t.id] || "https://a.espncdn.com/i/teamlogos/ncaa/500/" + t.id + ".png";
+function winCrest(t) {
+  const w = WINCRESTS[t.id];
+  if (t.logo || t.color || !w || !w.g) return crest(t);
+  // Michigan's block M, navy on maize
+  if (t.id === MICHIGAN) return guidCrest(t.id, "primary_logo_on_secondary_color");
+  return guidCrest(t.id, ((VIEW === "michigan" && w.m) || w.c) === "w"
+    ? "primary_logo_white" : "primary_logo_on_primary_color");
+}
+// the LOSER on a full card sits on somebody else's colour: white there, or on
+// maize the version drawn for a light page
+function loserCrest(t, bg) {
+  if (t.logo || t.color) return crest(t);
+  if (bg === MAIZE && t.id.indexOf("-") < 0)
+    return "https://a.espncdn.com/i/teamlogos/ncaa/500/" + t.id + ".png";
+  const w = WINCRESTS[t.id];
+  return w && w.w ? guidCrest(t.id, "primary_logo_white") : crest(t);
 }
 function teamName(t, sport, season) {
   // a pro team keeps the name it had THAT season (the New Jersey Nets)
@@ -782,15 +883,20 @@ const PLACE_TOO = ["Champions Classic", "CBS Sports Classic",
 function chip(kind, text) {
   return '<span class="tag t-' + kind + '">' + esc(text) + "</span>";
 }
-function teamLine(t, sport, season, seed, g0) {
+function teamLine(t, sport, season, seed, g0, on) {
   // A SEED reads in front of the name instead of in the rank column (his call
   // 2026-09-11): "2 WASHINGTON", not "NO. 2". The column then only ever holds a
   // poll ranking, so it is as narrow as "#25".
   const inline = seed != null
     ? '<span class="rkin">' + seed + "</span> " : "";
-  return '<div class="tl' + (t.win || (g0 && t.id === MICHIGAN && michAhead(g0))
-    ? " won" : "") + '">' +
-    '<img class="crest" loading="lazy" src="' + (washedWinner(t, g0) ? crestOnColour(t) : crest(t)) +
+  const won = t.win || (g0 && t.id === MICHIGAN && michAhead(g0));
+  // on a full card the colour belongs to the card; otherwise to this line
+  const logo = !on ? crest(t) : won ? winCrest(t)
+    : on.filled ? loserCrest(t, on.bg) : crest(t);
+  return '<div class="tl' + (won ? " won" : "") +
+    (won && on && !on.filled
+      ? (on.bg === MAIZE ? " flat" : "") + '" style="' + colourVars(on.bg) : "") + '">' +
+    '<img class="crest" loading="lazy" src="' + logo +
       '" alt="">' +
     '<span class="rk">' +
     (t.rank && !seedOnly(g0) ? '<span class="rn">' + t.rank + "</span>" : "") + "</span>" +
@@ -969,11 +1075,11 @@ function rowHtml(g, browse) {
         tail = esc(label || DAYS[g.dow] || g.dow);
       }
     }
-    return michCard(g, { tags: tags, when: when, lead: lead, tail: tail,
-                         headCol: one, netCol: one, timeCol: one });
+    return oppCard(g, michCard(g, { tags: tags, when: when, lead: lead, tail: tail,
+                         headCol: one, netCol: one, timeCol: one }));
   }
   // A coloured BORDER flags a Michigan win or a rival loss. A full maize box
-  // was too loud, so the winner's line keeps its own wash either way.
+  // was too loud, so the winner's line keeps its own colour either way.
   let flag = celebrated(g);
   let ring = flag ? celebrateColor(g) : null;
   // COMBINED reads its own rules (his calls 2026-10-14) -- see combPaint
@@ -1002,12 +1108,16 @@ function rowHtml(g, browse) {
     flag = !!c;
     ring = c ? [c, c + "44"] : null;
   }
-  return '<div class="row' + (flag ? " celebrate" : "") +
+  const filled = !!((paint ? paint.fill
+      : (VIEW === "rivals" && rivalsFill(g)) || keyFill(g) || marqueeFill(g))
+      || (imx && imx.shade));
+  // the winner's colour, under its own line or under the whole card
+  const bg = win && (win.win || michAhead(g)) ? winFill(win) : null;
+  const on = bg && { bg: bg, filled: filled };
+  const html = '<div class="row' + (flag ? " celebrate" : "") +
     (dimmed(g) ? " dimmed" : "") + (struck(g) ? " struck" : "") +
     (flatWin(g) ? " flatwin" : "") + (g.ot ? " ot" : "") +
-    ((paint ? paint.fill
-      : (VIEW === "rivals" && rivalsFill(g)) || keyFill(g) || marqueeFill(g))
-      || (imx && imx.shade) ? " rwash" : "") +
+    (bg && filled ? " rwash" : "") +
     // a rival winning a conference title reads dashed, the way a Michigan loss
     // does -- `mloss` cannot say it, Michigan not being in the game
     (paint && paint.dash && !sheetBorder ? " dsh" : "") +
@@ -1021,16 +1131,16 @@ function rowHtml(g, browse) {
     (dimmed(g) ? " rk-grey" : isUpset(g) ? " rk-upset" : "") +
     // a seeded game drops the rank column: the seed rides with the name
     ((seedOnly(g) || rankAfter(g)) ? " rk-no" : "") +
-    '" data-id="' + g.id + '" style="--winwash:' + shade(teamColor(win)) +
-    (ring ? ";--celeb:" + ring[0] + ";--celebring:" + ring[1] : "") + '">' +
+    '" data-id="' + g.id + '" style="' + (bg && filled ? colourVars(bg, true) : "") +
+    (ring ? "--celeb:" + ring[0] + ";--celebring:" + ring[1] : "") + '">' +
     // The header row: slot label left, DATE right. The date sits here rather
     // than in the meta column because this is the only way it lines up with
     // the header. No weekday -- his call 2026-09-10.
     '<div class="sport"' + col(headCol) + ">" +
       "<span>" + when + mark + "</span>" +
       '<span class="hdate">' + fmtDate(g.date) + "</span></div>" +
-    '<div class="teams">' + teamLine(away, g.sport, g.season, seedOf(g, away), g) +
-      teamLine(home, g.sport, g.season, seedOf(g, home), g) + "</div>" +
+    '<div class="teams">' + teamLine(away, g.sport, g.season, seedOf(g, away), g, on) +
+      teamLine(home, g.sport, g.season, seedOf(g, home), g, on) + "</div>" +
     // network on the away team's line, time on the home team's
     // ABC READS RED on a football card (his call 2026-09-25); every other
     // network keeps the card's own colour
@@ -1039,6 +1149,7 @@ function rowHtml(g, browse) {
       esc(netLabel(primaryNet(g.nets)) || "—") + '</div><div class="mrow"' +
       col(timeCol) + ">" + fmtTime(g.time) + "</div></div>" +
     '<div class="tags">' + tags.join("") + "</div></div>";
+  return bg && filled ? inlineOn(html, bg, true) : html;
 }
 
 /* MICHIGAN view (trial, his call 2026-09-11). One card per Michigan game, in
@@ -1858,8 +1969,7 @@ function michCard(g, p) {
   } else {
     chipHtml = parts.map(p => wrap(p)).join(SEP);
   }
-  // a postseason win, or a win over Ohio State, Michigan State or Notre Dame,
-  // washes the WHOLE card in the opponent's colour instead of its stripe.
+  // a win he shaded fills the WHOLE card with the opponent's colour.
   // THE WASH IS HIS SHEET'S DECISION AND NOTHING ELSE (his call 2026-09-14).
   // It used to fall back to rules of my own -- postseason, a conference title,
   // a rival, a Big Ten Tournament won -- which he has now retired in favour of
@@ -1871,7 +1981,9 @@ function michCard(g, p) {
   const cuNcaa = cuCbb && (g.stage || "").indexOf("NCAA Tournament") === 0;
   const cuIvyFinal = cuCbb && g.stage === "Ivy Madness | Championship";
   const cuIvy = cuCbb && (g.stage || "").indexOf("Ivy Madness") === 0;
-  const bigWin = !!mx.shade || cuNcaa || cuIvy;
+  // ...AND ONLY ON A WIN (his call 2026-12-30): two Red Wings playoff defeats
+  // were shaded in the Sheet by a slip of the row, and stood out as wins
+  const bigWin = (!!mx.shade && !lost) || cuNcaa || cuIvy;
   // a CORNELL hockey NCAA Tournament LOSS greys the seed and the ranking (his
   // call 2026-09-18)
   const ncaaLoss = fid === CORNELL && g.sport === "CHK" && lost &&
@@ -1913,9 +2025,9 @@ function michCard(g, p) {
     : st === "NCAA Tournament | Championship" ? "#005eb8"
     : st === "CFP | Championship" ? "#c28c19" : null;
   // "Opponent" in his Border column means THEIR colour (his call 2026-09-13),
-  // brightened the way a rival-loss border is on the other views -- the card
-  // wash is the same colour lightened toward the page, so the border reads as
-  // the deeper version of it.
+  // brightened the way a rival-loss border is on the other views, so it stands
+  // off a card filled with the same colour. On a WIN it follows the Michigan
+  // view's golds too, or Notre Dame's gold card wore a navy-grey frame.
   const bword = String(mx.border || "").trim().toLowerCase();
   // A WIN IN THE NCAA TOURNAMENT OR THE CFP takes the same grey frame as a
   // preseason tournament when he has given no border of his own (his call
@@ -1960,7 +2072,7 @@ function michCard(g, p) {
   // is untouched, this is the frame alone.
   const CU_RING = { "2514": "#e8c34a" };      // Quinnipiac
   const bc = bword === "opponent"
-    ? (cuPlain && CU_RING[opp.id]) || brighten(teamColor(opp), 130)
+    ? (cuPlain && CU_RING[opp.id]) || brighten(lost ? teamColor(opp) : viewColor(opp), 130)
     : cuNcaa ? "#4d9ae0" : cuIvyFinal ? "#0f6a37"
     : michColour(mx.border) || finalRing ||
       // a PRESEASON TOURNAMENT carries a grey frame of its own (his call
@@ -2013,8 +2125,7 @@ function michCard(g, p) {
     const t = fmtTime(g.time).replace(/(am|pm)$/, " $1").toUpperCase();
     // NO-HITTER is the only chip left (his call 2026-09-18)
     const chips = mx.nohit ? chip("champ", "No-Hitter") : "";
-    return '<div class="row' + cls + '" data-id="' + g.id + '" style="--winwash:' +
-      shade(teamColor(opp)) + ring + '">' +
+    return '<div class="row' + cls + '" data-id="' + g.id + '" style="' + ring + '">' +
       '<div class="sport"' + col(p.headCol) + "><span>" + fmtDate(g.date) + " | " +
       esc(g.dow + " " + t + (net ? " | " + netLabel(net) : "")) + "</span></div>" +
       '<div class="teams">' + oppLine + "</div>" +
@@ -2027,8 +2138,7 @@ function michCard(g, p) {
     const nets = g.nets || [];
     const net = PRO_NATIONAL.find(n => nets.indexOf(n) > -1) || "";
     const t = fmtTime(g.time).replace(/(am|pm)$/, " $1").toUpperCase();
-    return '<div class="row' + cls + '" data-id="' + g.id + '" style="--winwash:' +
-      shade(teamColor(opp)) + ring + '">' +
+    return '<div class="row' + cls + '" data-id="' + g.id + '" style="' + ring + '">' +
       '<div class="sport"' + col(p.headCol) + "><span>" + fmtDate(g.date) + " | " +
       esc(g.dow + " " + t + (net ? " | " + netLabel(net) : "")) + "</span></div>" +
       '<div class="teams">' + oppLine + "</div></div>";
@@ -2063,8 +2173,7 @@ function michCard(g, p) {
     }
     const mySeed = m.seed ? '<span class="mrk2" style="color:' +
       ((PRO_BOX[fid] || {}).seed || "var(--rank)") + '">' + m.seed + "</span>" : "";
-    return '<div class="row' + cls + '" data-id="' + g.id + '" style="--winwash:' +
-      shade(teamColor(opp)) + ring + '">' +
+    return '<div class="row' + cls + '" data-id="' + g.id + '" style="' + ring + '">' +
       '<div class="sport"' + col(stageCol || p.headCol) + "><span>" + head + "</span></div>" +
       '<div class="teams">' + oppLine + "</div>" +
       '<div class="tags mdets">' + mySeed + '<span class="mdl"><span class="mdet">' +
@@ -2074,15 +2183,13 @@ function michCard(g, p) {
   // third row of CHIPS like TV Windows' -- no record box
   if (g.sport === "NFL") {
     const nf = nflParts(g);
-    return '<div class="row' + cls + '" data-id="' + g.id + '" style="--winwash:' +
-      shade(teamColor(opp)) + ring + '">' +
+    return '<div class="row' + cls + '" data-id="' + g.id + '" style="' + ring + '">' +
       '<div class="sport"' + col(stageCol || p.headCol) + "><span>" + nf.head +
       "</span></div>" +
       '<div class="teams">' + oppLine + "</div>" +
       (nf.chips ? '<div class="tags">' + nf.chips + "</div>" : "") + "</div>";
   }
-  return '<div class="row' + cls + '" data-id="' + g.id + '" style="--winwash:' +
-    shade(MICH_WASH[opp.id] || teamColor(opp)) + ring + '">' +
+  return '<div class="row' + cls + '" data-id="' + g.id + '" style="' + ring + '">' +
     '<div class="sport"' + col(stageCol || p.headCol) + "><span>" + head +
       "</span></div>" +
     '<div class="teams">' + oppLine + "</div>" +
@@ -4460,8 +4567,10 @@ async function init() {
   const r = await Promise.all([
     fetch("games.json" + v).then(x => x.json()),
     fetch("colors.json" + v).then(x => x.json()).catch(() => ({})),
-    fetch("crests.json" + v).then(x => x.json()).catch(() => ({}))]);
+    fetch("crests.json" + v).then(x => x.json()).catch(() => ({})),
+    fetch("wincrests.json" + v).then(x => x.json()).catch(() => ({}))]);
   GAMES = r[0].games; TEAMS = r[0].teams; COLORS = r[1]; CRESTS = r[2];
+  WINCRESTS = r[3];
   // which ids two SPORTS share, so their tag keys carry one (see tagKey)
   CROSS_SPORT_IDS = crossSportIds(GAMES);
   ORDER = r[0].order || {};

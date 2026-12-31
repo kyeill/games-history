@@ -1403,11 +1403,13 @@ rival, a Big Ten Tournament actually won -- and he has retired all of them in
 favour of the Shade column. A season whose column is empty simply has no
 washes, which is why BASKETBALL currently shows none: only the football tab is
 filled in (194 games carry a value, 59 of them true). That is not a bug.
+**Only a win fills, whatever the Sheet says** (his call 2026-12-30): two Red
+Wings defeats were shaded, 2004 at Nashville (Game 4) and 2008 Dallas (Game 5),
+while the Game 6 that won each series was not.
 `CAPS_B1G_TOURN` still drives CAPITALISATION, so it is not dead code.
 
-**NOTRE DAME WASHES GOLD**, the one exception to "yellow belongs to Michigan"
-in colors.py (2026-09-14). Their #C99700 is an antique gold, dark enough that
-its wash (#60563b) cannot be mistaken for maize.
+**NOTRE DAME IS GOLD ON THE MICHIGAN VIEW** (2026-09-14), #C99700, and navy
+elsewhere. Since 2026-12-30 it has company there -- see TRUE COLOURS.
 
 **THE GREY PLACEHOLDER BOX READS WHITE** (2026-09-14). A Michigan card he has
 given no uniform or box colours paints both bubbles #4a4a52 with white text,
@@ -1497,10 +1499,10 @@ and never re-fetched (`season_over`), so with the Actions cache restored a
 daily run pulls only the current season and the upcoming week. Without it every
 run would re-download fifteen years from ESPN.
 
-**output/ is gitignored but two files inside it are not.** `colors.json` and
-`crests.json` are copied into docs/ by site.py, so a runner starting with an
+**output/ is gitignored but three files inside it are not.** `colors.json`,
+`crests.json` and `wincrests.json` are copied into docs/ by site.py, so a runner starting with an
 empty output/ would crash the build. `.gitignore` therefore ignores `output/*`
-and re-includes those two -- a directory-level `output/` ignore CANNOT be
+and re-includes those three -- a directory-level `output/` ignore CANNOT be
 undone by a negation inside it.
 
 **The daily job must never commit docs/tags.json.** It is the app's own shared
@@ -1697,10 +1699,37 @@ early rounds.
 
 ## Colours and crests
 
-**A wash and a stripe want different colours.** sports-daily and standings use
-maize `#ffcb05` for Michigan because it is drawn as a stripe. Lightened into a
-row wash, maize is nearly the page's ink. This project keeps ESPN's navy and
-deliberately does **not** read the shared `Colors` sheet tab.
+**TRUE COLOURS (his calls 2026-12-30, not to be undone).** Every win wears the
+winner's real colour instead of a lightened wash. He picked it from mockups: a
+FADE for an ordinary win, the WHOLE CARD for a filled one, so the games he shades
+still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
+`--winwash`) now means that colour. His calls inside it:
+
+- **Team logos, not all-white ones**, except where the team's own would vanish.
+- **Michigan's wins are MAIZE** on College and Rivals, filled cards included
+  (he saw navy cards with maize type and said "let's just go maize"). Solid,
+  never faded: navy type needs maize behind all of it.
+- **Black-and-gold schools are DARK GOLD on the Michigan view only**
+  (`MICH_VIEW`), GREY everywhere else. Providence is grey on both.
+- **Central Arkansas is purple**; ESPN only has its greys.
+
+What it cost to get right:
+
+- **The old crests looked terrible on their own colours** (Ohio State's most of
+  all), and a glow made it worse. ESPN's team API carries versions drawn for the
+  job: `primary_logo_on_primary_color` and `primary_logo_white`. The originals
+  are 4096px, so they come through ESPN's `combiner` at 96px.
+- **Type has to be set on the coloured element, not just in a variable.**
+  `--ink` was refitted to navy on maize and the name stayed white, because an
+  inherited `color` is already computed on `body`. Hence the
+  `.tl.won,.row.rwash,.row.mwash,.row.wfade{color:var(--ink)}` rule.
+- **`wincrests.py` repeats `trueFill`'s sum** (`fill`). Change one, change both,
+  then run it with `--all`.
+- Checked by reading the contrast of every piece of text on a coloured card, all
+  16 views over all years: nothing under 4.4:1. Run that again after a change.
+
+**The colours do not come from the shared `Colors` sheet tab**, which
+sports-daily and standings read (his instruction when this project started).
 
 **Nine schools return `#000000` as their primary** (Appalachian State, Army,
 Bryant, Cincinnati, Davidson, Milwaukee, Providence, UCF, Vanderbilt) and would
@@ -2524,7 +2553,8 @@ circle of radius 0.40 about centre. **Measure it, do not eyeball it** -- the
 first version put the card corners at 0.408 and would have been clipped. The
 shipped card is 0.20-0.80 by 0.26-0.74, furthest mark 0.383.
 
-**YELLOW BELONGS TO MICHIGAN.** Nine other schools washed yellow and were
+**YELLOW BELONGS TO MICHIGAN** (on every tab but Michigan's own, since
+2026-12-30 -- see TRUE COLOURS). Nine other schools washed yellow and were
 moved to their other colour. Six of them are black-and-gold schools
 (Appalachian State, Central Florida, Colorado, Iowa, Missouri, Vanderbilt), so
 they now wash GREY and are not distinguishable from one another -- the honest
@@ -2604,8 +2634,8 @@ and gives the team line the full width -- so the rating went back after the
 name. Michigan's rank became a navy-on-maize box at the far right of the
 uniform row (`.mrank`, margin-right 6px so it sits under the score, whose line
 carries 6px of right padding). The Dense / Compact switch is gone: with the
-rows fixed there was nothing left for it to move. A postseason win or a win
-over a rival washes the whole card (`.mwash`) instead of the name line.
+rows fixed there was nothing left for it to move. A win he shades fills the
+whole card (`.mwash`).
 Then the uniform moved INTO the score and rank boxes (jersey behind the
 score, pants behind Michigan's rank, accessories as the text), Michigan's
 rank moved beside the score, the TV details went into the header only when

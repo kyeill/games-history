@@ -152,7 +152,13 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .teams{grid-area:teams;display:flex;flex-direction:column;gap:3px}
 .tl{display:grid;grid-template-columns:22px 20px 1fr auto;align-items:center;
   gap:8px;padding:2px 6px 2px 7px;margin-left:-7px;border-radius:5px}
-.tl.won{background:var(--winwash)}
+/* THE WINNER'S REAL COLOUR (his calls 2026-12-30), fading out along the line;
+   Michigan's maize runs the whole way, its navy type needing it behind it */
+.tl.won{background:linear-gradient(90deg,var(--winwash) 30%,var(--card))}
+.tl.won.flat{background:var(--winwash)}
+/* restated on every coloured surface: inherited type keeps the BODY's white,
+   and colourVars' navy never reaches it (found on Michigan's maize) */
+.tl.won,.row.rwash,.row.mwash,.row.wfade{color:var(--ink)}
 /* a Rivals loss that matters fills the whole card (his call 2026-09-17) */
 .row.rwash{background:var(--winwash)}
 .row.rwash .tl.won{background:transparent}
@@ -234,7 +240,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* overtime: the winning score is underlined, instead of an OT chip */
 .row.ot .tl.won .sc{text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:2px}
-.tl:not(.won) .nm,.tl:not(.won) .sc{color:#a9afb0}
+.tl:not(.won) .nm,.tl:not(.won) .sc{color:var(--loser,#a9afb0)}
 .sc{font-size:14.6px;font-variant-numeric:tabular-nums;font-weight:600;
   min-width:30px;text-align:right}
 /* just the kickoff time now -- the network moved back to the bottom left */
@@ -295,9 +301,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    score, which sits on it bare. The Tigers' regular season (his call
    2026-09-18) and, since 2026-09-27, every Cornell hockey card -- he colours
    no score box there, so a win is the band and nothing else carries one. */
-.row.mich.band .tl.won{background:var(--winwash);border-radius:5px;margin-left:-7px;
+.row.mich.band .tl.won{border-radius:5px;margin-left:-7px;
   padding-left:7px;padding-right:0}
-.row.mich.band .tl.won .mstripe{background:transparent}
 /* THE SCORE KEEPS THE PLAYOFF BOX'S GEOMETRY (his catch 2026-09-27), only
    without its colour: the same width, the same padding, the same centred
    figures and the same weight. Shrinking the box to the text is what pushed
@@ -331,7 +336,10 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   column-gap:7px;align-items:baseline;align-content:center;min-width:0;
   height:26px;padding:0 6px 0 7px;margin-left:-7px;border-radius:5px}
 .row.mich .mstripe .crest{align-self:center}
-.row.mich .tl.won .mstripe{background:var(--winwash)}
+/* ...and on a one-team card the fade is the CARD's, header and footer with it */
+.row.mich.wfade{background:linear-gradient(90deg,var(--winwash) 12%,var(--card) 78%)}
+/* a win OVER Michigan (Cornell's) keeps its maize to the edge, for the navy */
+.row.mich.wfade.flat{background:var(--winwash)}
 /* name then rating: the name shortens first, the rating stays whole */
 /* every piece of the team line centres against the name (his call
    2026-09-11): the rating, the seed, the rank */
@@ -381,9 +389,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    painted grey inline, so a game with no uniform cannot inherit maize */
 .row.mich .mrank{min-width:calc(7.2ch + 16px)}
 .row.mich.mich-cfb .mrank{min-width:calc(5.4ch + 16px)}
-/* a postseason win or a win over a rival washes the whole card */
+/* a win he shaded in the Sheet: the whole card in the opponent's colour */
 .row.mich.mwash{background:var(--winwash)}
-.row.mich.mwash .tl.won .mstripe{background:transparent}
 /* the detail row reads like the header -- plain grey text, no chips (his call
    2026-09-11): finish, location, event, series, shows, his Big Ten note */
 /* the third row: his details at the left, Michigan's rank box at the right,
@@ -396,7 +403,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    disturb the detail text or the rank box beside it. */
 .row.mich .tags.mdets{position:relative}
 .row.mich .mstar{position:absolute;left:0;top:50%;transform:translateY(-50%);
-  width:22px;text-align:center;color:#ffcb05;font-weight:700;font-size:15.1px;
+  width:22px;text-align:center;color:var(--maize);font-weight:700;font-size:15.1px;
   line-height:1}
 .row.mich.dimmed .mstar{color:#8a8a92}
 /* a hockey series card: the team's own rank, under the opponent's rank column
@@ -496,6 +503,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261231-024125"></script>
+<script src="app.js?v=20261230-221538"></script>
 </body>
 </html>

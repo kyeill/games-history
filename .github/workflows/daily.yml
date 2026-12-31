@@ -202,6 +202,15 @@ jobs:
         if: steps.clock.outputs.go == 'yes'
         run: python colors.py --write
 
+      # the logo a NEW team wears on its own colour. A miss leaves that team
+      # its ordinary crest and the next build asks again, so it never fails
+      # the run (his rule: a notification means something actually failed)
+      - name: Measure logos for new teams
+        if: steps.clock.outputs.go == 'yes'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python wincrests.py
+
       - name: Build the site
         if: steps.clock.outputs.go == 'yes'
         run: python site.py
@@ -216,9 +225,9 @@ jobs:
           git config user.email "actions@github.com"
 
           stage() {
-            git add docs/app.js docs/games.json docs/colors.json docs/crests.json \
+            git add docs/app.js docs/games.json docs/colors.json docs/crests.json docs/wincrests.json \
                     docs/index.html docs/sw.js docs/manifest.webmanifest \
-                    output/colors.json output/crests.json data/uscho data/nfl-key.json data/nfl-seeds.json data/pro-seeds.json data/mlb-walkoff.json data/mlb-lines.json data/conf-map.json data/kickoff.json data/final-rank.json data/conf-place.json data/champs.json data/sheet-cache || true
+                    output/colors.json output/crests.json output/wincrests.json data/uscho data/nfl-key.json data/nfl-seeds.json data/pro-seeds.json data/mlb-walkoff.json data/mlb-lines.json data/conf-map.json data/kickoff.json data/final-rank.json data/conf-place.json data/champs.json data/sheet-cache || true
           }
 
           # IT STANDS ON WHAT MAIN HOLDS NOW AND THEN COMMITS (his call

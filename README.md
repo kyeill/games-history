@@ -38,7 +38,8 @@ By hand, in this order:
 
 ```
 python harvest.py    ESPN + his Google Sheet -> output/games.json  (applies rules.py)
-python colors.py     the row-wash colour per team -> output/colors.json
+python colors.py --write   the colour per team -> output/colors.json
+python wincrests.py  the logo each team wears on its own colour -> output/wincrests.json
 python seed_series.py  series + Buy Game tags -> docs/tags.json (merges)
 python series_scan.py  new series candidates -> output/series_review.txt (review first)
 python site.py       build the app -> docs/  (GitHub Pages serves this)
@@ -442,9 +443,9 @@ no chips -- in his order: the finish or rating (left out on a CFP or
 NCAA card, whose header already names the round), location, event, the home &
 home family, Big Noon, GameDay, anything else, his Big Ten note -- "Big Noon
 Kickoff" and "College GameDay" shorten to "Big Noon" and "GameDay" when the row
-would run onto a second line. A postseason win, or a win over Ohio State,
-Michigan State or Notre Dame, washes the whole card in the opponent's colour; a
-loss is dashed and muted. His details come from HIS GOOGLE SHEET, read by `harvest.py` -- one tab per
+would run onto a second line. A win fades across the card from the opponent's
+real colour; a win with the Sheet's Shade column set fills the whole card with
+it; a loss is muted. His details come from HIS GOOGLE SHEET, read by `harvest.py` -- one tab per
 team archive (`SHEET_TABS`: Michigan CFB / CBB / HKY, Cornell HKY / CBB,
 Lions, Tigers, Red Wings, Pistons, Cavaliers) plus the ratings, locations,
 results and seeds tabs. Per game it carries his emoji, border colour, caps
@@ -489,9 +490,11 @@ data lives in `data/`: `pro-seeds.json`, `pro-place.json`, `pro-champs.json`,
 `nfl-key.json`, `nfl-seeds.json`, `mlb-walkoff.json` and `mlb-lines.json`.
 
 **The row** is variant C of the three mocked, minus the left rail: the winning
-team's line takes a lightened wash of its colour, the loser's line stays plain.
-Kyle chose it over washing the whole row, which turns a long list into a colour
-chart.
+team's line takes its REAL colour, fading out to the right (his calls
+2026-12-30; a lightened wash before that), and the loser's line stays plain.
+Kyle chose the line over the whole row, which turns a long list into a colour
+chart. A result that mattered fills the whole card. Michigan's own wins are solid
+maize with navy type. See "Colours" below.
 
 **Row borders and italics, in one table.** Michigan's presence decides first,
 and two rivals playing each other cancel out -- one of them had to win, so
@@ -515,13 +518,13 @@ blue `#0088ce`, the NCAA final in NCAA blue `#005eb8`, the CFP title game in
 CFP gold `#c28c19`. Wins only -- reaching a final is not winning one -- and a
 final outranks the `border` column in `michigan.csv`.
 
-(On the **Michigan view** the whole card washes in the opponent colour for a
-postseason or rival win -- but a **Big Ten Tournament** win washes only in a
-year the tournament was won, 2016-17 / 2017-18 / 2024-25, or against a rival.)
+(On the one-team views -- **Michigan, Cornell, Detroit** -- the whole card fills
+with the opponent's colour where the Sheet's **Shade** column says so, and only
+on a win. Every other win is the same colour as a fade.)
 
 **A coloured border flags a result he wants to see: Michigan won, or a rival
 lost.** A full maize box was tried first and was too loud, so the frame carries
-the flag and the winner's line keeps its own wash. A Michigan win is maize; a
+the flag and the winner's line keeps its own colour. A Michigan win is maize; a
 rival losing takes **the colour of whoever beat them** — Penn State over
 Michigan State reads Penn State slate. So an Oregon win over Ohio State is
 marked with Michigan nowhere near it (17 such games in CFB alone), and a
@@ -630,16 +633,33 @@ state, which is why the sport is added only across sports. See NOTES.
 
 ## Colours (`colors.py`)
 
-Started fresh rather than reading sports-daily's `Colors` sheet tab, because a
-**wash** and a **stripe** want different answers — those projects use maize for
-Michigan, but a lightened maize is nearly the page's own ink, so the per-line
-wash wants the navy.
+**A win wears the winner's real colour, on every tab** (his calls 2026-12-30).
+
+| card | an ordinary win | a win that is filled |
+|---|---|---|
+| one team (Michigan, Cornell, Detroit) | the card fades from the opponent's colour | the whole card, solid |
+| two teams (College, Rivals) | the winner's line fades | the whole card, solid |
+
+Which games fill, frame or dash did not change. Three things keep it readable,
+all in `app.js`: `trueFill` darkens a colour only until white reads on it,
+`fitText` lifts a header's own colour (FOX yellow, NBC blue) until it reads, and
+`winCrest` puts on the logo ESPN draws for that colour. `wincrests.py` picks that
+logo, falling back to the all-white one where the team's own would vanish; the
+daily build runs it for new teams, and a miss never fails the build.
+
+- **Michigan's wins are maize** with navy type, solid rather than faded.
+- **On the Michigan tab only**, Notre Dame and the black-and-gold schools (Iowa,
+  Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`.
+  Everywhere else those schools are grey, so yellow there means Michigan.
+- An older Detroit opponent keeps the colour and crest of its own era.
+
+The colours do not come from sports-daily's `Colors` sheet tab.
 
 Two overrides where ESPN is wrong (Syracuse returns navy for an orange school;
 Texas returns a muddy tan for burnt orange) plus one rule: a **desaturated
 near-black primary falls back to ESPN's alternate**, because nine schools
-return `#000000` and every one of them would wash to the same grey. That rule
-picks up Iowa's gold `#fcd116` on its own, which is what sports-daily uses.
+return `#000000` and every one of them would come out the same grey. The rule
+alone would give Iowa its gold, so the schools he wants grey are in `OVERRIDES`.
 
 ## Upcoming games and the daily build
 
@@ -693,7 +713,8 @@ current season and the upcoming week rather than the whole archive.
 | `site.py` | builds `docs/` -- HTML, CSS, icons, manifest, service worker |
 | `app.js` | the whole client app; `site.py` fills its `__PLACEHOLDERS__` |
 | `art/` | the app icon: `icon.svg` and the PNGs `site.py` copies into `docs/` |
-| `colors.py` | row-wash colour per team (`--write` refreshes new teams) |
+| `colors.py` | the colour a win wears, per team (`--write` refreshes new teams) |
+| `wincrests.py` | which of ESPN's logos goes on that colour (`--all` measures every team again) |
 | `logos.py` | ported from sports-daily; measures both crest variants |
 | `seed_series.py` | Home & Home / Neutral & Neutral / Annual / Buy Game tags |
 | `series_scan.py` | review tool, not part of the build: finds series candidates for `seed_series.py` |

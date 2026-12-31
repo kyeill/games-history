@@ -1,9 +1,10 @@
 cache/
 __pycache__/
-# output/ is generated, but two small files must ride along for the cloud
-# build: a runner starts with an empty output/ and site.py copies both into
+# output/ is generated, but three small files must ride along for the cloud
+# build: a runner starts with an empty output/ and site.py copies them into
 # docs/. crests.json also saves measuring 189 crests over the network on a
-# cold run (his call 2026-09-12).
+# cold run (his call 2026-09-12), and wincrests.json 373 logos (2026-12-30).
 output/*
 !output/colors.json
 !output/crests.json
+!output/wincrests.json

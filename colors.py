@@ -1,10 +1,11 @@
-"""The row-wash colour for every team in the archive.
+"""The colour a win wears, for every team in the archive.
 
-Started fresh for this project (Kyle's call 2026-09-09) rather than reading
-sports-daily's `Colors` sheet tab, because a WASH and a STRIPE want different
-answers -- standings/site.py records the same reasoning. Michigan is the clear
-case: those projects use maize #ffcb05 for a stripe, but the wash wants the
-navy, because a lightened maize is nearly the page's own ink.
+This file holds the team's REAL colour; app.js (`trueFill`) moves it only as far
+as white type needs. Wins were a lightened WASH of it until 2026-12-30, which is
+the word the older notes here use.
+
+Kept apart from sports-daily's `Colors` sheet tab (Kyle's call 2026-09-09).
+Michigan is maize, and app.js paints it undarkened (`winFill`).
 
 Two sources of truth, in order:
   1. OVERRIDES below, for the handful ESPN gets wrong.
@@ -95,6 +96,8 @@ OVERRIDES = {
     "2008": ("0077c8", "Alabama Huntsville: blue"),
     "298": ("236192", "Alaska: blue, not the gold"),
     "2144": ("000000", "Colorado College: black, not the gold"),
+    # ESPN gives only their two greys (his call 2026-12-30: purple)
+    "2110": ("582c83", "Central Arkansas: the university's own purple"),
     # ESPN offers Georgia Tech only old gold and WHITE, neither usable, so this
     # is the school's real navy rather than an ESPN value.
     "59": ("003057", "Georgia Tech: Tech navy; ESPN's only alternative is white"),
@@ -114,6 +117,31 @@ OVERRIDES = {
     "nfl-7": ("fc4c02", "Broncos: orange, not the navy"),
     "nba-11": ("ffd520", "Pacers: yellow, not the navy"),
     "nba-18": ("f58426", "Knicks: orange, not the blue"),
+}
+
+# THE MICHIGAN VIEW ALONE (his calls 2026-12-30). A black school's card came out
+# grey beside every other win, so there the black-and-gold ones wear their gold;
+# app.js darkens it until white reads, which leaves it nearer bronze than maize.
+# Every OTHER tab keeps the black above: maize is a winner's colour there, and he
+# looked at both side by side and kept yellow for Michigan. Providence is grey on
+# both -- black, white and silver is what they are. Shipped as "mich" in
+# colors.json.
+MICH_VIEW = {
+    "87": "c99700",      # Notre Dame, antique gold (his call 2026-09-16)
+    "2294": "fcd116",    # Iowa
+    "2392": "ffcd00",    # Michigan Tech, from its brand guide
+    "2815": "b5a36a",    # Lindenwood (PMS 4515)
+    "2022": "ffb60f",    # American International (PMS 1235)
+    "2670": "ffaf00",    # VCU
+    "2026": "ffcd00",    # Appalachian State
+    "2116": "b4a169",    # Central Florida
+    "119": "ffc229",     # Towson
+    "2029": "e0aa0f",    # Arkansas-Pine Bluff
+    "299": "eba91b",     # Long Beach State (PMS 124)
+    "94": "ffc82e",      # Northern Kentucky
+    "38": "cfb87c",      # Colorado
+    "338": "fdbb30",     # Kennesaw State
+    "2572": "ffc72c",    # Southern Miss
 }
 
 NEAR_BLACK = 36      # luminance below this reads as black on a light wash
@@ -166,7 +194,7 @@ def build(verbose=True):
         out[tid] = hexc
         if why != "ESPN primary":
             notes.append((t["short"], hexc, why))
-    json.dump(out, open(os.path.join(OUT, "colors.json"), "w",
+    json.dump(dict(out, mich=MICH_VIEW), open(os.path.join(OUT, "colors.json"), "w",
                         encoding="utf-8"), separators=(",", ":"), sort_keys=True)
     if verbose:
         print("%d teams -> output/colors.json" % len(out))
