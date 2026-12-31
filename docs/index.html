@@ -120,13 +120,13 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    column, the card's own side padding, and the meta column's floor. */
 @media (min-width:1240px){
   #list{grid-template-columns:repeat(3,1fr);gap:9px}
-  #list .row{padding:10px 11px;column-gap:10px}
+  #list .row{--px:11px;column-gap:10px}
   #list .meta{min-width:72px;padding-left:10px}
 }
 #list .empty{grid-column:1/-1}
 
 .row{display:grid;background:var(--card);border:1px solid var(--line);
-  border-radius:9px;padding:10px 13px;
+  border-radius:9px;--px:13px;padding:10px var(--px);
   grid-template-columns:1fr auto;
   /* meta occupies ONLY the teams row, so its two rows can be made to match
      the two team lines exactly. Spanning the header row too put it 64px out. */
@@ -293,6 +293,16 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    score and Michigan's rank in uniform-coloured boxes -- and one chip row */
 .row.mich{grid-template-columns:1fr;grid-template-areas:"sport" "teams" "tags"}
 .row.mich .sport{flex-wrap:wrap;row-gap:2px;justify-content:flex-start}
+/* THE HEADER BAND (his call 2026-12-31): a special win on the Michigan tab fills
+   its header strip, inside the opponent's 2px border. Every header on that tab
+   sits 3px higher, so a banded one lines up with its neighbours; the space comes
+   back below it, and nothing under the header moves. The strip runs 1px UNDER the
+   border, or a hairline of card colour shows between them on a scaled screen. */
+.row.mich.mv .sport{margin-top:-3px;margin-bottom:8px}
+.row.mich.hb .sport{margin:-10px calc(0px - var(--px)) 5px;
+  padding:7px var(--px) 3px;border-radius:8px 8px 0 0;
+  background:var(--band)}
+.row.mich.hb .sport,.row.mich.hb .sport *{color:var(--bandink)!important}
 /* the date is piped onto the end of the header rather than pinned to the right
    edge (his call 2026-09-11), so it takes the header style: same size, same
    colour, uppercase, same letter-spacing. Tabular figures stay. */
@@ -516,6 +526,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261231-091413"></script>
+<script src="app.js?v=20261231-135627"></script>
 </body>
 </html>

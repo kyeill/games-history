@@ -22,6 +22,9 @@ Written to output/wincrests.json, one short row a team:
     m  the same for the Michigan view, only where MICH_VIEW changes the colour
     w  1 when a white version exists -- the LOSER's logo on a filled card
 
+HE PICKED A FEW BY EYE (`PICKS`), and those win over the measuring. There "c" or
+"m" is the version's full ESPN name instead of a letter.
+
 A team ESPN has none of this for is written as {} and keeps its ordinary crest.
 The images come through ESPN's resizer at 96px: the originals are 4096px and
 ~170KB, the resized ones ~4KB.
@@ -46,6 +49,13 @@ PRO = {"nfl": "football/nfl", "nba": "basketball/nba",
        "nhl": "hockey/nhl", "mlb": "baseball/mlb"}
 COLLEGE = ("basketball/mens-college-basketball", "football/college-football",
            "hockey/mens-college-hockey")
+
+# HIS LOGOS (his picks from drawn options, 2026-12-31), not to be undone.
+PICKS = {
+    "194": {"c": "primary_logo_on_black_color"},     # Ohio State, white with an outlined O
+    "87": {"m": "primary_logo_on_secondary_color"},  # Notre Dame, navy on the Michigan tab's gold
+    "2294": {"c": "primary_logo_on_black_color"},    # Iowa, the gold Hawkeye on black
+}
 
 INK = (255, 255, 247)
 PAGE = (18, 20, 20)
@@ -147,6 +157,9 @@ def build(everyone=False):
         for tid, row in rows:
             if row is not None:
                 have[tid] = row
+    for tid, his in PICKS.items():
+        if have.get(tid):
+            have[tid].update(his)
     json.dump(have, open(PATH, "w", encoding="utf-8"),
               separators=(",", ":"), sort_keys=True)
     print("%d logos measured, %d teams on file, %d without one: %s" % (

@@ -327,7 +327,8 @@ ranked. Nine cards take it; a December game keeps "DECEMBER TUESDAY", and a
 Peacock game outside the bracket keeps the plain day, which is why one or two
 read "TUESDAY | PEACOCK" instead. Label and window agree on all 530 cards.
 
-**THE GREY FRAME MARKS A TOURNAMENT WIN HE HAS NOT COLOURED** (2026-09-14).
+**THE GREY FRAME MARKS A TOURNAMENT WIN HE HAS NOT COLOURED** (2026-09-14; on a
+Michigan-tab WIN it is a grey header band since 2026-12-31).
 #8a8a92 goes on a preseason-tournament game and on ANY POSTSEASON GAME he has
 not coloured himself -- an ordinary bowl, the CFP, the NCAA Tournament -- all
 of them DASHED on a loss (his calls 2026-09-14). The Big Ten Championship Game
@@ -1706,6 +1707,10 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 `--winwash`) now means that colour. His calls inside it:
 
 - **Team logos, not all-white ones**, except where the team's own would vanish.
+  Three he then picked himself from drawn options (2026-12-31), `PICKS` in
+  wincrests.py: Ohio State's white logo with an outlined O on every tab, a navy ND
+  on the Michigan tab's gold, a gold Hawkeye on every tab. He passed on a
+  plain Block O, Brutus and the leprechaun.
 - **A filled card runs into the team's SECOND colour** (his idea and call
   2026-12-31), TILTED so it arrives from the bottom right corner. He took the tilt
   over a straight fade once he saw both beside ordinary wins. Black second colours
@@ -1724,7 +1729,10 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   (he saw navy cards with maize type and said "let's just go maize"). Solid,
   never faded: navy type needs maize behind all of it.
 - **Black-and-gold schools are DARK GOLD on the Michigan view only**
-  (`MICH_VIEW`), GREY everywhere else. Providence is grey on both.
+  (`MICH_VIEW`), GREY everywhere else. Providence is grey on both. **Iowa is
+  black on every tab** (his call 2026-12-31, "Iowa's yellow looks bad"): a bright
+  gold darkened until white reads turns OLIVE. Its gold is the corner of a filled
+  card. He passed on true gold with black type and on a browner gold.
 - **Central Arkansas is purple**; ESPN only has its greys.
 - **Borders are 2px** (his calls 2026-12-30: 3px from four mocked, then 2px here
   and on Soccer History), **except on a LOSS**, which keeps the original 1px:
@@ -1746,6 +1754,15 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   rule would have refused: he was shown each on the dark page and warned. Not to be
   undone. A team bordered differently by tab has a "view:id" key (Arizona State is
   gold on Cornell alone). The corner of a shaded card did not follow the picks.
+- **SPECIAL WINS MOVED FROM THE BORDER TO THE HEADER on the Michigan tab** (his
+  call 2026-12-31), so schools can wear yellow borders there. He chose the band over
+  a side stripe, a second ring outside the border and a coloured corner. "Anything
+  with a unique (non-opponent) border color", grey wins included; losses keep their
+  dashed grey. **Michigan tab ONLY**: College keeps "its own shading rules", and the
+  same games are shaded, bordered and dashed there as before 2026-12-30 (checked card
+  by card). Headers on the whole tab moved up 3px (4 "looks a little too high") so
+  banded and plain cards line up. `bandColours` in app.js, `.hb` and `.mv` in site.py;
+  `SPECIAL.michigan` is empty now, so the fallback border may be gold there.
 - **ESPN's second colour is often missing or wrong** (black for green-and-white
   Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.
 - He passed on brightening NCAA blue where the card is dark blue.

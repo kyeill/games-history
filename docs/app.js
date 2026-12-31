@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-091413";
+const BUILD = "20261231-135627";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -179,7 +179,8 @@ function secondColor(t) {
    border, on whichever kind of card. Two things stop a second colour:
      it reads as one of the SPECIAL borders used on this tab -- his worry when he
        raised the idea. Minnesota's gold beside Michigan's maize, say. Detroit's
-       tab has none, so gold is free there;
+       tab has none, nor the Michigan tab since special wins moved to the header
+       band (2026-12-31), so gold is free on both;
        -> the team's own colour, lifted until it shows on its card;
      it cannot be SEEN: black or navy on the dark page, or too near its own fill
        -> white (lifting their own colour made Chicago and Georgia pink).
@@ -187,8 +188,7 @@ function secondColor(t) {
    the grey of a loss. Every grey is one silver, clear of that grey.
    ALL OF THAT IS THE FALLBACK since 2026-12-31, when he picked a border for every
    opponent then showing one: COLORS.ring (BORDERS in colors.py) comes first. */
-const SPECIAL = { michigan: ["#ffcb05", "#0088ce", "#005eb8", "#c28c19"],
-                  cornell: ["#4d9ae0", "#0f6a37"], detroit: [] };
+const SPECIAL = { michigan: [], cornell: ["#4d9ae0", "#0f6a37"], detroit: [] };
 const SPECIAL_ELSE = ["#ffcb05", "#0088ce", "#0053b8", "#c28c19"];
 const RING_WHITE = "#f4f5f0", RING_SILVER = "#d0d3d6";
 const RINGS = {}, HEX6 = /^[0-9a-f]{6}$/;
@@ -234,6 +234,13 @@ function ringColor(t) {
     return clash(lift()) || apart(lift(), hexRgb("#7a7a82")) < 14 ? RING_WHITE : rgbHex(lift());
   };
   return (RINGS[key] = pick());
+}
+/* THE HEADER BAND of a special Michigan win: [strip, type]. Big Ten blue is a
+   shade deeper than elsewhere, so white reads on it. */
+function bandColours(c) {
+  if (c === "#ffcb05") return [c, NAVY];
+  if (c === "#0088ce") c = "#0076b3";
+  return [c, contrast([255, 255, 255], hexRgb(c)) >= 4.5 ? "#ffffff" : "#111111"];
 }
 /* A ONE-TEAM CARD, coloured: `html` is michCard's, and every sport's branch of
    it comes through here. */
@@ -320,7 +327,8 @@ function crest(t) {
    terrible", then team logos over all-white ones). An ordinary crest is drawn
    for a dark page and vanishes into its own colour, so the winner wears ESPN's
    version for that colour, or its white one where that does not read --
-   wincrests.py measures which. A crest from another ERA is his and stays. */
+   wincrests.py measures which, and holds the few he picked himself (2026-12-31),
+   filed under ESPN's full name. A crest from another ERA is his and stays. */
 function guidCrest(id, name) {
   return "https://a.espncdn.com/combiner/i?img=/guid/" + WINCRESTS[id].g + "/logos/" +
     name + ".png&amp;w=96&amp;h=96";
@@ -330,8 +338,8 @@ function winCrest(t) {
   if (t.logo || t.color || !w || !w.g) return crest(t);
   // Michigan's block M, navy on maize
   if (t.id === MICHIGAN) return guidCrest(t.id, "primary_logo_on_secondary_color");
-  return guidCrest(t.id, ((VIEW === "michigan" && w.m) || w.c) === "w"
-    ? "primary_logo_white" : "primary_logo_on_primary_color");
+  const k = (VIEW === "michigan" && w.m) || w.c;
+  return guidCrest(t.id, { p: "primary_logo_on_primary_color", w: "primary_logo_white" }[k] || k);
 }
 // the LOSER on a full card sits on somebody else's colour: white there, or on
 // maize the version drawn for a light page
@@ -2168,9 +2176,18 @@ function michCard(g, p) {
   if (((g.preseason || g.frame || bowlGame || ncaaGame) && lost) || bttLoss || cupLoss)
     cls += " predash";
   let ring = "";
+  // A SPECIAL WIN ON THE MICHIGAN TAB SAYS SO IN ITS HEADER, not its border (his
+  // call 2026-12-31): maize, Big Ten, NCAA, CFP and grey each fill the header
+  // strip, and the border goes back to the opponent, so a school can wear yellow.
+  // Wins only -- a loss keeps its dashed grey -- and no other tab: College and
+  // the rest have their own rules.
+  if (VIEW === "michigan") cls += " mv";
+  const band = VIEW === "michigan" && bc && bword !== "opponent" &&
+    oppLine.indexOf('class="tl won"') > -1 ? bandColours(bc) : null;
   if (bc) {
-    cls += " celebrate";
-    ring = ";--celeb:" + bc;
+    cls += " celebrate" + (band ? " hb" : "");
+    ring = ";--celeb:" + (band ? ringColor(opp) + ";--band:" + band[0] +
+      ";--bandink:" + band[1] : bc);
   }
   // A TOURNAMENT HEADER WEARS ITS TOURNAMENT'S COLOUR (his call 2026-09-14),
   // the same three the championship rings and the divider tiles use. NCAA blue
@@ -2450,7 +2467,10 @@ function fitFades() {
     const at = (p, from) => mixRgb(a, b, Math.max(0, Math.min(1, (p - from) / (1 - from))));
     const box = e => { range.selectNodeContents(e); return range.getBoundingClientRect(); };
     let from = FADE.from;
-    const bare = e => getComputedStyle(e).backgroundColor === "rgba(0, 0, 0, 0)";
+    // a header band is its own background, so its type is never on the fade
+    const banded = row.classList.contains("hb");
+    const bare = e => getComputedStyle(e).backgroundColor === "rgba(0, 0, 0, 0)" &&
+      !(banded && e.closest(".sport"));
     row.querySelectorAll(".sport>span:first-child,.nm,.mdl,.mdl span,.sc.mbox").forEach(e => {
       const q = box(e), c = rgbOf(e), p = place(q.right, q.top + q.height * .7);
       if (!q.width || !bare(e)) return;

@@ -514,9 +514,18 @@ there.)
 | a rival won | none | *italic* |
 | nobody's team | none | upright |
 
-A **final won** carries its own border: the Big Ten Tournament final in Big Ten
-blue `#0088ce`, the NCAA final in NCAA blue `#005eb8`, the CFP title game in
-CFP gold `#c28c19`. Wins only -- reaching a final is not winning one -- and a
+**On the Michigan tab a special win is marked by a HEADER BAND, not its border**
+(his call 2026-12-31), so a border there always means the opponent and a school can
+wear yellow. The header strip fills with the colour the border used to be: maize
+where `michigan.csv` says so, Big Ten blue, NCAA blue `#005eb8`, CFP gold `#c28c19`,
+or grey for a tournament win he gave no colour. Navy type on maize, white on the
+blues (Big Ten blue deepens to `#0076b3` for it), near-black on gold and grey. A win
+he marked "Opponent" has no band. Losses keep their dashed grey border. Every header
+on that tab sits 3px higher than elsewhere so the two kinds of card line up. No other
+tab has bands: College, Rivals, Cornell and Detroit keep their own rules.
+
+A **final won** picks its own colour: the Big Ten Tournament final, the NCAA final
+and the CFP title game. Wins only -- reaching a final is not winning one -- and a
 final outranks the `border` column in `michigan.csv`.
 
 (On the one-team views -- **Michigan, Cornell, Detroit** -- the whole card fills
@@ -654,16 +663,18 @@ all in `app.js`: `trueFill` darkens a colour only until white reads on it,
 `fitText` lifts a header's own colour (FOX yellow, NBC blue) until it reads, and
 `winCrest` puts on the logo ESPN draws for that colour. `wincrests.py` picks that
 logo, falling back to the all-white one where the team's own would vanish; the
-daily build runs it for new teams, and a miss never fails the build.
+daily build runs it for new teams, and a miss never fails the build. The few logos
+he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win.
 
 - **The corner of a filled card** (his call 2026-12-31) is a 150-degree fade in
   `site.py` (`.row.rwash,.row.mich.mwash`), in the colour `secondColor()` gives.
   `fitFades()` in `app.js` then starts it later on any card whose text would run
   into it. A team with no second colour stays solid.
 - **Michigan's wins are maize** with navy type; an ordinary one does not fade.
-- **On the Michigan tab only**, Notre Dame and the black-and-gold schools (Iowa,
-  Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`.
-  Everywhere else those schools are grey, so yellow there means Michigan.
+- **On the Michigan tab only**, Notre Dame and the black-and-gold schools
+  (Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`.
+  Everywhere else those schools are grey, so yellow there means Michigan. Iowa is
+  black on every tab, with its gold in the corner of a filled card.
 - An older Detroit opponent keeps the colour and crest of its own era.
 
 The colours do not come from sports-daily's `Colors` sheet tab.

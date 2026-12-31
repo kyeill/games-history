@@ -124,11 +124,12 @@ OVERRIDES = {
 # app.js darkens it until white reads, which leaves it nearer bronze than maize.
 # Every OTHER tab keeps the black above: maize is a winner's colour there, and he
 # looked at both side by side and kept yellow for Michigan. Providence is grey on
-# both -- black, white and silver is what they are. Shipped as "mich" in
-# colors.json.
+# both -- black, white and silver is what they are. IOWA LEFT THIS LIST the next
+# day ("Iowa's yellow looks bad": darkened, that bright gold turns olive) and is
+# black on every tab, its gold in the corner of a filled card. Shipped as "mich"
+# in colors.json.
 MICH_VIEW = {
     "87": "c99700",      # Notre Dame, antique gold (his call 2026-09-16)
-    "2294": "fcd116",    # Iowa
     "2392": "ffcd00",    # Michigan Tech, from its brand guide
     "2815": "b5a36a",    # Lindenwood (PMS 4515)
     "2022": "ffb60f",    # American International (PMS 1235)
