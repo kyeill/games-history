@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261230-223740";
+const BUILD = "20261230-224925";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -154,6 +154,66 @@ function viewColor(t) {
 }
 function winFill(t) {
   return t.id === MICHIGAN ? MAIZE : trueFill(viewColor(t));
+}
+/* A BORDER WEARS THE TEAM'S SECOND COLOUR (his call 2026-12-30): in its own
+   colour a frame disappeared into a card already filled with it. One team, one
+   border, on whichever kind of card. Two things stop a second colour:
+     it reads as one of the SPECIAL borders used on this tab -- his worry when he
+       raised the idea. Minnesota's gold beside Michigan's maize, say. Detroit's
+       tab has none, so gold is free there;
+       -> the team's own colour, lifted until it shows on its card;
+     it cannot be SEEN: black or navy on the dark page, or too near its own fill
+       -> white (lifting their own colour made Chicago and Georgia pink).
+   White too when the lifted colour would itself read as a special border or as
+   the grey of a loss. Every grey is one silver, clear of that grey. */
+const SPECIAL = { michigan: ["#ffcb05", "#0088ce", "#005eb8", "#c28c19"],
+                  cornell: ["#4d9ae0", "#0f6a37"], detroit: [] };
+const SPECIAL_ELSE = ["#ffcb05", "#0088ce", "#0053b8", "#c28c19"];
+const RING_WHITE = "#f4f5f0", RING_SILVER = "#d0d3d6";
+const RINGS = {}, HEX6 = /^[0-9a-f]{6}$/;
+function labOf(c) {
+  const v = c.map(x => (x /= 255) <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4));
+  const f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  const x = f((v[0] * .4124 + v[1] * .3576 + v[2] * .1805) / .95047),
+    y = f(v[0] * .2126 + v[1] * .7152 + v[2] * .0722),
+    z = f((v[0] * .0193 + v[1] * .1192 + v[2] * .9505) / 1.08883);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+// how different two colours LOOK, hue included: 0 is the same, 28 is "not that one"
+function apart(a, b) {
+  a = labOf(a); b = labOf(b);
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+function ringColor(t) {
+  const zone = TOP === "detroit" ? "detroit" : VIEW;
+  const own = viewColor(t).toLowerCase(), key = zone + t.id + own;
+  if (RINGS[key]) return RINGS[key];
+  const special = (SPECIAL[zone] || SPECIAL_ELSE).map(hexRgb);
+  const clash = c => special.some(s => apart(c, s) < 28);
+  const fill = winFill(t), white = [255, 255, 255];
+  // ESPN's alternate, or its PRIMARY for a team drawn in the alternate already
+  const T = TEAMS[t.id] || {};
+  const second = [(COLORS.alt || {})[t.id] || T.alt, T.color].map(h => (h || "").toLowerCase())
+    .find(h => HEX6.test(h) && apart(hexRgb("#" + h), hexRgb("#" + own)) > 25);
+  const pick = () => {
+    if (second) {
+      const c = hexRgb("#" + second), lab = labOf(c);
+      if (apart(c, white) < 12) return RING_WHITE;
+      if (lab[0] > 50 && Math.hypot(lab[1], lab[2]) < 9) return RING_SILVER;
+      // a deep blue may need a touch of light to show; past a quarter it has
+      // stopped being that colour (black never gets there)
+      let k = 0;
+      while (contrast(mixRgb(c, white, k), PAGE) < 3 && k <= .25) k += .01;
+      const seen = mixRgb(c, white, k);
+      if (k > .25 || apart(seen, fill) < 40) return RING_WHITE;
+      if (!clash(c) && !clash(seen)) return rgbHex(seen);
+    }
+    let k = 0;
+    const lift = () => mixRgb(hexRgb("#" + own), white, k);
+    while ((contrast(lift(), fill) < 2.4 || contrast(lift(), PAGE) < 3) && k < 1) k += .01;
+    return clash(lift()) || apart(lift(), hexRgb("#7a7a82")) < 14 ? RING_WHITE : rgbHex(lift());
+  };
+  return (RINGS[key] = pick());
 }
 /* A ONE-TEAM CARD, coloured: `html` is michCard's, and every sport's branch of
    it comes through here. */
@@ -1099,7 +1159,7 @@ function rowHtml(g, browse) {
   if (imx && imx.border) {
     const w = g.teams.find(t => t.win);
     const c = /big ten/i.test(imx.border) ? "#0088ce"
-      : brighten(teamColor(w || g.teams[0]), 130);
+      : ringColor(w || g.teams[0]);
     flag = true;
     ring = c;
   }
@@ -2066,13 +2126,8 @@ function michCard(g, p) {
      Boston on 2026-12-06. */
   const cupLoss = st.indexOf("NBA Cup") === 0 && st.indexOf("Group") < 0 &&
     lost && !upcoming(g);
-  // QUINNIPIAC'S FRAME READS YELLOW ON A CORNELL HOCKEY CARD (his call
-  // 2026-09-28): the Bobcats' navy is all but the card's own ground, so an
-  // "Opponent" border disappeared into it. Their gold instead -- the SHADING
-  // is untouched, this is the frame alone.
-  const CU_RING = { "2514": "#e8c34a" };      // Quinnipiac
   const bc = bword === "opponent"
-    ? (cuPlain && CU_RING[opp.id]) || brighten(lost ? teamColor(opp) : viewColor(opp), 130)
+    ? ringColor(opp)
     : cuNcaa ? "#4d9ae0" : cuIvyFinal ? "#0f6a37"
     : michColour(mx.border) || finalRing ||
       // a PRESEASON TOURNAMENT carries a grey frame of its own (his call
@@ -2701,10 +2756,7 @@ function combPaint(g) {
   const mq = !!g.mq;
   const m = michTeam(g);
   const rivalWon = g.teams.some(t => isRival(t) && t.win);
-  const ofWinner = () => {
-    const c = brighten(teamColor(winner), 130);
-    return c;
-  };
+  const ofWinner = () => ringColor(winner);
   // A SURVIVING RIVAL PAIR WEARS NO BORDER OF ITS OWN (2026-10-14): it is
   // here for the marquee window, and whoever won it is still a rival. One on
   // his Results sheet is painted by the sheet, below.
@@ -3156,7 +3208,7 @@ function celebrateColor(g) {
   if (m) {
     return m.win ? "#ffcb05" : "#7a7a82";
   }
-  return brighten(teamColor(g.teams.find(t => t.win)), 130);
+  return ringColor(g.teams.find(t => t.win));
 }
 
 /* WHO LEADS A SHARED KICKOFF (his calls 2026-10-07). Two games at the same

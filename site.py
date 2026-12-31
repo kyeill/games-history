@@ -182,8 +182,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* A coloured border marks a result he wants to see: Michigan won (maize), or a
    rival lost (the colour of whoever beat them). A full maize box was too loud,
    so the winner's line keeps its own colour and only the frame carries the flag.
-   THREE PIXELS (his pick 2026-12-30): one pixel vanished once cards were filled
-   with real team colours. It is an OUTLINE drawn inward, so a framed card is the
+   TWO PIXELS (his call 2026-12-30, down from three): one pixel vanished once
+   cards were filled with real team colours. It is an OUTLINE drawn inward, so a framed card is the
    same size as its neighbour and nothing inside it moves. A LOSS keeps the
    original single pixel (his call the same night): its card is dark, so the
    thin line still shows, and a defeat should not shout.
@@ -192,7 +192,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.celebrate{border-color:var(--celeb,#ffcb05)}
 .row.celebrate:not(.mloss,.dsh,.mich.dimmed){border-color:transparent;
   background-origin:border-box;
-  outline:3px solid var(--celeb,#ffcb05);outline-offset:-3px}
+  outline:2px solid var(--celeb,#ffcb05);outline-offset:-2px}
 .row.celebrate:hover{filter:brightness(1.12)}
 /* a Michigan loss on the other views: dashed, never mistaken for a grey
    winner. The Michigan view keeps a plain frame (his calls 2026-09-11) */

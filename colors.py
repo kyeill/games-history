@@ -144,6 +144,34 @@ MICH_VIEW = {
     "2572": "ffc72c",    # Southern Miss
 }
 
+# SECOND COLOURS, where ESPN has none or has the wrong one. app.js's ringColor
+# frames a card in the second colour (his call 2026-12-30) and reads ESPN's
+# `alt` for everybody else. The PAIRING is the school's own (Clarkson is green
+# and gold); the shades of gold are close, not from a brand guide. Shipped as
+# "alt" in colors.json.
+SECOND = {
+    "2137": "ffcd00",    # Clarkson, green and gold
+    "2144": "ffcd00",    # Colorado College, black and gold
+    "2514": "e8c34a",    # Quinnipiac, navy and gold (his ring, 2026-09-28)
+    "128": "ffc425",     # Northern Michigan, green and gold
+    "134": "ffb71b",     # Minnesota Duluth, maroon and gold
+    "2222": "ffd043",    # Ferris State, crimson and gold
+    "2350": "eaaa00",    # Loyola Chicago, maroon and gold
+    "2528": "ffffff",    # Rensselaer, cherry and white
+    "43": "ffffff",      # Yale, blue and white; ESPN has a second blue
+    "159": "ffffff",     # Dartmouth, green and white; ESPN has black
+    "311": "ffffff",     # Maine, blue and white
+    "46": "a7a9ac",      # Georgetown, blue and grey; ESPN has a second navy
+    "nhl-24": "e2d6b5",  # Coyotes, brick and sand
+    # black second colours, which cannot show on a black page: the third one
+    "nhl-3": "f1be48",   # Flames, yellow
+    "nhl-25": "b9975b",  # Ducks, gold
+    "nhl-18": "ea7200",  # Sharks, orange
+    "nba-14": "f9a01b",  # Heat, yellow
+    "nfl-21": "a5acaf",  # Eagles, silver
+    "nfl-33": "9e7c0c",  # Ravens, gold
+}
+
 NEAR_BLACK = 36      # luminance below this reads as black on a light wash
 FLAT = 26            # channel spread below this is a grey/black, not a hue
 
@@ -194,7 +222,7 @@ def build(verbose=True):
         out[tid] = hexc
         if why != "ESPN primary":
             notes.append((t["short"], hexc, why))
-    json.dump(dict(out, mich=MICH_VIEW), open(os.path.join(OUT, "colors.json"), "w",
+    json.dump(dict(out, mich=MICH_VIEW, alt=SECOND), open(os.path.join(OUT, "colors.json"), "w",
                         encoding="utf-8"), separators=(",", ":"), sort_keys=True)
     if verbose:
         print("%d teams -> output/colors.json" % len(out))

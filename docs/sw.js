@@ -1,5 +1,5 @@
 
-const CACHE="games-history-20261230-223740";
+const CACHE="games-history-20261230-224925";
 // Only the shell is pre-cached. The data files carry ?v=<build> and are cached
 // at runtime, so a rebuild always misses and refetches -- pre-caching them by
 // bare name is what served a stale games.json after a rebuild.

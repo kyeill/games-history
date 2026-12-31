@@ -1712,14 +1712,22 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 - **Black-and-gold schools are DARK GOLD on the Michigan view only**
   (`MICH_VIEW`), GREY everywhere else. Providence is grey on both.
 - **Central Arkansas is purple**; ESPN only has its greys.
-- **Borders are 3px, in the colour they already had** (his pick 2026-12-30,
-  from four mocked), **except on a LOSS**, which keeps the original 1px: every
-  dashed frame, and a solid one on a defeat. One pixel was lost against a card of the same colour. He
-  asked about SECOND-colour borders: of 573 cards framed in a team's colour, 171
-  would read as a special border (Minnesota maize, Ohio State tournament grey),
-  165 have a second colour too dark, blending in or missing, and 179 are plain
-  white. He also passed on a lighter tint, on white for all, and on brightening
-  NCAA blue where the card is dark blue.
+- **Borders are 2px** (his calls 2026-12-30: 3px from four mocked, then 2px here
+  and on Soccer History), **except on a LOSS**, which keeps the original 1px:
+  every dashed frame, and a solid one on a defeat.
+- **A team's border is its SECOND colour** (his call 2026-12-30, after first
+  passing on it): in its own colour a frame was lost against its own card.
+  `ringColor` in app.js. His worry was a team colour passing for a SPECIAL
+  border, so each tab has a list of its special colours (`SPECIAL`) and a second
+  colour within 28 of one is refused: Minnesota, LSU and Iowa State's gold beside
+  Michigan's maize, Villanova's blue beside the Big Ten's. Those wear their own
+  colour, lifted. Detroit's list is empty, so gold is used there. A black or navy
+  second colour cannot be seen on a black page and becomes WHITE; lifting the
+  team's own instead made Chicago, Carolina and Georgia pink. Over half of them
+  come out white, mostly because white IS the second colour.
+- **ESPN's second colour is often missing or wrong** (black for green-and-white
+  Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.
+- He passed on brightening NCAA blue where the card is dark blue.
 
 What it cost to get right:
 
@@ -2090,6 +2098,8 @@ every response. Tag keys are game ids, so tags survive a rename untouched.
 fixed factor cannot serve both: it left Penn State's navy muddy and turned
 Indiana's red pink. `brighten()` solves for the blend that hits a target
 luminance, which is exact because luminance is linear in the blend factor.
+(Borders left it on 2026-12-30 for `ringColor`, a second colour; era tints in
+the headers still use it.)
 
 **`clearFilters` must be a function declaration, not a `const`.** `init()`
 calls it well above its position in the file; as a `const` arrow it sat in the
