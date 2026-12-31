@@ -1712,8 +1712,9 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 - **Black-and-gold schools are DARK GOLD on the Michigan view only**
   (`MICH_VIEW`), GREY everywhere else. Providence is grey on both.
 - **Central Arkansas is purple**; ESPN only has its greys.
-- **Every border is 3px, in the colour it already had** (his pick 2026-12-30,
-  from four mocked). One pixel was lost against a card of the same colour. He
+- **Borders are 3px, in the colour they already had** (his pick 2026-12-30,
+  from four mocked), **except on a LOSS**, which keeps the original 1px: every
+  dashed frame, and a solid one on a defeat. One pixel was lost against a card of the same colour. He
   asked about SECOND-colour borders: of 573 cards framed in a team's colour, 171
   would read as a special border (Minnesota maize, Ohio State tournament grey),
   165 have a second colour too dark, blending in or missing, and 179 are plain
