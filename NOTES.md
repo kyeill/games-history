@@ -1754,6 +1754,17 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   rule would have refused: he was shown each on the dark page and warned. Not to be
   undone. A team bordered differently by tab has a "view:id" key (Arizona State is
   gold on Cornell alone). The corner of a shaded card did not follow the picks.
+- **THEN TWO GROUPS OF THOSE PICKS WENT** (his calls later on 2026-12-31, before a full
+  repick on the Opponent Colors page). WHITE borders on a team whose second colour is
+  white, on every tab: `shadeOf` lightens the team's own colour in OKLCH until it is
+  2.2:1 on the card (mixing in white had turned reds pink). It took black off Maryland
+  and Rutgers too. And the 15 GOLD ones he had overridden came back, Michigan tab only,
+  since elsewhere gold beside maize would pass for a Michigan win. White stays where
+  the second colour is not white (North Carolina, Providence, St. Cloud State). His
+  black and navy picks were left alone, though a special win over Notre Dame, Purdue,
+  Illinois and four more therefore looks as if it has no border.
+- **THE MICHIGAN TAB'S CORNERS ARE ONE SIZE** (his call 2026-12-31): `FADE.michigan`
+  starts them at 80%. He asked why UCLA's was a sliver and Michigan State's huge.
 - **SPECIAL WINS MOVED FROM THE BORDER TO THE HEADER on the Michigan tab** (his
   call 2026-12-31), so schools can wear yellow borders there. He chose the band over
   a side stripe, a second ring outside the border and a coloured corner. "Anything
@@ -1763,12 +1774,13 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   by card). Headers on the whole tab moved up 3px (4 "looks a little too high") so
   banded and plain cards line up. `bandColours` in app.js, `.hb` and `.mv` in site.py;
   `SPECIAL.michigan` is empty now, so the fallback border may be gold there.
-- **EVERY TOURNAMENT WIN HAS A BAND; THE BORDER SAYS IT MATTERED** (his calls
-  2026-12-31). An NCAA win is always blue and an early-season one always its own band,
-  and only one he marked "Opponent" or Maize has the opponent's border. Two builds
-  came first the same day: a grey band AND a border on the unmarked ones, so a First
-  Round win outshone a Final Four one; then a thin line in place of the band ("I
-  actually hate the tournament line"). Do not bring the line back. The early-season
+- **EVERY TOURNAMENT WIN HAS A BAND, AND EVERY SPECIAL WIN THE OPPONENT'S BORDER**
+  (his calls 2026-12-31). An NCAA win is always blue and an early-season one always its
+  own band. Three builds came first the same day: a grey band AND a border on the
+  unmarked ones; a thin line in place of the band ("I actually hate the tournament
+  line", do not bring it back); and the band alone, the border kept for the ones he had
+  marked. That last read to him as borders LOST: "these can all have opponent borders
+  now". So a First Round win and a Final Four one look alike again. The early-season
   band was grey ("jarring") until he picked a DARKER SHADE of the card's own colour,
   42% toward black, over charcoal, slate, teal and plum.
 - **A win that is special twice splits its band 50/50** (his call, for the Alabama
@@ -1779,7 +1791,9 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 - **MARQUEE HEADERS KEEP THEIR EXACT COLOUR** (his call 2026-12-31, "put the original
   colors back for the Marquee games"). `fitText` had lifted CBS and NBC blue to
   near-white on bright cards; an `mqCol` colour is now marked `--mq:1` and `inlineOn`
-  skips it. Some barely read (NBC blue on Oregon green 1.2:1): he was told. Maize
+  skips it. Some barely read (NBC blue on Oregon green 1.2:1): he was told. `fitFades`
+  then waited for text that could never read, leaving 17 cards a sliver of second
+  colour (he spotted UCLA) and white dates; it now asks only for "no worse". Maize
   fills still turn it navy, and a header band still sets its own type colour.
 - **ESPN's second colour is often missing or wrong** (black for green-and-white
   Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.

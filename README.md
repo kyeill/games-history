@@ -522,13 +522,13 @@ for an early-season tournament, a darker shade of the card's own colour.
 Navy type on maize, white on the blues (Big Ten blue deepens to `#0076b3` for it)
 and the darker shades, near-black on gold. Losses keep their dashed grey border.
 
-| a win in an early-season tournament (or the GLI), or the NCAA Tournament | header | border |
-|---|---|---|
-| he gave it no border | darker band, or NCAA blue | none |
-| he marked it "Opponent" | darker band, or NCAA blue | the opponent's |
-| he marked it Maize | the event's colour fading to maize, half each | the opponent's |
+| a win in an early-season tournament (or the GLI), or the NCAA Tournament | header |
+|---|---|
+| he gave it no border, or marked it "Opponent" | darker band, or NCAA blue |
+| he marked it Maize | the event's colour fading to maize, half each |
 
-A CFP win marked Maize splits the same way, gold to maize. Every header
+**Every one of these wins has the opponent's border**, a bowl win he left unmarked
+included. A CFP win marked Maize splits the same way, gold to maize. Every header
 on that tab sits 3px higher than elsewhere so the two kinds of card line up. No other
 tab has bands: College, Rivals, Cornell and Detroit keep their own rules.
 
@@ -557,7 +557,10 @@ border was showing on 2026-12-31**: `BORDERS` in `colors.py`, a few of them diff
 from tab to tab. Anybody else gets the rule: the second colour (ESPN's alternate,
 corrected by `SECOND` in `colors.py`), or their own colour lifted if the second
 would pass for one of that tab's special borders, or white if the second is too
-dark to see. The corner of a shaded card is always the second colour, whatever the
+dark to see. **A white second colour makes no border** (his call that evening): the
+team wears a lighter shade of its own (`shadeOf`), so Oklahoma's is a brighter red.
+On the Michigan tab gold second colours are back (Iowa, Minnesota, UCLA and twelve
+more), as `michigan:` keys in `BORDERS`. The corner of a shaded card is always the second colour, whatever the
 border is.
 
 **The row** heads with what the game WAS, not when it was. Football reads
@@ -677,8 +680,9 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
 
 - **The corner of a filled card** (his call 2026-12-31) is a 150-degree fade in
   `site.py` (`.row.rwash,.row.mich.mwash`), in the colour `secondColor()` gives.
-  `fitFades()` in `app.js` then starts it later on any card whose text would run
-  into it. A team with no second colour stays solid.
+  On the Michigan tab every corner is the same size, starting 80% of the way across;
+  elsewhere it starts at 68%. `fitFades()` in `app.js` then starts it later on any
+  card whose text would run into it (on the Michigan tab, a few at phone width). A team with no second colour stays solid.
 - **Michigan's wins are maize** with navy type; an ordinary one does not fade.
 - **On the Michigan tab only**, Notre Dame and the black-and-gold schools
   (Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`.

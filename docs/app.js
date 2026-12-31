@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-143903";
+const BUILD = "20261231-144733";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -207,6 +207,34 @@ function apart(a, b) {
   a = labOf(a); b = labOf(b);
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
+// A SECOND COLOUR OF WHITE MAKES NO BORDER (his call 2026-12-31): the team wears a
+// lighter shade of its own instead -- Oklahoma a brighter red. Lightened in OKLCH,
+// which keeps the hue and the strength; mixing in white turned the reds pink.
+function shadeOf(fill) {
+  const lin = v => (v /= 255) <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+  const gam = v => 255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055);
+  const [r, g, b] = fill.map(lin);
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b),
+    m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b),
+    s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  const A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s,
+    B = .0259040371 * l + .7827717662 * m - .808675766 * s;
+  const at = (L, k) => {
+    const x = Math.pow(L + (.3963377774 * A + .2158037573 * B) * k, 3),
+      y = Math.pow(L - (.1055613458 * A + .0638541728 * B) * k, 3),
+      z = Math.pow(L - (.0894841775 * A + 1.291485548 * B) * k, 3);
+    return [4.0767416621 * x - 3.3077115913 * y + .2309699292 * z,
+      -1.2684380046 * x + 2.6097574011 * y - .3413193965 * z,
+      -.0041960863 * x - .7034186147 * y + 1.707614701 * z];
+  };
+  for (let L = .2104542553 * l + .793617785 * m - .0040720468 * s; L < .97; L += .005) {
+    let k = 1;
+    while (k > 0 && at(L, k).some(v => v < -.0005 || v > 1.0005)) k -= .02;
+    const c = at(L, k).map(v => Math.round(gam(Math.max(0, Math.min(1, v)))));
+    if (contrast(c, fill) >= 2.2 && contrast(c, PAGE) >= 3) return rgbHex(c);
+  }
+  return RING_WHITE;
+}
 function ringColor(t) {
   const zone = TOP === "detroit" ? "detroit" : VIEW;
   const own = viewColor(t).toLowerCase(), key = zone + t.id + own;
@@ -220,7 +248,10 @@ function ringColor(t) {
   const pick = () => {
     if (second) {
       const c = hexRgb(second), lab = labOf(c);
-      if (apart(c, white) < 12) return RING_WHITE;
+      if (apart(c, white) < 12) {
+        const own = shadeOf(fill);
+        return clash(hexRgb(own)) ? RING_WHITE : own;
+      }
       if (lab[0] > 50 && Math.hypot(lab[1], lab[2]) < 9) return RING_SILVER;
       // a deep blue may need a touch of light to show; past a quarter it has
       // stopped being that colour (black never gets there)
@@ -2194,9 +2225,10 @@ function michCard(g, p) {
   // strip, and the border goes back to the opponent, so a school can wear yellow.
   // Wins only -- a loss keeps its dashed grey -- and no other tab: College and
   // the rest have their own rules.
-  // An EARLY-SEASON TOURNAMENT or NCAA win always wears its event's band, and
-  // the opponent's border only when he marked it (his call 2026-12-31: a line in
-  // place of the band, for the unmarked ones, lasted an hour -- "I hate it").
+  // An EARLY-SEASON TOURNAMENT or NCAA win always wears its event's band (a line
+  // in place of it, for the ones he had not marked, lasted an hour -- "I hate it").
+  // EVERY special win has the opponent's border, marked or not (his call later on
+  // 2026-12-31; for a few hours the unmarked ones had none).
   // A MAIZE win that is also one of those, or the CFP, splits its band 50/50
   // between the two (the Alabama Rose Bowl is why).
   const special = VIEW === "michigan" && bc &&
@@ -2207,10 +2239,10 @@ function michCard(g, p) {
   const band = !special ? null
     : his || plain ? (event && !bowlGame ? event : null) : bc;
   if (VIEW === "michigan") cls += " mv";
-  if (bc && (!plain || band)) {
+  if (bc) {
     const ink = band && bandColours(band);
     const two = band === "#ffcb05" && event ? bandColours(event) : null;
-    cls += (plain ? "" : " celebrate") + (band ? " hb" : "") + (two ? " hb2" : "");
+    cls += " celebrate" + (band ? " hb" : "") + (two ? " hb2" : "");
     ring = ";--celeb:" + (special ? ringColor(opp) : bc) +
       (two ? ";--band:" + two[0] + ";--bandink:" + two[1] +
         ";--band2:" + ink[0] + ";--bandink2:" + ink[1]
@@ -2474,7 +2506,10 @@ function fitFooters() {
    FADE is the gradient in site.py's .rwash rule: change one, change both.
    Everything is measured before anything is written, so a long list lays out
    once and not once per card. */
-const FADE = { deg: 150, from: .68, last: .92 };
+// THE MICHIGAN TAB'S CORNERS ARE ALL ONE SIZE (his call 2026-12-31, "yes"): they
+// start at .80, where nearly every footer already reads, instead of at .68 on a
+// short card and later on a long one. The narrowest phones still move a few.
+const FADE = { deg: 150, from: .68, michigan: .80, last: .92 };
 function fitFades() {
   document.querySelectorAll("#list [data-fade]").forEach(e => {
     e.style.color = e.dataset.fade;
@@ -2493,7 +2528,11 @@ function fitFades() {
       (y - R.top - R.height / 2) * sy) / len + .5;
     const at = (p, from) => mixRgb(a, b, Math.max(0, Math.min(1, (p - from) / (1 - from))));
     const box = e => { range.selectNodeContents(e); return range.getBoundingClientRect(); };
-    let from = FADE.from;
+    let from = VIEW === "michigan" ? FADE.michigan : FADE.from;
+    // a Marquee header's exact colour may not read on the card at all: the fade
+    // then only has to make it no worse, or it waits for ever and the corner
+    // shrinks to a sliver (eleven cards did, for an afternoon, 2026-12-31)
+    const need = c => Math.min(4.4, contrast(c, a) * .97);
     // a header band is its own background, so its type is never on the fade
     const banded = row.classList.contains("hb");
     const bare = e => getComputedStyle(e).backgroundColor === "rgba(0, 0, 0, 0)" &&
@@ -2501,7 +2540,7 @@ function fitFades() {
     row.querySelectorAll(".sport>span:first-child,.nm,.mdl,.mdl span,.sc.mbox").forEach(e => {
       const q = box(e), c = rgbOf(e), p = place(q.right, q.top + q.height * .7);
       if (!q.width || !bare(e)) return;
-      while (from < FADE.last && contrast(c, at(p, from)) < 4.4) from += .02;
+      while (from < FADE.last && contrast(c, at(p, from)) < need(c)) from += .02;
     });
     const corner = [];
     row.querySelectorAll(".hdate,.mrow,.sc:not(.mbox)").forEach(e => {
@@ -2510,8 +2549,8 @@ function fitFades() {
         [q.left, q.right].map(x => place(x, q.top + q.height * .6))]);
     });
     const reads = (k, ps) => Math.min(contrast(k, at(ps[0], from)), contrast(k, at(ps[1], from)));
-    while (from < FADE.last && corner.some(([, c, ps]) => reads(c, ps) < 4.4)) from += .02;
-    const turn = corner.filter(([, c, ps]) => reads(c, ps) < 4.4).map(([e, c, ps]) =>
+    while (from < FADE.last && corner.some(([, c, ps]) => reads(c, ps) < need(c))) from += .02;
+    const turn = corner.filter(([, c, ps]) => reads(c, ps) < need(c)).map(([e, c, ps]) =>
       [e, rgbHex([c, [255, 255, 255], [10, 12, 12]].sort((x, y) => reads(y, ps) - reads(x, ps))[0])]);
     jobs.push([row, from, turn]);
   });

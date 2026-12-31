@@ -177,98 +177,67 @@ SECOND = {
 # review page: every team whose border was showing that day. app.js's ringColor
 # takes these before its own rule, which still picks for everybody else. They are
 # his even where they break that rule -- black and navy he chose knowing they are
-# faint on the dark page. A key is a team id, or "view:id" for a team bordered
+# faint on the dark page. The WHITE ones are gone since that evening: a team whose
+# second colour is white wears a shade of its own (ringColor). A key is a team id, or "view:id" for a team bordered
 # differently from tab to tab ("both" is the College view). Shipped as "ring" in
 # colors.json.
 BORDERS = {
     "2": "f26522",     # Auburn
-    "8": "f4f5f0",     # Arkansas
     "both:9": "b77187", # Arizona State, College
     "cornell:9": "ffc627", # Arizona State, Cornell
-    "michigan:9": "b77187", # Arizona State, Michigan
     "rivals:9": "b77187", # Arizona State, Rivals
     "12": "003366",    # Arizona
-    "24": "f4f5f0",    # Stanford
     "26": "93bad7",    # UCLA
     "30": "000000",    # Southern California
     "both:38": "cfb87c", # Colorado, College
     "michigan:38": "000000", # Colorado, Michigan
     "41": "d0d3d6",    # Connecticut
-    "43": "f4f5f0",    # Yale
     "46": "a7a9ac",    # Georgetown
     "52": "ceb888",    # Florida State
     "57": "fa4616",    # Florida
     "59": "b39051",    # Georgia Tech
     "61": "2c2a29",    # Georgia
     "66": "000000",    # Iowa State
-    "77": "f4f5f0",    # Northwestern
-    "84": "f4f5f0",    # Indiana
-    "michigan:87": "062340", # Notre Dame, Michigan
-    "96": "f4f5f0",    # Kentucky
-    "97": "f4f5f0",    # Louisville
     "99": "896ea7",    # Louisiana State
     "103": "dbcca6",   # Boston College
-    "104": "f4f5f0",   # Boston University
     "108": "d0d3d6",   # Harvard
     "111": "d0d3d6",   # Northeastern
-    "113": "f4f5f0",   # Massachusetts
-    "120": "000000",   # Maryland
-    "127": "f4f5f0",   # Michigan State
     "cornell:128": "ffc425", # Northern Michigan, Cornell
     "cornell:134": "ffb71b", # Minnesota Duluth, Cornell
-    "michigan:134": "ae6373", # Minnesota Duluth, Michigan
     "rivals:134": "ae6373", # Minnesota Duluth, Rivals
     "135": "a59d91",   # Minnesota
     "142": "7b7b7b",   # Missouri
     "145": "cf142b",   # Ole Miss
-    "150": "f4f5f0",   # Duke
-    "152": "f4f5f0",   # NC State
     "153": "f4f5f0",   # North Carolina
     "154": "c0b9aa",   # Wake Forest
     "155": "000000",   # North Dakota
-    "158": "f4f5f0",   # Nebraska
-    "159": "f4f5f0",   # Dartmouth
     "160": "d0d3d6",   # New Hampshire
     "163": "000000",   # Princeton
-    "164": "000000",   # Rutgers
     "183": "000e54",   # Syracuse
-    "193": "f4f5f0",   # Miami (OH)
     "194": "a8adb4",   # Ohio State
-    "201": "f4f5f0",   # Oklahoma
     "204": "000000",   # Oregon State
-    "213": "f4f5f0",   # Penn State
     "221": "587ab9",   # Pittsburgh
     "222": "13b5ea",   # Villanova
     "228": "552d80",   # Clemson
     "235": "d0d3d6",   # Memphis
     "238": "cfae70",   # Vanderbilt
     "239": "608275",   # Baylor
-    "245": "f4f5f0",   # Texas A&M
-    "248": "f4f5f0",   # Houston
-    "251": "f4f5f0",   # Texas
-    "254": "f4f5f0",   # Utah
     "258": "f84c1e",   # Virginia
     "259": "cf4520",   # Virginia Tech
     "264": "e8d3a2",   # Washington
     "269": "5e7e9e",   # Marquette
-    "275": "f4f5f0",   # Wisconsin
     "311": "003263",   # Maine
-    "333": "f4f5f0",   # Alabama
     "349": "000000",   # Army
     "356": "13294b",   # Illinois
     "2099": "dda50f",  # Canisius
     "cornell:2137": "ffcd00", # Clarkson, Cornell
-    "2142": "f4f5f0",  # Colgate
     "2144": "ffcd00",  # Colorado College
     "2172": "a8996e",  # Denver
     "cornell:2222": "ffd043", # Ferris State, Cornell
-    "michigan:2222": "d0d3d6", # Ferris State, Michigan
     "2250": "6d7d91",  # Gonzaga
     "both:2294": "7b7879", # Iowa, College
-    "michigan:2294": "231f20", # Iowa, Michigan
     "rivals:2294": "7b7879", # Iowa, Rivals
     "2305": "e8000d",  # Kansas
-    "2306": "f4f5f0",  # Kansas State
     "2349": "cf1f2f",  # UMass Lowell
     "2350": "d0d3d6",  # Loyola Chicago
     "2390": "2e6f54",  # Miami
@@ -277,14 +246,11 @@ BORDERS = {
     "2507": "f4f5f0",  # Providence
     "2509": "000000",  # Purdue
     "cornell:2514": "e8c34a", # Quinnipiac, Cornell
-    "michigan:2514": "6d7b92", # Quinnipiac, Michigan
     "rivals:2514": "6d7b92", # Quinnipiac, Rivals
-    "2528": "f4f5f0",  # Rensselaer
     "2550": "d0d3d6",  # Seton Hall
     "2567": "0033a1",  # Southern Methodist
     "2594": "f4f5f0",  # St. Cloud State
     "2599": "101010",  # St. John's
-    "2633": "f4f5f0",  # Tennessee
     "2641": "000000",  # Texas Tech
     "2711": "8d756b",  # Western Michigan
     "2752": "727c8f",  # Xavier
@@ -294,7 +260,6 @@ BORDERS = {
     "mlb-10": "d0d3d6", # NY Yankees
     "mlb-11": "efb21e", # Oakland
     "mlb-18": "002d62", # Houston
-    "nba-2": "f4f5f0", # Boston
     "nba-4": "000000", # Chicago
     "nba-5": "bc945c", # Cleveland
     "nba-11": "0c2340", # Indiana
@@ -333,6 +298,24 @@ BORDERS = {
     "nhl-25": "b9975b", # Anaheim
     "nhl-27": "002d62", # Nashville
     "nhl-29": "5f7b9c", # Columbus
+    # the Michigan tab, where gold is free since special wins moved to the header
+    # band (his call 2026-12-31)
+    "michigan:87": "062340", # Notre Dame, Michigan (his pick)
+    "michigan:9": "ffc627", # Arizona State, Michigan
+    "michigan:26": "f2a900", # UCLA, Michigan
+    "michigan:30": "ffc72c", # Southern California, Michigan
+    "michigan:66": "ffc72a", # Iowa State, Michigan
+    "michigan:99": "fdd023", # Louisiana State, Michigan
+    "michigan:134": "ffb71b", # Minnesota Duluth, Michigan
+    "michigan:135": "fab41c", # Minnesota, Michigan
+    "michigan:221": "ffb81c", # Pittsburgh, Michigan
+    "michigan:269": "ffcc00", # Marquette, Michigan
+    "michigan:2222": "ffd043", # Ferris State, Michigan
+    "michigan:2294": "fcd116", # Iowa, Michigan
+    "michigan:2350": "eaaa00", # Loyola Chicago, Michigan
+    "michigan:2483": "fff41b", # Oregon, Michigan
+    "michigan:2514": "e8c34a", # Quinnipiac, Michigan
+    "michigan:2711": "f1c500", # Western Michigan, Michigan
 }
 
 NEAR_BLACK = 36      # luminance below this reads as black on a light wash
