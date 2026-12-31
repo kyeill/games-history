@@ -2024,6 +2024,12 @@ closes up the letter spacing and then shrinks the type, each only as far as it
 has to. At 410px Southern California needs spacing alone, and the smallest name
 on any card is 13.4px; a 375px phone goes down to about 10. It runs again when
 the web font lands, because the first draw can be measured in the fallback.
+`fitFooters` does the same for a Michigan card's third row, after the trims.
+
+**THE GREAT LAKES INVITATIONAL NAMES DETROIT, NEVER THE ARENA** (his call
+2026-12-31), replacing the 2026-09-17 rule for this event alone: "Detroit |
+Great Lakes Invitational". The 2013 one, outdoors, reads "Comerica Park | Great
+Lakes Invitational" instead. `michCard` does it; harvest still sends the arena.
 
 **`localStorage` can throw**, not just return null — a locked-down browser
 raises on the accessor itself. Every read and write is wrapped.

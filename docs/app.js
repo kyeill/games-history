@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-022911";
+const BUILD = "20261231-024125";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -1235,8 +1235,13 @@ function michCard(g, p) {
   // a series card names the place and the event of ANY of its games -- the
   // Duel in the D shares a card with the Munn game beside it
   const placeOf = x => x.bowl || x.offsite || (x.neutral && x.city ? x.city : "");
-  const place = series ? (series.map(placeOf).find(Boolean) || "") : placeOf(g);
   const eventName = series ? (series.map(x => x.event).find(Boolean) || null) : g.event;
+  // THE GREAT LAKES INVITATIONAL SAYS DETROIT AND NEVER THE ARENA, except the
+  // 2013 one outdoors at COMERICA PARK, which says that INSTEAD of Detroit
+  // (his call 2026-12-31). The arena arrives as a label from harvest.
+  const gli = eventName === "Great Lakes Invitational";
+  const place = gli && (g.labels || []).indexOf("Comerica Park") > -1 ? "Comerica Park"
+    : series ? (series.map(placeOf).find(Boolean) || "") : placeOf(g);
   // the network and time as plain text, for the third row of those two shapes
   // CORNELL NAMES NO BROADCAST BUT THE NCAA TOURNAMENT'S (his call
   // 2026-09-27): ESPN+ carries nearly everything else it plays, which tells
@@ -1721,7 +1726,8 @@ function michCard(g, p) {
   }
   if (eventName && !eventFirst && !g.stage && !mteCard) bit(eventName);
   // harvest's own footer words -- "Ivy League" on Cornell's Ivy games
-  (series ? Array.from(new Set([].concat.apply([], series.map(x => x.labels || []))))
+  (gli ? [] : series
+    ? Array.from(new Set([].concat.apply([], series.map(x => x.labels || []))))
     : (g.labels || [])).forEach(t => bit(t));
   // THE SERIES IS DERIVED at harvest (two meetings in consecutive seasons the
   // schools arranged between them) -- but a tag he wrote by hand still wins,
@@ -2192,8 +2198,40 @@ function fitNames() {
     }
   });
 }
+/* THE THIRD ROW KEEPS TO ONE LINE THE SAME WAY (his call 2026-12-31): once
+   trimMichChips has shortened all it can, a row that still wraps closes up its
+   letter spacing and gaps, then gives up a little type size. */
+const FOOT_FLOOR = 10.5;                      // px of type
+function footWraps(row) {
+  const kids = row.children;
+  return kids.length > 1 && Array.prototype.some.call(kids,
+    c => c.offsetTop > kids[0].offsetTop + 8);
+}
+function fitFooters() {
+  Array.prototype.slice.call(document.querySelectorAll("#list .row.mich .mdl"))
+    .filter(footWraps).forEach(row => {
+      const base = parseFloat(getComputedStyle(row).fontSize);
+      row.dataset.fit = "1";
+      for (let t = 0.04; t >= -0.011; t -= 0.01) {
+        row.style.letterSpacing = t.toFixed(2) + "em";
+        row.style.columnGap = (4 + 60 * Math.max(t, 0)).toFixed(1) + "px";
+        if (!footWraps(row)) return;
+      }
+      for (let px = base - 0.2; px >= FOOT_FLOOR; px -= 0.2) {
+        row.style.fontSize = px + "px";
+        if (!footWraps(row)) return;
+      }
+      // nothing fits it whole, so it wraps at its ordinary size
+      row.removeAttribute("style");
+    });
+}
 function fitCards() {
-  if (teamView()) trimMichChips(); else trimStageHeads();
+  // back to full size first, or the trims below would measure a tightened row
+  document.querySelectorAll("#list .mdl[data-fit]").forEach(row => {
+    row.removeAttribute("style");
+    delete row.dataset.fit;
+  });
+  if (teamView()) { trimMichChips(); fitFooters(); } else trimStageHeads();
   fitNames();
 }
 // the first draw can beat the web font, and is then measured in the wrong one
