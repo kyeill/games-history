@@ -27,8 +27,9 @@ Written to output/wincrests.json, one short row a team:
 
     k  the ONE version a team wears on every card of the college tabs, a win or a loss;
        his rivals only
-    e  1 when that one takes a thin dark edge on Michigan's maize, where white vanishes
-    r  1 when it takes a white edge on any other card its team did not win
+    e  1 when it gives way on Michigan's maize, where white vanishes, to ESPN's version for
+       a light page
+    r  1 when it takes a white edge on a dark card
 
 HE PICKED A FEW BY EYE (`PICKS`), and those win over the measuring. There "c" or
 "m" is the version's full ESPN name instead of a letter.
@@ -62,9 +63,10 @@ COLLEGE = ("basketball/mens-college-basketball", "football/college-football",
 PICKS = {
     # Ohio State, white with an outlined O. `k`: the one logo it wears on every card
     "194": {"c": "primary_logo_on_black_color", "k": "primary_logo_on_black_color", "e": 1},
-    # Michigan State's helmet is white everywhere, Michigan's maize included (2027-01-01)
-    "127": {"k": "primary_logo_on_primary_color", "e": 1},
-    # Notre Dame: navy on every card, edged in white when it has not won (his pick 2027-01-01)
+    # Michigan State's helmet is white everywhere, Michigan's maize included, and plain: an
+    # edge there "looks weird" (2027-01-01)
+    "127": {"k": "primary_logo_on_primary_color"},
+    # Notre Dame: navy on every card, edged in white on a dark one (his pick 2027-01-01)
     "87": {"m": "primary_logo_on_secondary_color", "k": "primary_logo_on_secondary_color", "r": 1},
     "2294": {"c": "primary_logo_on_black_color"},    # Iowa, the gold Hawkeye on black
     # five with no win card on the Michigan tab, so he had never seen them: the measuring

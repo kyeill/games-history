@@ -282,7 +282,7 @@ ever go missing, the answer is in the Case column, not in the code.
 This RETIRED the inference described below, which had to guess from whether his
 opponent cell was written in capitals and got it wrong twice. Keep the history:
 
-**THE NEW YEAR'S SIX READ IN CFP GOLD** (2026-09-14) -- Rose, Sugar, Orange,
+**THE NEW YEAR'S SIX READ IN CFP GOLD** (2026-09-14; ended 2027-01-01, see GOLD IS THE CFP'S ALONE) -- Rose, Sugar, Orange,
 Cotton, Fiesta, Peach. For Michigan that is exactly three cards: the 2011
 Sugar, the 2016 Orange and the 2018 Peach. A CFP game PLAYED in one of them
 already takes the gold through its own stage, so the two rules agree.
@@ -1754,15 +1754,25 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 - **RIVALS FOLLOWS THE MICHIGAN TAB'S NEW LOOK** (2027-01-01, "make any updates given what
   we just changed on Michigan"): header bands name the event and the coloured borders are
   gone (`rivalsBand`). A darker shade of maize is olive, so a Michigan win in an early Big
-  Ten Tournament round has a navy band. His 2026-12-31 rule stands: a ranked rival's loss
-  fades the card, an unranked one's is a stripe.
+  Ten Tournament round has a navy band.
+- **ON RIVALS A RANKED RIVAL'S LOSS FILLS THE CARD AND ANY OTHER FADES IT** (his idea
+  2027-01-01), in place of fade and stripe. The losses that always filled (`rivalsFill`) still
+  do, ranked or not, and now carry a border in the winner's second colour to stay apart
+  (his pick). Ohio State over No. 7 Michigan State (2021) is still the one stripe.
+- **GOLD IS THE CFP'S ALONE** (his call 2027-01-01). Any other bowl, the New Year's Six
+  included, has a band in the darker shade of the card on the Michigan tab and Rivals. The
+  one exception he kept: a New Year's Six game Michigan LOST still has its header in gold
+  type. A New Year's Six season still reads maize in the season line.
 - **ONE LOGO A RIVAL** (his catch the same day: "sometimes MSU is white, sometimes green").
   The green helmet came from the light-page version every loser wears on maize. `k` in
-  wincrests.py fixes Ohio State and Michigan State to one version on every college tab. Other
+  wincrests.py fixes Ohio State and Michigan State to one version on every college tab. A dark edge on the
+  white helmet on maize "looks weird", and round Ohio State's O "odd", so neither has one: the
+  helmet is plain white there and the O has its black name. Other
   schools still change with the card: most of their logos would vanish on one colour or another.
-- **NOTRE DAME IS NAVY WITH A WHITE EDGE on every tab it did not win** (his pick 2027-01-01),
-  Michigan's losses included, where it was gold. He asked for plain navy first and changed
-  his mind on seeing it: 1.05:1 on a dark card, all but invisible. On gold or maize it has no edge.
+- **NOTRE DAME IS NAVY, WITH A WHITE EDGE ON A DARK CARD ONLY** (his calls 2027-01-01),
+  Michigan's losses included, where it was gold. Plain navy is 1.05:1 on a dark card, all but
+  invisible. On a coloured card it has no edge: once every Rivals card had a colour he asked
+  whether it was still needed. It runs from 1.5:1 (Navy, Northwestern) to 3.4:1, and reads.
 - **TRAP: a border and a margin do not round alike.** At a fractional pixel ratio (his
   Pixel's 2.625, 1.25, 1.5) a 1px border is drawn as whole screen pixels and a -1px margin is
   not, so a header band over the border stuck out past its card. A banded card without a

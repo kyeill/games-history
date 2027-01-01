@@ -187,12 +187,9 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.rwash,.row.mich.mwash{background:linear-gradient(150deg,
   var(--winwash) var(--from,68%),var(--second,var(--winwash)) var(--to,100%))}
 .row.rwash .tl.won,.row.rfade .tl.won{background:transparent}
-/* a white edge round Notre Dame's navy where it did not win (his pick 2027-01-01) */
+/* a white edge round Notre Dame's navy on a dark card (his pick 2027-01-01) */
 .crest.edged{filter:drop-shadow(.8px 0 0 #fffff7) drop-shadow(-.8px 0 0 #fffff7)
   drop-shadow(0 .8px 0 #fffff7) drop-shadow(0 -.8px 0 #fffff7)}
-/* ...and a dark one round a rival's white logo on Michigan's maize (2027-01-01) */
-.crest.inked{filter:drop-shadow(.7px 0 0 #101c18) drop-shadow(-.7px 0 0 #101c18)
-  drop-shadow(0 .7px 0 #101c18) drop-shadow(0 -.7px 0 #101c18)}
 /* a ranked rival's loss on Rivals: the Michigan tab's ordinary win, on a card of two
    teams (his call 2026-12-31) */
 .row.rfade{background:linear-gradient(90deg,var(--winwash) 8%,var(--card) 64%);color:var(--ink)}
@@ -349,11 +346,13 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.mich.mv.hb:not(.celebrate) .sport{margin:-11px calc(-1px - var(--px)) 5px;
   padding:8px calc(var(--px) + 1px) 3px;border-radius:9px 9px 0 0}
 .row.mich.hb .sport,.row.mich.hb .sport *,.row.rv.hb .sport,.row.rv.hb .sport *{color:var(--bandink)!important}
-/* RIVALS has the same band, where a border used to name the event (2027-01-01). No card
-   there has a border, so the strip always runs to the very edge. */
+/* RIVALS has the same band, where a border used to name the event (2027-01-01). Only the
+   biggest losses have a border now, in the winner's second colour. */
 .row.rv .sport{margin-top:-3px;margin-bottom:8px}
-.row.rv.hb .sport{margin:-11px calc(-1px - var(--px)) 5px;
-  padding:8px calc(var(--px) + 1px) 3px;border-radius:9px 9px 0 0;background:var(--band)}
+.row.rv.hb .sport{margin:-10px calc(0px - var(--px)) 5px;
+  padding:7px var(--px) 3px;border-radius:8px 8px 0 0;background:var(--band)}
+.row.rv.hb:not(.celebrate) .sport{margin:-11px calc(-1px - var(--px)) 5px;
+  padding:8px calc(var(--px) + 1px) 3px;border-radius:9px 9px 0 0}
 .row.mich.trophy .sport,.row.mich.trophy .sport *{font-weight:700}
 /* TWO COLOURS, HALF EACH, for a maize win that is also a CFP, NCAA or
    early-season tournament game. The type changes colour where the band does, so
