@@ -3276,13 +3276,18 @@ def load_sheet():
                 "jersey": "/".join(cell(k).title() for k in ("jersey", "pants", "acc."))
                           if all(cell(k) for k in ("jersey", "pants", "acc.")) else "",
             }
+            # the HEADER column on the Michigan tabs (his call 2026-12-31): "Maize",
+            # "B1G", "NCAA + Maize". Kept only when filled, so older rows are as they were
+            if cell("header"):
+                row["header"] = cell("header")
             # WHICH COLUMNS THIS ROW USED travels WITH the row, so a row that
             # stands in from the cache brings its season's flags back with it.
             # Read off the cells rather than the stored row: a Jersey with no
             # Pants stores nothing but still means he has used the column.
             flags = set()
             for label, flag in (("case", "case"), ("attended", "attended"), ("shade", "shade"),
-                                ("border", "border"), ("notes", "note"),
+                                ("border", "border"), ("header", "header"),
+                                ("notes", "note"),
                                 ("note", "note"), ("footer", "footer"),
                                 ("jersey", "jersey")):
                 if cell(label):
@@ -5001,6 +5006,8 @@ def harvest():
             mx["shade"] = row["shade"]
         if "border" in flags:
             mx["border"] = row["border"]
+        if row.get("header"):
+            mx["header"] = row["header"]
         if "note" in flags:
             mx["note"] = row["note"]
         if "footer" in flags:

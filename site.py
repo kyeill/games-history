@@ -185,7 +185,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    on the first, and so it is never taken for an ordinary win's straight fade.
    fitFades in app.js reads this same angle and start, and moves the start */
 .row.rwash,.row.mich.mwash{background:linear-gradient(150deg,
-  var(--winwash) var(--from,68%),var(--second,var(--winwash)))}
+  var(--winwash) var(--from,68%),var(--second,var(--winwash)) var(--to,100%))}
 .row.rwash .tl.won{background:transparent}
 /* A coloured border marks a result he wants to see: Michigan won (maize), or a
    rival lost (the colour of whoever beat them). A full maize box was too loud,
@@ -395,6 +395,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.mich .tl.bar.flat .mstripe{background:var(--winwash)}
 /* ...and on a one-team card the fade is the CARD's, header and footer with it */
 .row.mich.wfade{background:linear-gradient(90deg,var(--winwash) 12%,var(--card) 78%)}
+/* the Michigan tab's goes dark sooner (his pick "B", 2026-12-31) */
+.row.mich.mv.wfade{background:linear-gradient(90deg,var(--winwash) 8%,var(--card) 64%)}
 /* a win OVER Michigan (Cornell's) keeps its maize to the edge, for the navy */
 .row.mich.wfade.flat{background:var(--winwash)}
 /* name then rating: the name shortens first, the rating stays whole */

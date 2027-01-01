@@ -525,7 +525,15 @@ and the darker shades, near-black on gold. Losses keep their dashed grey border.
 | a win in an early-season tournament (or the GLI), or the NCAA Tournament | header |
 |---|---|
 | he gave it no border, or marked it "Opponent" | darker band, or NCAA blue |
-| he marked it Maize | the event's colour fading to maize, half each |
+| its Border says Maize (the older way) | the event's colour fading to maize, half each |
+
+**The Sheet's HEADER column sets the band** (his call 2026-12-31; Michigan CFB, CBB
+and HKY tabs, wins only). It takes `Maize`, `B1G`, `NCAA`, `CFP` or `MTE`, or two
+joined by `+` for a half-and-half band with maize always on the right
+(`B1G + Maize`). What he types is what he gets: `Maize` alone is all maize even on
+an NCAA win. Blank leaves the automatic bands above. The opponent's border comes with
+any header, so **Border** there only needs `Opponent`, for a border with no header. A
+`Maize` or `B1G` in the Border column still works. `headerOf` in `app.js` reads it.
 
 **Every one of these wins has the opponent's border**, a bowl win he left unmarked
 included. A CFP win marked Maize splits the same way, gold to maize. Every header
@@ -685,7 +693,9 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
 
 - **The corner of a filled card** (his call 2026-12-31) is a 150-degree fade in
   `site.py` (`.row.rwash,.row.mich.mwash`), in the colour `secondColor()` gives.
-  On the Michigan tab every corner is the same size, starting 80% of the way across;
+  On the Michigan tab it starts 74% of the way across and is wholly the second colour
+  10% later (his pick 2026-12-31), the same on nine cards in ten; an ordinary win
+  there reaches the dark card at 64%, against 78% on Cornell and Detroit;
   elsewhere it starts at 68%. `fitFades()` in `app.js` then starts it later on any
   card whose text would run into it (on the Michigan tab, a few at phone width). A team with no second colour stays solid.
 - **Michigan's wins are maize** with navy type; an ordinary one does not fade.

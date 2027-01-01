@@ -298,6 +298,19 @@ function eventColour(g, opp) {
     : st.indexOf("NCAA Tournament") === 0 ? "#005eb8"
     : g.preseason || g.frame ? rgbHex(mixRgb(winFill(opp), [0, 0, 0], .42)) : null;
 }
+// HIS HEADER COLUMN on the Michigan tabs of the Sheet (his call 2026-12-31): the band
+// he typed, as [colour] or [left, right] for two joined by "+". Maize always ends up
+// on the right, whichever he typed first. What he types is what he gets, so "Maize"
+// alone is all maize, even on an NCAA win; a word this does not know is ignored.
+// Blank leaves the automatic bands, and the Border column's older "Maize" and "B1G"
+// still work (most of his rows are collapsed, so they come from the cache).
+function headerOf(v, opp) {
+  const named = { maize: "#ffcb05", b1g: "#0088ce", "big ten": "#0088ce", ncaa: "#005eb8",
+    cfp: "#c28c19", mte: rgbHex(mixRgb(winFill(opp), [0, 0, 0], .42)) };
+  return String(v || "").toLowerCase().split(/[+\/&,]/).map(w => named[w.trim()])
+    .filter((c, i, a) => c && a.indexOf(c) === i).slice(0, 2)
+    .sort((a, b) => (a === named.maize) - (b === named.maize));
+}
 /* A ONE-TEAM CARD, coloured: `html` is michCard's, and every sport's branch of
    it comes through here. */
 function oppCard(g, html) {
@@ -2221,7 +2234,9 @@ function michCard(g, p) {
      Boston on 2026-12-06. */
   const cupLoss = st.indexOf("NBA Cup") === 0 && st.indexOf("Group") < 0 &&
     lost && !upcoming(g);
-  const bc = bword === "opponent"
+  const won = oppLine.indexOf('class="tl won"') > -1;
+  const heads = VIEW === "michigan" && won ? headerOf(mx.header, opp) : [];
+  const bc = bword === "opponent" || heads.length
     ? ringColor(opp)
     : cuNcaa ? "#4d9ae0" : cuIvyFinal ? "#0f6a37"
     : michColour(mx.border) || finalRing ||
@@ -2245,8 +2260,7 @@ function michCard(g, p) {
   // 2026-12-31; for a few hours the unmarked ones had none).
   // A MAIZE win that is also one of those, or the CFP, splits its band 50/50
   // between the two (the Alabama Rose Bowl is why).
-  const special = VIEW === "michigan" && bc &&
-    oppLine.indexOf('class="tl won"') > -1;
+  const special = VIEW === "michigan" && bc && won;
   const event = special ? eventColour(g, opp) : null;
   const his = bword === "opponent";
   const plain = special && !his && bc === "#8a8a92";
@@ -2254,13 +2268,15 @@ function michCard(g, p) {
     : his || plain ? (event && !bowlGame ? event : null) : bc;
   if (VIEW === "michigan") cls += " mv";
   if (bc) {
-    const ink = band && bandColours(band);
-    const two = band === "#ffcb05" && event ? bandColours(event) : null;
-    cls += " celebrate" + (band ? " hb" : "") + (two ? " hb2" : "");
+    const bands = heads.length ? heads
+      : band === "#ffcb05" && event ? [event, band] : band ? [band] : [];
+    const ink = bands.length && bandColours(bands[bands.length - 1]);
+    const two = bands.length > 1 ? bandColours(bands[0]) : null;
+    cls += " celebrate" + (ink ? " hb" : "") + (two ? " hb2" : "");
     ring = ";--celeb:" + (special ? ringColor(opp) : bc) +
       (two ? ";--band:" + two[0] + ";--bandink:" + two[1] +
         ";--band2:" + ink[0] + ";--bandink2:" + ink[1]
-      : band ? ";--band:" + ink[0] + ";--bandink:" + ink[1] : "");
+      : ink ? ";--band:" + ink[0] + ";--bandink:" + ink[1] : "");
   }
   // A TOURNAMENT HEADER WEARS ITS TOURNAMENT'S COLOUR (his call 2026-09-14),
   // the same three the championship rings and the divider tiles use. NCAA blue
@@ -2570,9 +2586,12 @@ function fitFooters() {
    Everything is measured before anything is written, so a long list lays out
    once and not once per card. */
 // THE MICHIGAN TAB'S CORNERS ARE ALL ONE SIZE (his call 2026-12-31, "yes"): they
-// start at .80, where nearly every footer already reads, instead of at .68 on a
-// short card and later on a long one. The narrowest phones still move a few.
-const FADE = { deg: 150, from: .68, michigan: .80, last: .92 };
+// start at one place, where nearly every footer already reads, instead of at .68 on
+// a short card and later on a long one. The narrowest phones still move a few.
+// From .74, and wholly the second colour .10 later (his pick "C", 2026-12-31): it
+// was .80 running to the very corner, which never quite got there. Starting sooner
+// still shows more, but one card in four then has to shrink for its text.
+const FADE = { deg: 150, from: .68, michigan: .74, span: .10, last: .92 };
 function fitFades() {
   document.querySelectorAll("#list [data-fade]").forEach(e => {
     e.style.color = e.dataset.fade;
@@ -2589,7 +2608,8 @@ function fitFades() {
     const len = R.width * sx + R.height * sy;
     const place = (x, y) => ((x - R.left - R.width / 2) * sx +
       (y - R.top - R.height / 2) * sy) / len + .5;
-    const at = (p, from) => mixRgb(a, b, Math.max(0, Math.min(1, (p - from) / (1 - from))));
+    const at = (p, from) => mixRgb(a, b, Math.max(0, Math.min(1, (p - from) /
+      (VIEW === "michigan" ? FADE.span : 1 - from))));
     const box = e => { range.selectNodeContents(e); return range.getBoundingClientRect(); };
     let from = VIEW === "michigan" ? FADE.michigan : FADE.from;
     // a Marquee header's exact colour may not read on the card at all: the fade
@@ -2619,6 +2639,8 @@ function fitFades() {
   });
   jobs.forEach(([row, from, turn]) => {
     row.style.setProperty("--from", (from * 100).toFixed(0) + "%");
+    if (VIEW === "michigan")
+      row.style.setProperty("--to", ((from + FADE.span) * 100).toFixed(0) + "%");
     turn.forEach(([e, c]) => { e.dataset.fade = e.style.color; e.style.color = c; });
   });
 }
@@ -2800,6 +2822,7 @@ function hockeyUnits(list) {
       if (o.shade) mx.shade = o.shade;
       if (o.attended) mx.attended = o.attended;
       if (!mx.border && o.border) mx.border = o.border;
+      if (!mx.header && o.header) mx.header = o.header;
       if (o.caps === "Y") mx.caps = "Y";
       if (o.note && o.note !== mx.note) mx.note = mx.note ? mx.note + " | " + o.note : o.note;
     });
@@ -3281,9 +3304,11 @@ function michBorder(g) {
       st === "NCAA Tournament | Championship" ||
       st === "CFP | Championship") return "title";
   const b = String((g.mx || {}).border || "").trim().toLowerCase();
-  if (!b) return "";
+  const h = String((g.mx || {}).header || "").toLowerCase();
+  if (!b && !h) return "";
   const bigTenEvent = st.indexOf("Big Ten Tournament") === 0 ||
     st.indexOf("Big Ten Championship") === 0;
+  if (/maize|cfp|ncaa/.test(h) || (bigTenEvent && /b1g|big ten/.test(h))) return "title";
   if (["maize", "cfp", "ncaa"].indexOf(b) > -1 || (b === "b1g" && bigTenEvent))
     return "title";
   return "other";

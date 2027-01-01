@@ -328,7 +328,9 @@ Peacock game outside the bracket keeps the plain day, which is why one or two
 read "TUESDAY | PEACOCK" instead. Label and window agree on all 530 cards.
 
 **THE GREY FRAME MARKS A TOURNAMENT WIN HE HAS NOT COLOURED** (2026-09-14; on a
-Michigan-tab WIN it is a darker-shade or NCAA blue header band since 2026-12-31).
+Michigan-tab WIN it is a darker-shade or NCAA blue header band since 2026-12-31;
+his Sheet's Header column, where filled, beats all of this on that tab, finals
+included).
 #8a8a92 goes on a preseason-tournament game and on ANY POSTSEASON GAME he has
 not coloured himself -- an ordinary bowl, the CFP, the NCAA Tournament -- all
 of them DASHED on a loss (his calls 2026-09-14). The Big Ten Championship Game
@@ -1711,6 +1713,10 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   wincrests.py: Ohio State's white logo with an outlined O on every tab, a navy ND
   on the Michigan tab's gold, a gold Hawkeye on every tab. He passed on a
   plain Block O, Brutus and the leprechaun.
+- **The Michigan tab's corner is .74 to .84, its ordinary fade 8% to 64%** (his picks
+  "C" and "B" from mockups, 2026-12-31, to show more second colour and more black). A
+  corner starting at .66 or sooner shows more still, but one card in four then shrinks
+  for its text, and he had already objected to corners of different sizes.
 - **A filled card runs into the team's SECOND colour** (his idea and call
   2026-12-31), TILTED so it arrives from the bottom right corner. He took the tilt
   over a straight fade once he saw both beside ordinary wins. Black second colours
