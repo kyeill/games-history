@@ -310,10 +310,11 @@ week's AP poll supplies it. Rounds are spelled out: Sweet Sixteen, Elite Eight.
 **Rivals has its own filters** (his call 2026-09-11): Rival (far left), Year
 and Winner, plus a Postseason button -- off shows every game, pressed shows only
 the CFP and the NCAA Tournament. No week, month, game type, TV window, team or
-Marquee. Rivals cards carry an EVENT border instead of the usual ones: #0088ce
-for the Big Ten championship game or tournament, #c28c19 for the CFP, #0053b8
-for the NCAA Tournament, grey for bowls, the NIT and any other conference title game, none for the regular
-season. Notre Dame basketball counts too, for its NCAA Tournament losses only
+Marquee. Rivals cards have no borders. The event is a header BAND, as on the Michigan
+tab (2027-01-01; it was a border): gold for the CFP and the New Year's Six bowls, blue for
+the NCAA Tournament, Big Ten blue for that conference's final, and a darker shade of the
+winner's colour for its earlier rounds (navy on a Michigan win). Other bowls, the NIT and
+any other conference title game have a plain header. Notre Dame basketball counts too, for its NCAA Tournament losses only
 (`rules.RIVALS_NCAA_ONLY`). Rival is whose loss it was,
 opening on Ohio State in football and Michigan State in basketball. Winner lists
 Michigan, the Big Ten, the power leagues and everyone else, divided like the
@@ -550,7 +551,7 @@ and tournament final, the NCAA final and the CFP title game.
 shade for an early-season or ECAC Tournament win, the ECAC's `#c0053c` and Ivy green for a final won
 (both bold), and Cornell's carnelian where his Sheet's Border says `Red`, which joins an
 event's colour half and half as maize does. Those tabs have no Header column. College's
-CFB and CBB, Rivals and Detroit have no bands.
+CFB and CBB and Detroit have no bands; Rivals has its own (see "Rivals has its own filters").
 
 A **final won** picks its own colour: the Big Ten Tournament final, the NCAA final
 and the CFP title game. Wins only -- reaching a final is not winning one -- and a
@@ -730,8 +731,11 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
   (the `"m"` picks) hold on all of those tabs too: `hisPicks()` in `app.js`. The
   losing team on a filled card wears his pick too (Ohio State's red O), where he made one
   for every tab; otherwise its own logo if that reads on the card (`l` in
-  `wincrests.json`), or the all-white one. On College and Rivals a beaten Notre Dame is navy with a
-  white edge (`r`, and `.crest.edged`) on every card but Michigan's maize. Iowa is
+  `wincrests.json`), or the all-white one. Three rivals
+  wear ONE logo on every college tab, win or lose (`k`): Ohio State's O with a white name and
+  Michigan State's white helmet, each with a thin dark edge on maize (`e`, `.crest.inked`),
+  and Notre Dame's navy, edged in white (`r`, `.crest.edged`) wherever it did not win, maize
+  aside. Iowa is
   black on every tab, with its gold in the corner of a filled card.
 - An older Detroit opponent keeps the colour and crest of its own era.
 

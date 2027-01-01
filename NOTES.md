@@ -1145,6 +1145,11 @@ A pure tie is out, a shootout LOST is out, and an unplayed game is out. Of
 Michigan's 517 hockey games: 281 won in regulation or overtime, 15 more in a
 shootout or the 3-on-3, 170 lost, 23 tied with nobody taking them, 28 to come.
 
+**The 2018 GLI, settled 2027-01-01.** Michigan Tech won the semifinal shootout 2-1
+(mgoblue.com recap, 12/30/2018) and USCHO carries no note of it, so it read as a
+tie; it is in `SHOOTOUT_FIX` now and is a dashed loss. The next day's game with
+Michigan State had overtime but NO shootout: a true tie, third place shared.
+
 **A WEEKEND SPLITS UNDER THIS, deliberately.** Hockey cards are built AFTER
 filtering (`hockeyUnits`), so a weekend Michigan split comes back as a
 one-game card -- which is what "no losses" has to mean. That is the opposite
@@ -1746,6 +1751,25 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   "C" and "B" from mockups, 2026-12-31, to show more second colour and more black). A
   corner starting at .66 or sooner shows more still, but one card in four then shrinks
   for its text, and he had already objected to corners of different sizes.
+- **RIVALS FOLLOWS THE MICHIGAN TAB'S NEW LOOK** (2027-01-01, "make any updates given what
+  we just changed on Michigan"): header bands name the event and the coloured borders are
+  gone (`rivalsBand`). A darker shade of maize is olive, so a Michigan win in an early Big
+  Ten Tournament round has a navy band. His 2026-12-31 rule stands: a ranked rival's loss
+  fades the card, an unranked one's is a stripe.
+- **ONE LOGO A RIVAL** (his catch the same day: "sometimes MSU is white, sometimes green").
+  The green helmet came from the light-page version every loser wears on maize. `k` in
+  wincrests.py fixes Ohio State and Michigan State to one version on every college tab. Other
+  schools still change with the card: most of their logos would vanish on one colour or another.
+- **NOTRE DAME IS NAVY WITH A WHITE EDGE on every tab it did not win** (his pick 2027-01-01),
+  Michigan's losses included, where it was gold. He asked for plain navy first and changed
+  his mind on seeing it: 1.05:1 on a dark card, all but invisible. On gold or maize it has no edge.
+- **TRAP: a border and a margin do not round alike.** At a fractional pixel ratio (his
+  Pixel's 2.625, 1.25, 1.5) a 1px border is drawn as whole screen pixels and a -1px margin is
+  not, so a header band over the border stuck out past its card. A banded card without a
+  border has `border-width:0` and a pixel more padding. Whole ratios never show it: check at
+  2.625.
+- **A TIE NOBODY WON HAS NO BORDER** on the college tabs (his pick 2027-01-01): an early-season
+  tournament used to frame it in grey. Two cards, Michigan State 2018 and a 2014 Cornell tie.
 - **A filled card runs into the team's SECOND colour** (his idea and call
   2026-12-31), TILTED so it arrives from the bottom right corner. He took the tilt
   over a straight fade once he saw both beside ordinary wins. Black second colours

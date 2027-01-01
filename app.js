@@ -356,12 +356,14 @@ function oppCard(g, html) {
   // and nothing else, so it is not mistaken for a win. The header and footer
   // are on the dark card then and keep their own colours exactly.
   if (!filled && upcoming(g))
-    return html.replace(/(<img class="crest"[^>]*? src=")[^"]*/, (m, a) => a + winCrest(opp))
+    return html.replace(/<img class="crest(?: edged)?"([^>]*? src=")[^"]*/,
+      (m, a) => '<img class="crest"' + a + winCrest(opp))
       .replace('<div class="tl won"', '<div class="tl won bar' + (bg === MAIZE ? " flat" : "") +
         '" style="' + colourVars(bg) + '"');
   const second = filled ? secondColor(opp) : null;
   html = inlineOn(html, bg, filled, second)
-    .replace(/(<img class="crest"[^>]*? src=")[^"]*/, (m, a) => a + winCrest(opp));
+    .replace(/<img class="crest(?: edged)?"([^>]*? src=")[^"]*/,
+      (m, a) => '<img class="crest"' + a + winCrest(opp));
   return html.replace('<div class="row', '<div class="row' + (filled ? "" : bg === MAIZE ? " wfade flat" : " wfade"))
     .replace('style="', 'style="' + colourVars(bg, filled, second));
 }
@@ -422,6 +424,7 @@ function teamColor(t) {
 function crest(t) {
   // the crest the club wore THAT SEASON, where the two differ (2026-09-28)
   if (t.logo) return t.logo;
+  if (oneLogo(t)) return guidCrest(t.id, oneLogo(t));
   if (TEAMS[t.id] && TEAMS[t.id].logo) return TEAMS[t.id].logo;
   return CRESTS[t.id] ||
     "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/" + t.id + ".png";
@@ -432,6 +435,12 @@ function crest(t) {
    version for that colour, or its white one where that does not read --
    wincrests.py measures which, and holds the few he picked himself (2026-12-31),
    filed under ESPN's full name. A crest from another ERA is his and stays. */
+// ONE LOGO ON EVERY CARD of the college tabs for a rival (his catch 2027-01-01: "sometimes
+// MSU is white, sometimes green"): `k` in wincrests.json. On Michigan's maize, where
+// white vanishes, two take a thin dark edge (`e`). Notre Dame is navy, with a white edge
+// wherever it is not the winner (`r`), maize aside (his pick the same day, once he saw plain
+// navy vanish on a dark card).
+const oneLogo = t => hisPicks() && !t.logo && !t.color && (WINCRESTS[t.id] || {}).k;
 function guidCrest(id, name) {
   return "https://a.espncdn.com/combiner/i?img=/guid/" + WINCRESTS[id].g + "/logos/" +
     name + ".png&amp;w=96&amp;h=96";
@@ -449,7 +458,7 @@ function winCrest(t) {
 // State's red O) is worn here as well (his catch 2026-12-31: "still wrong"), and so is
 // any team's own logo on a card dark enough for it to read (`l`, wincrests.py)
 function loserCrest(t, bg) {
-  if (t.logo || t.color) return crest(t);
+  if (t.logo || t.color || oneLogo(t)) return crest(t);
   if (bg === MAIZE && t.id.indexOf("-") < 0)
     return "https://a.espncdn.com/i/teamlogos/ncaa/500/" + t.id + ".png";
   const w = WINCRESTS[t.id];
@@ -1094,17 +1103,13 @@ function teamLine(t, sport, season, seed, g0, on) {
     ? '<span class="rkin">' + seed + "</span> " : "";
   const won = t.win || (g0 && t.id === MICHIGAN && michAhead(g0));
   // on a full card the colour belongs to the card; otherwise to this line
-  // NOTRE DAME IS BLUE ON RIVALS AND COLLEGE (his calls 2026-12-31), edged in white so navy reads on
-  // any card. A maize card needs no edge: its loser is navy there already.
-  const w = WINCRESTS[t.id];
-  const edged = (VIEW === "rivals" || VIEW === "both") && !won && w && w.r &&
-    !(on && on.filled && on.bg === MAIZE);
-  const logo = edged ? guidCrest(t.id, w.r) : !on ? crest(t) : won ? winCrest(t)
+  const logo = !on ? crest(t) : won ? winCrest(t)
     : on.filled || on.fade ? loserCrest(t, on.bg) : crest(t);
   return '<div class="tl' + (won ? " won" : "") +
     (won && on && !on.filled && !on.fade
       ? (on.bg === MAIZE ? " flat" : "") + '" style="' + colourVars(on.bg) : "") + '">' +
-    '<img class="crest' + (edged ? " edged" : "") + '" loading="lazy" src="' + logo +
+    '<img class="crest' + (won || !oneLogo(t) ? "" : on && on.filled && on.bg === MAIZE ?
+      (WINCRESTS[t.id].e ? " inked" : "") : WINCRESTS[t.id].r ? " edged" : "") + '" loading="lazy" src="' + logo +
       '" alt="">' +
     '<span class="rk">' +
     (t.rank && !seedOnly(g0) ? '<span class="rn">' + t.rank + "</span>" : "") + "</span>" +
@@ -1313,10 +1318,12 @@ function rowHtml(g, browse) {
     flag = true;
     ring = c;
   }
+  let band = null;
   if (VIEW === "rivals") {
-    const c = rivalsBorder(g);
-    flag = !!c;
-    ring = c;
+    flag = false;
+    ring = null;
+    band = rivalsBand(g, win);
+    band = band && bandColours(band);
   }
   const filled = !!((paint ? paint.fill
       : (VIEW === "rivals" && rivalsFill(g)) || keyFill(g) || marqueeFill(g))
@@ -1332,6 +1339,7 @@ function rowHtml(g, browse) {
   const on = bg && { bg: bg, filled: filled, fade: fade };
   const second = bg && filled ? secondColor(win) : null;
   const html = '<div class="row' + (flag ? " celebrate" : "") +
+    (VIEW === "rivals" ? " rv" : "") + (band ? " hb" : "") +
     (dimmed(g) ? " dimmed" : "") + (struck(g) ? " struck" : "") +
     (flatWin(g) ? " flatwin" : "") + (g.ot ? " ot" : "") +
     (bg && filled ? " rwash" : fade ? " rfade" : "") +
@@ -1350,6 +1358,7 @@ function rowHtml(g, browse) {
     ((seedOnly(g) || rankAfter(g)) ? " rk-no" : "") +
     '" data-id="' + g.id + '" style="' + (bg && filled ? colourVars(bg, true, second)
       : fade ? colourVars(bg) : "") +
+    (band ? "--band:" + band[0] + ";--bandink:" + band[1] + ";" : "") +
     (ring ? "--celeb:" + ring : "") + '">' +
     // The header row: slot label left, DATE right. The date sits here rather
     // than in the meta column because this is the only way it lines up with
@@ -1958,7 +1967,8 @@ function michCard(g, p) {
   // even against a ranked team, where every other view still washes a split.
   const oppLine = '<div class="tl' +
     ((cuPlain ? sres !== "win" : (lost || tied)) ? "" : " won") + '"><span class="mstripe">' +
-    '<img class="crest" loading="lazy" src="' + crest(opp) + '" alt="">' +
+    '<img class="crest' + (oneLogo(opp) && WINCRESTS[opp.id].r ? " edged" : "") +
+      '" loading="lazy" src="' + crest(opp) + '" alt="">' +
     '<span class="rk">' +
     // AN NCAA TOURNAMENT GAME SHOWS THE SEED ALONE (his call 2026-09-27): the
     // seed already sits in front of the opponent's name, so the poll ranking
@@ -2299,8 +2309,11 @@ function michCard(g, p) {
       michColour(mx.border) || finalRing ||
       // a PRESEASON TOURNAMENT carries a grey frame of its own (his call
       // 2026-09-13), dashed when the game was lost
-      // ...and the Great Lakes Invitational (g.frame) takes it too (2026-09-16)
-      (g.preseason || g.frame || bowlGame || ncaaGame || bttLoss || cupLoss ||
+      // ...and the Great Lakes Invitational (g.frame) takes it too (2026-09-16).
+      // A TIE nobody won has none on the college tabs, like any other tie (his call
+      // 2027-01-01, the 2018 GLI with Michigan State)
+      ((!(banded && g.tie && !won && !lost) &&
+        (g.preseason || g.frame || bowlGame || ncaaGame)) || bttLoss || cupLoss ||
        (banded && won && !upcoming(g) && confTourney(g))
         ? "#8a8a92" : null);
   // ...and like an MTE it goes dashed on a loss
@@ -3040,7 +3053,7 @@ function keyShows(g) {
    alike -- a rival losing the Big Ten Championship Game or the Big Ten
    Tournament final is Big Ten blue, a CFP or NCAA Tournament loss gold or
    blue -- and the card fills either way. These are the same colours Rivals
-   uses (see rivalsBorder) and the season line (see champColour).
+   uses (see rivalsBand) and the season line (see champColour).
    A CONFERENCE FINAL ONLY: the quarters and the semis are not a title, and a
    bowl that is not a CFP game earns nothing extra. */
 function keyStage(g) {
@@ -4729,25 +4742,19 @@ function rivalsFill(g) {
   return false;
 }
 
-// Rivals cards drop the usual borders for one coloured by the EVENT (his call
-// 2026-09-11). A regular-season game has none.
-function rivalsBorder(g) {
-  const s = g.stage || "";
-  // HOCKEY: a Michigan win wears maize, a Cornell win Cornell red (his call
-  // 2026-09-18)
-  if (g.sport === "CHK" && !upcoming(g)) {
-    const w = g.teams.find(t => t.win);
-    if (w && w.id === MICHIGAN) return "#ffcb05";
-    if (w && w.id === CORNELL) return "#b31b1b";
-  }
-  if (s.indexOf("CFP") === 0) return "#c28c19";
-  if (s.indexOf("NCAA Tournament") === 0) return "#0053b8";
-  if (g.champ === "Big Ten" || s.indexOf("Big Ten ") === 0) return "#0088ce";
-  // grey for bowls, the NIT, and any other conference title game -- Notre
-  // Dame's 2020 ACC Championship is the one case (his call 2026-09-11)
-  if (g.post || s) return "#8a8a92";
-  return null;
+// A RIVALS CARD NAMES ITS EVENT IN A HEADER BAND, as the Michigan tab does, and has no
+// border (2027-01-01; it was a border in the event's colour from 2026-09-11). Gold for
+// the CFP and the New Year's Six, blue for the NCAA Tournament, Big Ten blue for that
+// conference's final, a darker shade of the card for its earlier rounds. Every other
+// bowl, the NIT and another league's title game have a plain header, as they do there.
+function rivalsBand(g, win) {
+  if (upcoming(g) || !win) return null;
+  const c = bigTenFinal(g) ? "#0088ce" : eventColour(g, win);
+  // a darker maize is olive, so a Michigan win's is navy
+  return c && win.id === MICHIGAN && confTourney(g) && !bigTenFinal(g) ? NAVY : c;
 }
+const bigTenFinal = g =>
+  ["Big Ten Championship", "Big Ten Tournament | Championship"].indexOf(g.stage) > -1;
 
 /* WINS, on every Michigan view (his call 2026-10-20). Football and
    basketball are simply the games Michigan won. HOCKEY counts an OVERTIME win

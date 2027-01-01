@@ -144,6 +144,7 @@ SHOOTOUT_FIX = {
     "381123130": None,    # 11/23/2018 Michigan vs Wisconsin -- 3x3 OT
     "381207130": None,    # 12/7/2018  Michigan vs Minnesota -- 3x3 OT
     "390223130": None,    # 2/23/2019  Michigan vs Ohio State -- 3x3 OT
+    "381232392": False,   # 12/30/2018 Michigan vs Michigan Tech, GLI semifinal -- Tech 2-1
     "400106507": False,   # 1/4/2020   Cornell at Providence (Fortress Invitational)
     "501485894": False,   # 2/11/2023  Cornell at Colgate
     "501489293": False,   # 2/16/2023  Michigan at Ohio State
