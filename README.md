@@ -562,6 +562,8 @@ on a win. Every other win is the same colour as a fade, and a game not played ye
 is that fade on the opponent's line alone.)
 
 A border is 2px, drawn inward so a framed card is the same size as a plain one.
+On the college tabs a filled or faded card without one has no edge at all (his call
+2027-01-01), so the borders stand out; a dark card keeps its slim line.
 On a loss (every dashed border, and a solid one on a defeat) it is 1px.
 
 **A coloured border flags a result he wants to see: Michigan won, or a rival
@@ -573,8 +575,16 @@ marked with Michigan nowhere near it (17 such games in CFB alone), and a
 Michigan loss is never flagged, including when a rival does it.
 
 `ringColor()` picks a team's border. **On every college tab
-it is a lighter shade of the card**, never the second colour, so no border there is yellow beside maize and a new
-opponent needs no picking. The few he set by eye are the `michigan:` keys in `BORDERS`
+it is the school's second colour** (his call 2027-01-01), by a rule drawn from his picks
+for the 60 opponents with a border, so a new one needs no picking:
+
+| the second colour | border |
+|---|---|
+| shows on the dark page | that colour exactly, gold and red included; white is `#fffff7` |
+| black or navy | the school's white or silver if ESPN lists one, else white |
+| black or navy, on a gold, orange, tan or gray card | a lighter shade of the card |
+
+The four picks that break it are the `michigan:` keys in `BORDERS`
 (`colors.py`); his corner colours for that tab are `MICH_SECOND`, his cards `MICH_VIEW`
 and his logos the `"m"` rows of `PICKS` in `wincrests.py`.
 

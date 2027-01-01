@@ -1883,6 +1883,14 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   the card, and Cornell's ECAC Tournament wins the same (his pick 2027-01-01, over white
   type, blue type and a Big Ten blue band). Only a FINAL wears the event's own colour,
   so a blue band means a trophy. `confTourney` in app.js; a loss keeps its coloured type.
+- **COLLEGE BORDERS ARE THE SECOND COLOUR AGAIN** (his call 2027-01-01: "the softer shade
+  primary are not really popping"; most measured under 2:1 on their own card). This
+  overrides "always a shade of the card" and "I don't want any yellow borders" above: he
+  picked gold himself for twelve schools. He picked all 60 opponents with a border on the
+  Border Colors page; the README's rule explains 56 and covers everyone else, and the other
+  four are in `BORDERS`. A dark second colour on a gold, orange, tan or gray card keeps
+  the shade: he chose that for all nine (Purdue, Illinois, Notre Dame, Army...). Cards he
+  did not mark lost their slim line the same day.
 - **RANKS AND SEEDS ARE WHITE, AN UPSET'S BEATEN TEAM YELLOW** (his pick of three,
   2027-01-01), never refitted to the card (`FIXED` in app.js). Lifted to be readable, 460
   blue numbers and 199 yellow ones had gone near-white and looked alike. Maize cards

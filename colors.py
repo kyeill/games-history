@@ -231,8 +231,8 @@ MICH_SECOND = {
 # HIS BORDERS (his picks, 2026-12-31). Two kinds are left. A PRO team's, picked team by
 # team on a review page: app.js's ringColor takes it before its own rule, black and
 # navy included, which he chose knowing they are faint on the dark page. And
-# "michigan:<id>", the few exceptions to the rule every college tab follows, a lighter
-# shade of the card. His seventy other college picks went the same night, once College,
+# "michigan:<id>", the few exceptions to the rule every college tab follows, the
+# second colour. His seventy other college picks went the same night, once College,
 # Cornell and Rivals joined that rule. Shipped as "ring" in colors.json.
 BORDERS = {
     "mlb-5": "002b5c", # Cleveland
@@ -277,13 +277,12 @@ BORDERS = {
     "nhl-25": "b9975b", # Anaheim
     "nhl-27": "002d62", # Nashville
     "nhl-29": "5f7b9c", # Columbus
-    # THE MICHIGAN TAB has a rule of its own (a lighter shade of the card, app.js
-    # ringColor), so only the ones he set by eye are here
-    "michigan:127": "ffffff", # Michigan State
-    "michigan:194": "a8adb4", # Ohio State
-    "michigan:2250": "52647d", # Gonzaga
-    "michigan:2385": "599282", # Mercyhurst
-    "michigan:2752": "727c8f", # Xavier
+    # THE COLLEGE TABS have a rule of their own (the second colour, app.js ringColor),
+    # so only his picks that break it are here (2027-01-01)
+    "michigan:108": "fffff7", # Harvard, over its off-white
+    "michigan:194": "a8adb4", # Ohio State, silver
+    "michigan:2250": "c3c5c8", # Gonzaga, silver
+    "michigan:2711": "83685e", # Western Michigan, a shade of the card over gold
 }
 
 NEAR_BLACK = 36      # luminance below this reads as black on a light wash

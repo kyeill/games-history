@@ -211,8 +211,8 @@ function secondColor(t, border) {
    instead: lifting their own colour made Chicago and Georgia pink. White too when
    a lifted colour reads as the grey of a loss. Every grey is one silver.
    THAT IS DETROIT'S FALLBACK ALONE since 2026-12-31: his own picks come first
-   there (COLORS.ring, BORDERS in colors.py), and the college tabs wear a shade of
-   the card instead. */
+   there (COLORS.ring, BORDERS in colors.py), and the college tabs have
+   their own rule (ringColor). */
 const RING_WHITE = "#f4f5f0", RING_SILVER = "#d0d3d6";
 const RINGS = {}, HEX6 = /^[0-9a-f]{6}$/;
 function labOf(c) {
@@ -264,10 +264,27 @@ function ringColor(t) {
   const his = COLORS.ring || {};
   const picked = his[zone + ":" + t.id] || (zone === "michigan" ? null : his[t.id]);
   if (picked) return (RINGS[key] = "#" + picked);
-  // THE MICHIGAN TAB'S BORDER IS A SHADE OF THE CARD (his call 2026-12-31): a quarter
-  // of the way to white, further for a card too dark for that to show. Never the
-  // second colour there, so no yellow, and a new opponent needs no picking.
+  // A COLLEGE BORDER IS THE SECOND COLOUR (his 60 picks, 2027-01-01, put into a rule;
+  // the softer shade of the card it replaced "not really popping"). White is the
+  // page's own. One too dark to see on the page (black, navy) gives way to the school's
+  // white or silver, then to white; on a gold, orange, tan or grey card to the shade.
   if (zone === "michigan") {
+    const fill = winFill(t), T = TEAMS[t.id] || {}, WHITE = "#fffff7";
+    const seen = h => h && contrast(hexRgb(h), PAGE) >= 3;
+    const grey = c => Math.hypot(labOf(c)[1], labOf(c)[2]) < 9;
+    const asWhite = h => grey(hexRgb(h)) && labOf(hexRgb(h))[0] > 93 ? WHITE : h;
+    const warm = ([r, g, b]) => {        // hue 12 to 66
+      const hi = Math.max(r, g, b), lo = Math.min(r, g, b), hue = 60 * (g - b) / (hi - lo);
+      return hi === r ? hue >= 12 : hi === g && 60 * (2 + (b - r) / (hi - lo)) < 66;
+    };
+    const second = secondColor(t);
+    const other = [(COLORS.alt || {})[t.id], T.alt].map(h => (h || "").toLowerCase())
+      .filter(h => HEX6.test(h)).map(h => "#" + h)
+      .find(h => seen(h) && grey(hexRgb(h)) && apart(hexRgb(h), fill) > 28);
+    const own = seen(second) ? second : other;
+    if (own) return (RINGS[key] = asWhite(own));
+    if (!grey(fill) && !warm(fill)) return (RINGS[key] = WHITE);
+    // the shade: a quarter of the way to white, further on a card too dark for it
     const c = mixRgb(winFill(t), [255, 255, 255], .25).map(Math.round);
     let k = 0;
     while (contrast(mixRgb(c, [255, 255, 255], k), PAGE) < 3 && k < 1) k += .01;

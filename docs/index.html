@@ -191,6 +191,11 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   background-origin:border-box;
   outline:2px solid var(--celeb,#ffcb05);outline-offset:-2px}
 .row.celebrate:hover{filter:brightness(1.12)}
+/* ONLY A WIN HE MARKED HAS AN EDGE on the college tabs (his call 2027-01-01): a filled
+   or faded card without a border drops the slim line, so the borders stand out. The
+   pixel stays, clear, and nothing moves. */
+.row.mich.mv:is(.mwash,.wfade):not(.celebrate),.row:is(.rwash,.rfade):not(.celebrate){
+  border-color:transparent;background-origin:border-box}
 /* a Michigan loss on the other views: dashed, never mistaken for a grey
    winner. The Michigan view keeps a plain frame (his calls 2026-09-11) */
 .row.celebrate.mloss{border-style:dashed}
@@ -315,6 +320,9 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.mich.hb .sport{margin:-10px calc(0px - var(--px)) 5px;
   padding:7px var(--px) 3px;border-radius:8px 8px 0 0;
   background:var(--band)}
+/* with no edge the strip runs over the clear pixel too */
+.row.mich.mv.hb:not(.celebrate) .sport{margin:-11px calc(-1px - var(--px)) 5px;
+  padding:8px calc(var(--px) + 1px) 3px;border-radius:9px 9px 0 0}
 .row.mich.hb .sport,.row.mich.hb .sport *{color:var(--bandink)!important}
 .row.mich.trophy .sport,.row.mich.trophy .sport *{font-weight:700}
 /* TWO COLOURS, HALF EACH, for a maize win that is also a CFP, NCAA or
@@ -562,6 +570,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20270101-095318"></script>
+<script src="app.js?v=20270101-101126"></script>
 </body>
 </html>
