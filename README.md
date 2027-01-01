@@ -532,13 +532,22 @@ and HKY tabs, wins only). It takes `Maize`, `B1G`, `NCAA`, `CFP` or `MTE`, or tw
 joined by `+` for a half-and-half band with maize always on the right
 (`B1G + Maize`). What he types is what he gets: `Maize` alone is all maize even on
 an NCAA win. Blank leaves the automatic bands above. The opponent's border comes with
-any header, so **Border** there only needs `Opponent`, for a border with no header. A
+any header typed there, so **Border** there only needs `Opponent`, for a border with no header. A
 `Maize` or `B1G` in the Border column still works. `headerOf` in `app.js` reads it.
 
-**Every one of these wins has the opponent's border**, a bowl win he left unmarked
-included. A CFP win marked Maize splits the same way, gold to maize. Every header
-on that tab sits 3px higher than elsewhere so the two kinds of card line up. No other
-tab has bands: College, Rivals, Cornell and Detroit keep their own rules.
+**A win has the opponent's border only where the Sheet asks for one** (his call
+2026-12-31): anything in **Border** or **Header**. A win with both blank keeps its
+automatic band and has no border. A CFP win marked Maize splits the same way, gold to maize. Every header
+on that tab sits 3px higher than elsewhere so the two kinds of card line up.
+
+**A trophy won sets its header in bold** (his call 2026-12-31): the Big Ten title game
+and tournament final, the NCAA final and the CFP title game.
+
+**Cornell's two tabs take the same bands** (his call 2026-12-31): NCAA blue, the darker
+shade for an early-season tournament, the ECAC's `#c0053c` and Ivy green for a final won
+(both bold), and Cornell's carnelian where his Sheet's Border says `Red`, which joins an
+event's colour half and half as maize does. Those tabs have no Header column. College's
+CFB and CBB, Rivals and Detroit have no bands.
 
 A **final won** picks its own colour: the Big Ten Tournament final, the NCAA final
 and the CFP title game. Wins only -- reaching a final is not winning one -- and a
@@ -560,19 +569,17 @@ over a rival reads gold. So an Oregon win over Ohio State is
 marked with Michigan nowhere near it (17 such games in CFB alone), and a
 Michigan loss is never flagged, including when a rival does it.
 
-`ringColor()` picks a team's border. **On the Michigan tab, and College's CFB and CBB,
+`ringColor()` picks a team's border. **On every college tab
 it is a lighter shade of the card**, never the second colour, so no border there is yellow beside maize and a new
 opponent needs no picking. The few he set by eye are the `michigan:` keys in `BORDERS`
 (`colors.py`); his corner colours for that tab are `MICH_SECOND`, his cards `MICH_VIEW`
 and his logos the `"m"` rows of `PICKS` in `wincrests.py`.
 
-On every other tab **he chose one himself for every opponent whose
-border was showing on 2026-12-31**: `BORDERS` in `colors.py`, a few of them different
-from tab to tab. Anybody else gets the rule: the second colour (ESPN's alternate,
-corrected by `SECOND` in `colors.py`), or their own colour lifted if the second
-would pass for one of that tab's special borders, or white if the second is too
-dark to see. **A white second colour makes no border** (his call that evening): the
-team wears a lighter shade of its own (`shadeOf`), so Oklahoma's is a brighter red.
+On the Detroit tabs **he chose one himself for every opponent whose
+border was showing on 2026-12-31**: `BORDERS` in `colors.py`. Anybody else gets the
+rule: the second colour (ESPN's alternate, corrected by `SECOND` in `colors.py`), or
+white if the second is too dark to see. **A white second colour makes no border** (his call that evening): the
+team wears a lighter shade of its own (`shadeOf`).
 The corner of a shaded card is always the second colour, whatever the
 border is.
 
@@ -681,6 +688,7 @@ state, which is why the sport is added only across sports. See NOTES.
 |---|---|---|
 | one team (Michigan, Cornell, Detroit) | the card fades from the opponent's colour, straight across, to the dark card | the whole card, into the second colour at the bottom right corner |
 | two teams (College, Rivals) | the winner's line fades | the same |
+| a RANKED rival's loss, on Rivals | the whole card fades, as on the Michigan tab | the same |
 
 Which games fill, frame or dash did not change. Three things keep it readable,
 all in `app.js`: `trueFill` darkens a colour only until white reads on it,
@@ -693,19 +701,20 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
 
 - **The corner of a filled card** (his call 2026-12-31) is a 150-degree fade in
   `site.py` (`.row.rwash,.row.mich.mwash`), in the colour `secondColor()` gives.
-  On the Michigan tab, College's CFB and CBB, and Rivals it starts 74% of the way across
+  On every college tab it starts 74% of the way across
   and is wholly the second colour 10% later (his pick 2026-12-31). That holds on nine
   Michigan cards in ten; a two-team card often starts later, its network and time
-  sitting in that corner. An ordinary win on the Michigan tab reaches the dark card at 64%, against 78% on Cornell and Detroit;
-  elsewhere it starts at 68%. `fitFades()` in `app.js` then starts it later on any
+  sitting in that corner. An ordinary win on those tabs reaches the dark card at 64%. On Detroit's
+  the corner starts at 68% and the ordinary fade ends at 78%. `fitFades()` in `app.js` then starts it later on any
   card whose text would run into it (on the Michigan tab, a few at phone width). A team with no second colour stays solid.
 - **Michigan's wins are maize** with navy type; an ordinary one does not fade.
-- **On the Michigan tab, College's CFB and CBB, and Rivals** (his calls 2026-12-31), Notre Dame and the black-and-gold schools
+- **On every college tab** (his calls 2026-12-31), Notre Dame and the black-and-gold schools
   (Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`. Three
   more cards there are his picks: Villanova light blue, Detroit Mercy red, Bucknell navy.
   Missouri and Vanderbilt are gold for College's sake. Corners (`MICH_SECOND`) and logos
-  (the `"m"` picks) hold on all of those tabs too: `hisPicks()` in `app.js`. On Cornell's
-  tabs Notre Dame is navy and the black-and-gold schools grey. Iowa is
+  (the `"m"` picks) hold on all of those tabs too: `hisPicks()` in `app.js`. The
+  losing team on a filled card wears his pick too (Ohio State's red O), where he made one
+  for every tab, and otherwise the all-white logo. Iowa is
   black on every tab, with its gold in the corner of a filled card.
 - An older Detroit opponent keeps the colour and crest of its own era.
 

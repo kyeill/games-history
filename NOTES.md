@@ -1719,6 +1719,18 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   there; Missouri and Vanderbilt went gold with them. College's borders follow the
   Michigan rule too, so the ones he had picked for College by eye are retired. For every
   other tab `ringColor` asks `secondColor(t, true)`: a corner pick is never a border.
+- **CORNELL JOINED THEM, AND A RANKED RIVAL'S LOSS FADES ITS CARD** (his calls later on
+  2026-12-31). Cornell's two tabs: the Michigan tab's colours, corners, logos, borders and
+  header bands, no box round a hockey score, and Cornell's own rank in WHITE (carnelian
+  lifted to read on a coloured card came out pink). His Border value `Red` there is a
+  carnelian band, not a border. On Rivals a ranked
+  rival's loss is `.rfade`; an unranked one keeps the single stripe, and so does a rival
+  beating a ranked rival (Ohio State over No. 7 Michigan State, 2021, "left plain").
+  He was offered header bands on College's CFB and CBB and a white header for `Red`, and
+  passed on both. He also caught Ohio State's logo "still wrong" on College: `loserCrest`
+  drew every loser all white and never looked at his picks. Only a pick for EVERY tab is
+  used there, and it has to read on any colour; check a new one on maize, red and navy.
+  A Michigan-tab trophy header is bold (`.trophy`).
 - **The Michigan tab's corner is .74 to .84, its ordinary fade 8% to 64%** (his picks
   "C" and "B" from mockups, 2026-12-31, to show more second colour and more black). A
   corner starting at .66 or sooner shows more still, but one card in four then shrinks
@@ -1762,7 +1774,8 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 - **HE THEN PICKED THE BORDER FOR EVERY OPPONENT SHOWING ONE** (2026-12-31, 148 of
   them, 59 changed from the rule's choice), on a review page. They are `BORDERS` in
   colors.py, shipped as "ring" in colors.json, and they beat the rule above, which is
-  now only for a team that had no border that day. Many are black or navy, which the
+  now only for a team that had no border that day. (Only Detroit's are left since that
+  night; the college tabs all follow the Michigan rule.) Many are black or navy, which the
   rule would have refused: he was shown each on the dark page and warned. Not to be
   undone. A team bordered differently by tab has a "view:id" key (Arizona State is
   gold on Cornell alone). The corner of a shaded card did not follow the picks.
@@ -1787,8 +1800,8 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   outlined in white. Asked about the odd ones out, he KEPT: Michigan State's white border,
   Ohio State's silver, the greenish gold of Appalachian State and Michigan Tech, Elon's
   black corner, Gonzaga's navy one and five faint logos (Virginia Tech, Hawai'i, Union,
-  Maryland Eastern Shore, Slippery Rock). Do not raise them again. College, Cornell,
-  Rivals and Detroit have NOT been repicked.
+  Maryland Eastern Shore, Slippery Rock). Do not raise them again. Detroit has
+  NOT been repicked; the other tabs follow these picks.
 - **NO TEXT WRAPS TO AN EXTRA ROW** (his call 2026-12-31, after Google Sans came in
   wider than the old font). Short forms are tried first, then letter spacing, then
   type size, on the one line that needs it: `fitNames`, `fitFooters`, `fitLines`
@@ -1816,14 +1829,16 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   same games are shaded, bordered and dashed there as before 2026-12-30 (checked card
   by card). Headers on the whole tab moved up 3px (4 "looks a little too high") so
   banded and plain cards line up. `bandColours` in app.js, `.hb` and `.mv` in site.py;
-  `SPECIAL.michigan` is empty now, so the fallback border may be gold there.
-- **EVERY TOURNAMENT WIN HAS A BAND, AND EVERY SPECIAL WIN THE OPPONENT'S BORDER**
+  Cornell's tabs joined later that day, and the `SPECIAL` list went with its last user.
+- **EVERY TOURNAMENT WIN HAS A BAND, BUT A BORDER ONLY WHERE HIS SHEET ASKS**
   (his calls 2026-12-31). An NCAA win is always blue and an early-season one always its
   own band. Three builds came first the same day: a grey band AND a border on the
   unmarked ones; a thin line in place of the band ("I actually hate the tournament
   line", do not bring it back); and the band alone, the border kept for the ones he had
-  marked. That last read to him as borders LOST: "these can all have opponent borders
-  now". So a First Round win and a Final Four one look alike again. The early-season
+  marked. That last read to him as borders LOST ("these can all have opponent borders
+  now"), so every one had a border for a few hours, until he asked why the 2026 First
+  Round win over Howard did: "there should be no border unless I specify on the sheet".
+  That is the rule now, on Cornell's tabs too, finals included. The early-season
   band was grey ("jarring") until he picked a DARKER SHADE of the card's own colour,
   42% toward black, over charcoal, slate, teal and plum.
 - **A win that is special twice splits its band 50/50** (his call, for the Alabama

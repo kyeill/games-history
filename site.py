@@ -186,7 +186,10 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    fitFades in app.js reads this same angle and start, and moves the start */
 .row.rwash,.row.mich.mwash{background:linear-gradient(150deg,
   var(--winwash) var(--from,68%),var(--second,var(--winwash)) var(--to,100%))}
-.row.rwash .tl.won{background:transparent}
+.row.rwash .tl.won,.row.rfade .tl.won{background:transparent}
+/* a ranked rival's loss on Rivals: the Michigan tab's ordinary win, on a card of two
+   teams (his call 2026-12-31) */
+.row.rfade{background:linear-gradient(90deg,var(--winwash) 8%,var(--card) 64%);color:var(--ink)}
 /* A coloured border marks a result he wants to see: Michigan won (maize), or a
    rival lost (the colour of whoever beat them). A full maize box was too loud,
    so the winner's line keeps its own colour and only the frame carries the flag.
@@ -314,7 +317,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.mich{grid-template-columns:1fr;grid-template-areas:"sport" "teams" "tags"}
 .row.mich .sport{flex-wrap:wrap;row-gap:2px;justify-content:flex-start}
 /* THE HEADER BAND (his call 2026-12-31): a special win on the Michigan tab fills
-   its header strip, inside the opponent's 2px border. Every header on that tab
+   its header strip, inside the 2px border if it has one. Every header on that tab
    sits 3px higher, so a banded one lines up with its neighbours; the space comes
    back below it, and nothing under the header moves. The strip runs 1px UNDER the
    border, or a hairline of card colour shows between them on a scaled screen. */
@@ -323,6 +326,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
   padding:7px var(--px) 3px;border-radius:8px 8px 0 0;
   background:var(--band)}
 .row.mich.hb .sport,.row.mich.hb .sport *{color:var(--bandink)!important}
+.row.mich.trophy .sport,.row.mich.trophy .sport *{font-weight:700}
 /* TWO COLOURS, HALF EACH, for a maize win that is also a CFP, NCAA or
    early-season tournament game. The type changes colour where the band does, so
    it is drawn as a second gradient clipped to the letters, at the point where
@@ -350,7 +354,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.mich.mich-nba .rk::before,.row.mich.mich-mlb .rk::before{content:none}
 /* ...and an NFL playoff LOSS greys the opponent's seed (his call 2026-09-18) */
 .row.mich.dimmed .nseed{color:var(--muted)}
-.row.mich.ncaaloss .rk,.row.mich.ncaaloss .rn,.row.mich.ncaaloss .rkin{color:var(--muted)}
+.row.mich .mrk2{color:var(--ink)}
+.row.mich.ncaaloss .mrk2,.row.mich.ncaaloss .rk,.row.mich.ncaaloss .rn,.row.mich.ncaaloss .rkin{color:var(--muted)}
 /* THE BANDED CARD: the opponent's colour runs the whole line, through the
    score, which sits on it bare. The Tigers' regular season (his call
    2026-09-18) and, since 2026-09-27, every Cornell hockey card -- he colours
@@ -362,7 +367,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    figures and the same weight. Shrinking the box to the text is what pushed
    these numbers right of the playoff ones -- a number now lands in exactly
    the spot it would land in on a playoff card. */
-.row.mich.band .tl .sc.mbox{background:transparent!important;color:var(--ink)!important}
+.row.mich.band .tl .sc.mbox{background:transparent!important;color:var(--ink)!important;
+  box-shadow:none!important}
 /* ...and a LOSS reads like a playoff loss too: grey rather than white */
 .row.mich.band .tl:not(.won) .sc.mbox{color:var(--muted)!important}
 /* NBC's chip stands out a little more on the Lions' cards */
@@ -483,7 +489,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* the height a record box gives it, held when there is no box: a hockey card
    without one was 7px shorter than the rest (his catch 2026-12-31). Michigan tab
    only: Cornell and Detroit are even without it */
-.row.mich.mv .tags.mdets{min-height:26px}
+.row.mich.mv:not(.cu) .tags.mdets{min-height:26px}
 /* the separator reads like the header's own bar */
 .row.mich .msep{color:var(--muted)}
 /* ...and it reads in the footer's own grey, never maize (his call

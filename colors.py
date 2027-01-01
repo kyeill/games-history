@@ -228,86 +228,13 @@ MICH_SECOND = {
     "2815": "000000",    # Lindenwood
 }
 
-# HIS BORDER FOR EVERY OPPONENT (his picks, 2026-12-31), made team by team on a
-# review page: every team whose border was showing that day. app.js's ringColor
-# takes these before its own rule, which still picks for everybody else. They are
-# his even where they break that rule -- black and navy he chose knowing they are
-# faint on the dark page. The WHITE ones are gone since that evening: a team whose
-# second colour is white wears a shade of its own (ringColor). A key is a team id, or "view:id" for a team bordered
-# differently from tab to tab. COLLEGE LEFT THIS LIST the same night: its CFB and CBB
-# take the Michigan tab's rule and its "michigan:" keys. Shipped as "ring" in
-# colors.json.
+# HIS BORDERS (his picks, 2026-12-31). Two kinds are left. A PRO team's, picked team by
+# team on a review page: app.js's ringColor takes it before its own rule, black and
+# navy included, which he chose knowing they are faint on the dark page. And
+# "michigan:<id>", the few exceptions to the rule every college tab follows, a lighter
+# shade of the card. His seventy other college picks went the same night, once College,
+# Cornell and Rivals joined that rule. Shipped as "ring" in colors.json.
 BORDERS = {
-    "2": "f26522",     # Auburn
-    "cornell:9": "ffc627", # Arizona State, Cornell
-    "rivals:9": "b77187", # Arizona State, Rivals
-    "12": "003366",    # Arizona
-    "26": "93bad7",    # UCLA
-    "30": "000000",    # Southern California
-    "41": "d0d3d6",    # Connecticut
-    "46": "a7a9ac",    # Georgetown
-    "52": "ceb888",    # Florida State
-    "57": "fa4616",    # Florida
-    "59": "b39051",    # Georgia Tech
-    "61": "2c2a29",    # Georgia
-    "66": "000000",    # Iowa State
-    "99": "896ea7",    # Louisiana State
-    "103": "dbcca6",   # Boston College
-    "108": "d0d3d6",   # Harvard
-    "111": "d0d3d6",   # Northeastern
-    "cornell:128": "ffc425", # Northern Michigan, Cornell
-    "cornell:134": "ffb71b", # Minnesota Duluth, Cornell
-    "rivals:134": "ae6373", # Minnesota Duluth, Rivals
-    "135": "a59d91",   # Minnesota
-    "142": "7b7b7b",   # Missouri
-    "145": "cf142b",   # Ole Miss
-    "153": "f4f5f0",   # North Carolina
-    "154": "c0b9aa",   # Wake Forest
-    "155": "000000",   # North Dakota
-    "160": "d0d3d6",   # New Hampshire
-    "163": "000000",   # Princeton
-    "183": "000e54",   # Syracuse
-    "194": "a8adb4",   # Ohio State
-    "204": "000000",   # Oregon State
-    "221": "587ab9",   # Pittsburgh
-    "222": "13b5ea",   # Villanova
-    "228": "552d80",   # Clemson
-    "235": "d0d3d6",   # Memphis
-    "238": "cfae70",   # Vanderbilt
-    "239": "608275",   # Baylor
-    "258": "f84c1e",   # Virginia
-    "259": "cf4520",   # Virginia Tech
-    "264": "e8d3a2",   # Washington
-    "269": "5e7e9e",   # Marquette
-    "311": "003263",   # Maine
-    "349": "000000",   # Army
-    "356": "13294b",   # Illinois
-    "2099": "dda50f",  # Canisius
-    "cornell:2137": "ffcd00", # Clarkson, Cornell
-    "2144": "ffcd00",  # Colorado College
-    "2172": "a8996e",  # Denver
-    "cornell:2222": "ffd043", # Ferris State, Cornell
-    "2250": "6d7d91",  # Gonzaga
-    "rivals:2294": "7b7879", # Iowa, Rivals
-    "2305": "e8000d",  # Kansas
-    "2349": "cf1f2f",  # UMass Lowell
-    "2350": "d0d3d6",  # Loyola Chicago
-    "2390": "2e6f54",  # Miami
-    "2392": "c8bb85",  # Michigan Tech
-    "2483": "004d30",  # Oregon
-    "2507": "f4f5f0",  # Providence
-    "2509": "000000",  # Purdue
-    "cornell:2514": "e8c34a", # Quinnipiac, Cornell
-    "rivals:2514": "6d7b92", # Quinnipiac, Rivals
-    "2550": "d0d3d6",  # Seton Hall
-    "2567": "0033a1",  # Southern Methodist
-    "2594": "f4f5f0",  # St. Cloud State
-    "2599": "101010",  # St. John's
-    "2641": "000000",  # Texas Tech
-    "2711": "8d756b",  # Western Michigan
-    "2752": "727c8f",  # Xavier
-    "2779": "cc7c88",  # St. Lawrence
-    "2785": "000000",  # Union
     "mlb-5": "002b5c", # Cleveland
     "mlb-10": "d0d3d6", # NY Yankees
     "mlb-11": "efb21e", # Oakland
