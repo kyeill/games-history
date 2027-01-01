@@ -478,6 +478,10 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 /* both boxes finish at the card content edge (his call 2026-09-11): the team
    line keeps the base padding, so it is zeroed here for the score to reach it */
 .row.mich .tags.mdets{padding-right:0}
+/* the height a record box gives it, held when there is no box: a hockey card
+   without one was 7px shorter than the rest (his catch 2026-12-31). Michigan tab
+   only: Cornell and Detroit are even without it */
+.row.mich.mv .tags.mdets{min-height:26px}
 /* the separator reads like the header's own bar */
 .row.mich .msep{color:var(--muted)}
 /* ...and it reads in the footer's own grey, never maize (his call

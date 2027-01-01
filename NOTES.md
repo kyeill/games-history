@@ -1776,6 +1776,11 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   was taken for two lines and shortened: "NCAA Final Four" for "NCAA Tournament Final
   Four". To measure a phone, use an iframe of that width with the scrollbar hidden:
   headless Chrome will not go under 500px, and its scrollbar takes 15.
+- **EVERY CARD ON THE MICHIGAN TAB IS THE SAME HEIGHT** (his catch 2026-12-31): 102.8px.
+  A hockey card with no record box was 7px shorter, so the third row now holds the box's
+  26px (`.row.mich.mv .tags.mdets`). Only under `.mv`: Cornell and Detroit use the same
+  card with no box and were already even, and would all have grown 7px. Cards with a band
+  on top only look smaller; they measure the same.
 - **THE MICHIGAN TAB'S CORNERS ARE ONE SIZE** (his call 2026-12-31): `FADE.michigan`
   starts them at 80%. He asked why UCLA's was a sliver and Michigan State's huge.
 - **SPECIAL WINS MOVED FROM THE BORDER TO THE HEADER on the Michigan tab** (his
