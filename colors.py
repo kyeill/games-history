@@ -143,6 +143,9 @@ MICH_VIEW = {
     "38": "cfb87c",      # Colorado
     "338": "fdbb30",     # Kennesaw State
     "2572": "ffc72c",    # Southern Miss
+    "222": "13b5ea",    # Villanova (his pick, 2026-12-31)
+    "2083": "00316e",    # Bucknell (his pick, 2026-12-31)
+    "2174": "d31733",    # Detroit Mercy (his pick, 2026-12-31)
 }
 
 # SECOND COLOURS, where ESPN has none or has the wrong one. app.js's ringColor
@@ -173,6 +176,56 @@ SECOND = {
     "nfl-33": "9e7c0c",  # Ravens, gold
 }
 
+# THE SAME FOR THE MICHIGAN TAB ALONE: the corner of a filled card, his picks of
+# 2026-12-31 on the review page (or my suggestion, where he left it). Shipped as
+# "michalt" in colors.json.
+MICH_SECOND = {
+    "1": "ffffff",    # Alaska Anchorage
+    "27": "ffb81b",    # UC Riverside
+    "97": "000000",    # Louisville
+    "98": "000000",    # Western Kentucky
+    "111": "000000",    # Northeastern
+    "113": "000000",    # Massachusetts
+    "119": "000000",    # Towson
+    "120": "fcd116",    # Maryland
+    "152": "000000",    # NC State
+    "155": "000000",    # North Dakota
+    "156": "ffffff",    # Creighton
+    "159": "000000",    # Dartmouth
+    "160": "000000",    # New Hampshire
+    "164": "000000",    # Rutgers
+    "167": "000000",    # New Mexico
+    "178": "000000",    # Rochester Institute Tech
+    "193": "000000",    # Miami (OH)
+    "194": "ffffff",    # Ohio State
+    "222": "00205b",    # Villanova
+    "252": "ffffff",    # Brigham Young
+    "284": "d0d3d6",    # Stonehill
+    "285": "ffc61e",    # Lake Superior State
+    "294": "ffffff",    # Jacksonville
+    "299": "000000",    # Long Beach State
+    "2022": "000000",    # American Intl
+    "2029": "000000",    # Arkansas-Pine Bluff
+    "2050": "000000",    # Ball State
+    "2060": "ffffff",    # Bentley
+    "2083": "ee7722",    # Bucknell
+    "2174": "165b9e",    # Detroit Mercy
+    "2199": "000000",    # Eastern Michigan
+    "2250": "041e42",    # Gonzaga
+    "2277": "ffffff",    # Houston Christian
+    "2364": "f7e400",    # Minnesota State
+    "2385": "000000",    # Mercyhurst
+    "2392": "000000",    # Michigan Tech
+    "2393": "000000",    # Middle Tennessee
+    "2439": "000000",    # Unlv
+    "2528": "000000",    # Rensselaer
+    "2594": "ffffff",    # St. Cloud State
+    "2640": "000000",    # Texas Southern
+    "2754": "d0d3d6",    # Youngstown State
+    "2779": "ffffff",    # St. Lawrence
+    "2815": "000000",    # Lindenwood
+}
+
 # HIS BORDER FOR EVERY OPPONENT (his picks, 2026-12-31), made team by team on a
 # review page: every team whose border was showing that day. app.js's ringColor
 # takes these before its own rule, which still picks for everybody else. They are
@@ -190,7 +243,6 @@ BORDERS = {
     "26": "93bad7",    # UCLA
     "30": "000000",    # Southern California
     "both:38": "cfb87c", # Colorado, College
-    "michigan:38": "000000", # Colorado, Michigan
     "41": "d0d3d6",    # Connecticut
     "46": "a7a9ac",    # Georgetown
     "52": "ceb888",    # Florida State
@@ -298,24 +350,13 @@ BORDERS = {
     "nhl-25": "b9975b", # Anaheim
     "nhl-27": "002d62", # Nashville
     "nhl-29": "5f7b9c", # Columbus
-    # the Michigan tab, where gold is free since special wins moved to the header
-    # band (his call 2026-12-31)
-    "michigan:87": "062340", # Notre Dame, Michigan (his pick)
-    "michigan:9": "ffc627", # Arizona State, Michigan
-    "michigan:26": "f2a900", # UCLA, Michigan
-    "michigan:30": "ffc72c", # Southern California, Michigan
-    "michigan:66": "ffc72a", # Iowa State, Michigan
-    "michigan:99": "fdd023", # Louisiana State, Michigan
-    "michigan:134": "ffb71b", # Minnesota Duluth, Michigan
-    "michigan:135": "fab41c", # Minnesota, Michigan
-    "michigan:221": "ffb81c", # Pittsburgh, Michigan
-    "michigan:269": "ffcc00", # Marquette, Michigan
-    "michigan:2222": "ffd043", # Ferris State, Michigan
-    "michigan:2294": "fcd116", # Iowa, Michigan
-    "michigan:2350": "eaaa00", # Loyola Chicago, Michigan
-    "michigan:2483": "fff41b", # Oregon, Michigan
-    "michigan:2514": "e8c34a", # Quinnipiac, Michigan
-    "michigan:2711": "f1c500", # Western Michigan, Michigan
+    # THE MICHIGAN TAB has a rule of its own (a lighter shade of the card, app.js
+    # ringColor), so only the ones he set by eye are here
+    "michigan:127": "ffffff", # Michigan State
+    "michigan:194": "a8adb4", # Ohio State
+    "michigan:2250": "52647d", # Gonzaga
+    "michigan:2385": "599282", # Mercyhurst
+    "michigan:2752": "727c8f", # Xavier
 }
 
 NEAR_BLACK = 36      # luminance below this reads as black on a light wash
@@ -368,7 +409,8 @@ def build(verbose=True):
         out[tid] = hexc
         if why != "ESPN primary":
             notes.append((t["short"], hexc, why))
-    json.dump(dict(out, mich=MICH_VIEW, alt=SECOND, ring=BORDERS), open(os.path.join(OUT, "colors.json"), "w",
+    json.dump(dict(out, mich=MICH_VIEW, alt=SECOND, michalt=MICH_SECOND,
+                   ring=BORDERS), open(os.path.join(OUT, "colors.json"), "w",
                         encoding="utf-8"), separators=(",", ":"), sort_keys=True)
     if verbose:
         print("%d teams -> output/colors.json" % len(out))

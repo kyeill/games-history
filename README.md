@@ -552,15 +552,20 @@ over a rival reads gold. So an Oregon win over Ohio State is
 marked with Michigan nowhere near it (17 such games in CFB alone), and a
 Michigan loss is never flagged, including when a rival does it.
 
-`ringColor()` picks a team's border. **He chose one himself for every opponent whose
+`ringColor()` picks a team's border. **On the Michigan tab it is a lighter shade of the
+card**, never the second colour, so no border there is yellow beside maize and a new
+opponent needs no picking. The few he set by eye are the `michigan:` keys in `BORDERS`
+(`colors.py`); his corner colours for that tab are `MICH_SECOND`, his cards `MICH_VIEW`
+and his logos the `"m"` rows of `PICKS` in `wincrests.py`.
+
+On every other tab **he chose one himself for every opponent whose
 border was showing on 2026-12-31**: `BORDERS` in `colors.py`, a few of them different
 from tab to tab. Anybody else gets the rule: the second colour (ESPN's alternate,
 corrected by `SECOND` in `colors.py`), or their own colour lifted if the second
 would pass for one of that tab's special borders, or white if the second is too
 dark to see. **A white second colour makes no border** (his call that evening): the
 team wears a lighter shade of its own (`shadeOf`), so Oklahoma's is a brighter red.
-On the Michigan tab gold second colours are back (Iowa, Minnesota, UCLA and twelve
-more), as `michigan:` keys in `BORDERS`. The corner of a shaded card is always the second colour, whatever the
+The corner of a shaded card is always the second colour, whatever the
 border is.
 
 **The row** heads with what the game WAS, not when it was. Football reads
@@ -685,7 +690,8 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
   card whose text would run into it (on the Michigan tab, a few at phone width). A team with no second colour stays solid.
 - **Michigan's wins are maize** with navy type; an ordinary one does not fade.
 - **On the Michigan tab only**, Notre Dame and the black-and-gold schools
-  (Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`.
+  (Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`. Three
+  more cards there are his picks: Villanova light blue, Detroit Mercy red, Bucknell navy.
   Everywhere else those schools are grey, so yellow there means Michigan. Iowa is
   black on every tab, with its gold in the corner of a filled card.
 - An older Detroit opponent keeps the colour and crest of its own era.

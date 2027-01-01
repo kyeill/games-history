@@ -1764,6 +1764,19 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   the second colour is not white (North Carolina, Providence, St. Cloud State). His
   black and navy picks were left alone, though a special win over Notre Dame, Purdue,
   Illinois and four more therefore looks as if it has no border.
+- **THE FULL REPICK OF THE MICHIGAN TAB** (2026-12-31, team by team on the Opponent
+  Colors page; 85 of the 178 are suggestions he left as shown). It replaces both
+  bullets above ON THAT TAB ONLY. Borders: always a shade of the card, a quarter of the
+  way to white, lifted to 3:1 on the page ("let's just always default to a border that's
+  derivative of the primary color"). He had gold ones back for a few hours, then: "I don't
+  want any yellow borders". Gold cards with black get a gold-ish border too, over the grey
+  he had picked for nine of them (Army, Colorado, VCU and six more); Iowa, whose card is
+  black, is the exception. Logos lean to the version filled with the team's colour and
+  outlined in white. Asked about the odd ones out, he KEPT: Michigan State's white border,
+  Ohio State's silver, the greenish gold of Appalachian State and Michigan Tech, Elon's
+  black corner, Gonzaga's navy one and five faint logos (Virginia Tech, Hawai'i, Union,
+  Maryland Eastern Shore, Slippery Rock). Do not raise them again. College, Cornell,
+  Rivals and Detroit have NOT been repicked.
 - **NO TEXT WRAPS TO AN EXTRA ROW** (his call 2026-12-31, after Google Sans came in
   wider than the old font). Short forms are tried first, then letter spacing, then
   type size, on the one line that needs it: `fitNames`, `fitFooters`, `fitLines`
@@ -1809,7 +1822,9 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
 - **MARQUEE HEADERS KEEP THEIR EXACT COLOUR** (his call 2026-12-31, "put the original
   colors back for the Marquee games"). `fitText` had lifted CBS and NBC blue to
   near-white on bright cards; an `mqCol` colour is now marked `--mq:1` and `inlineOn`
-  skips it. Some barely read (NBC blue on Oregon green 1.2:1): he was told. `fitFades`
+  skips it. Some barely read (NBC blue on Oregon green 1.2:1): he was told, and wants
+  them exact unless the card is NEARLY THE SAME COLOUR. Only CBS on UCLA is (34 apart,
+  under 38; Penn State is next at 41): white there, Michigan tab only. `fitFades`
   then waited for text that could never read, leaving 17 cards a sliver of second
   colour (he spotted UCLA) and white dates; it now asks only for "no worse". Maize
   fills still turn it navy, and a header band still sets its own type colour.

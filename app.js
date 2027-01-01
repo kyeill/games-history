@@ -145,9 +145,11 @@ function colourVars(bg, filled, second) {
    which the boxes at the right sit half on. */
 function inlineOn(html, bg, filled, second) {
   // a MARQUEE game's window or network colour is printed exactly as it is (his
-  // call 2026-12-31), readable or not; only maize still turns it navy
+  // call 2026-12-31), readable or not; only maize still turns it navy -- and on the
+  // Michigan tab a card of nearly the SAME colour turns it white (CBS over UCLA)
   html = html.replace(/style="color:(#[0-9a-f]{6})(;--mq:1)?/gi,
-    (m, c, mq) => mq && bg !== MAIZE ? m : 'style="color:' + fitText(c, bg));
+    (m, c, mq) => mq && bg !== MAIZE
+      ? (VIEW === "michigan" && apart(hexRgb(c), bg) < 38 ? 'style="color:#fffff7' : m) : 'style="color:' + fitText(c, bg));
   return !filled ? html : html.replace(/style="background:(#[0-9a-f]{6});/gi,
     (m, c) => {
       const box = hexRgb(c), own = contrast(box, bg) < 1.8;
@@ -170,6 +172,9 @@ function winFill(t) {
    or its PRIMARY for a team drawn in the alternate already. Null when it has
    none that differs. Borders and the corner of a full card both start here. */
 function secondColor(t) {
+  // his own for the Michigan tab (MICH_SECOND in colors.py, 2026-12-31)
+  const mine = VIEW === "michigan" && (COLORS.michalt || {})[t.id];
+  if (mine) return "#" + mine;
   const T = TEAMS[t.id] || {}, own = hexRgb("#" + viewColor(t).toLowerCase());
   const h = [(COLORS.alt || {})[t.id] || T.alt, T.color]
     .map(h => (h || "").toLowerCase())
@@ -241,8 +246,18 @@ function ringColor(t) {
   const zone = TOP === "detroit" ? "detroit" : VIEW;
   const own = viewColor(t).toLowerCase(), key = zone + t.id + own;
   if (RINGS[key]) return RINGS[key];
-  const his = COLORS.ring || {}, picked = his[zone + ":" + t.id] || his[t.id];
+  const his = COLORS.ring || {};
+  const picked = his[zone + ":" + t.id] || (zone === "michigan" ? null : his[t.id]);
   if (picked) return (RINGS[key] = "#" + picked);
+  // THE MICHIGAN TAB'S BORDER IS A SHADE OF THE CARD (his call 2026-12-31): a quarter
+  // of the way to white, further for a card too dark for that to show. Never the
+  // second colour there, so no yellow, and a new opponent needs no picking.
+  if (zone === "michigan") {
+    const c = mixRgb(winFill(t), [255, 255, 255], .25).map(Math.round);
+    let k = 0;
+    while (contrast(mixRgb(c, [255, 255, 255], k), PAGE) < 3 && k < 1) k += .01;
+    return (RINGS[key] = rgbHex(mixRgb(c, [255, 255, 255], k)));
+  }
   const special = (SPECIAL[zone] || SPECIAL_ELSE).map(hexRgb);
   const clash = c => special.some(s => apart(c, s) < 28);
   const fill = winFill(t), white = [255, 255, 255];

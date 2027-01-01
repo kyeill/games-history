@@ -55,6 +55,40 @@ PICKS = {
     "194": {"c": "primary_logo_on_black_color"},     # Ohio State, white with an outlined O
     "87": {"m": "primary_logo_on_secondary_color"},  # Notre Dame, navy on the Michigan tab's gold
     "2294": {"c": "primary_logo_on_black_color"},    # Iowa, the gold Hawkeye on black
+    "24": {"m": "primary_logo_on_primary_color"},  # Stanford
+    "28": {"m": "primary_logo_on_primary_color"},  # UC San Diego
+    "38": {"m": "primary_logo_on_black_color"},  # Colorado
+    "47": {"m": "primary_logo_on_primary_color"},  # Howard
+    "103": {"m": "primary_logo_on_black_color"},  # Boston College
+    "113": {"m": "primary_logo_on_secondary_color"},  # Massachusetts
+    "153": {"m": "primary_logo_on_secondary_color"},  # North Carolina
+    "155": {"m": "primary_logo_white"},  # North Dakota
+    "183": {"m": "primary_logo_on_white_color"},  # Syracuse
+    "195": {"m": "primary_logo_on_primary_color"},  # Ohio
+    "197": {"m": "primary_logo_on_black_color"},  # Oklahoma State
+    "213": {"m": "primary_logo_on_primary_color"},  # Penn State
+    "222": {"m": "primary_logo_on_primary_color"},  # Villanova
+    "235": {"m": "primary_logo_on_primary_color"},  # Memphis
+    "245": {"m": "primary_logo_white"},  # Texas A&M
+    "259": {"m": "primary_logo_on_white_color"},  # Virginia Tech
+    "275": {"m": "primary_logo_on_black_color"},  # Wisconsin
+    "277": {"m": "primary_logo_on_secondary_color"},  # West Virginia
+    "315": {"m": "primary_logo_on_primary_color"},  # Niagara
+    "2084": {"m": "primary_logo_on_black_color"},  # Buffalo
+    "2132": {"m": "primary_logo_on_secondary_color"},  # Cincinnati
+    "2142": {"m": "primary_logo_white"},  # Colgate
+    "2210": {"m": "primary_logo_on_secondary_color"},  # Elon
+    "2349": {"m": "primary_logo_on_primary_color"},  # UMass Lowell
+    "2364": {"m": "primary_logo_on_primary_color"},  # Minnesota State
+    "2385": {"m": "primary_logo_on_primary_color"},  # Mercyhurst
+    "2400": {"m": "primary_logo_on_primary_color"},  # Mississippi Valley State
+    "2506": {"m": "primary_logo_on_primary_color"},  # Presbyterian
+    "2569": {"m": "primary_logo_on_primary_color"},  # South Carolina State
+    "2579": {"m": "primary_logo_on_primary_color"},  # South Carolina
+    "2638": {"m": "primary_logo_on_white_color"},  # Utep
+    "2729": {"m": "primary_logo_on_black_color"},  # William & Mary
+    "2747": {"m": "primary_logo_on_primary_color"},  # Wofford
+    "2752": {"m": "primary_logo_on_secondary_color"},  # Xavier
 }
 
 INK = (255, 255, 247)
