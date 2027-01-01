@@ -224,6 +224,8 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .crest{width:21px;height:21px;object-fit:contain;display:block}
 /* the ranking is CENTRED in its column (his call 2026-09-11), so a one-digit
    ranking sits under the middle of a two-digit one rather than hard right */
+/* a rank or a seed is WHITE on the college tabs (his call 2027-01-01), blue on Detroit's */
+.row:not(.mich-nfl,.mich-nhl,.mich-nba,.mich-mlb){--rank:#fffff7}
 .rk{color:var(--rank);font-size:11.4px;font-weight:600;
   font-variant-numeric:tabular-nums;text-align:center}
 .rk:not(:empty)::before{content:"#"}
@@ -231,7 +233,9 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    2026-09-11, after trying the shared baseline) -- .tl centres every cell */
 /* rankings: yellow on an upset (Sports Daily's accent); grey when Michigan
    lost or Ohio State / Michigan State / Notre Dame won */
-.row.rk-upset .rk{color:var(--accent)}
+/* an upset marks the BEATEN team's number alone (his call 2027-01-01). A one-team card
+   prints only the opponent's, and there an upset means Michigan or Cornell beat it */
+.row.rk-upset .tl:not(.won) .rk,.row.mich.rk-upset .rk{color:var(--accent)}
 .row.rk-grey .rk{color:var(--muted)}
 /* the CFP and the NCAA Tournament say "NO. 3" (his calls 2026-09-11). Every
    card shares the 44px rank column, so names start in one place and the last
@@ -257,7 +261,7 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
    stacked names up. */
 .row.mich .rkin{display:inline;min-width:0;margin-right:0;font-size:inherit;
   text-align:inherit}
-.row.rk-upset .rkin{color:var(--accent)}
+.row.rk-upset .tl:not(.won) .rkin,.row.mich.rk-upset .rkin{color:var(--accent)}
 .row.rk-grey .rkin{color:var(--muted)}
 /* one line, always: a name too long for it is tightened by fitNames in app.js,
    and the ellipsis is only the last resort (his call 2026-12-31) */

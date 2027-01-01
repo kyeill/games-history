@@ -175,7 +175,7 @@ ABC/CBS/FOX.
 A static GitHub Pages PWA, installable, dark only, Sports Daily's visual
 language throughout: his Deep Winter palette, the Charcoal theme (his call
 2026-12-29) — `#121414` ground, `#1c1f20` cards, `--rank` blue `#6ab4e3` for
-rankings, yellow `#f8ee58` for upsets, Google Sans with
+Detroit's seeds and the focus ring (college rankings are white), yellow `#f8ee58` for upsets, Google Sans with
 Roboto Slab for the title, and `logos.py`'s measured crest variants. The selected tab is the one
 exception to the palette (his call 2026-12-29): Michigan's official maize
 `#ffcb05` for the bar and blue `#00274c` for the view button. One column on a
@@ -391,12 +391,14 @@ Home, Neutral & Neutral or Home & Neutral (his call 2026-09-11): the ACC
 scheduling agreement makes those return trips a rotation, not a series.
 
 **Rankings change colour** (his call 2026-09-11), on every tab. On an upset --
-a ranked team beaten by an unranked or worse-ranked one -- both rankings turn
-the yellow Sports Daily uses for an upset in progress (#f8ee58; orange until
+a ranked team beaten by an unranked or worse-ranked one -- the BEATEN team's
+number (both until 2027-01-01) turns the yellow Sports Daily uses for an upset in progress (#f8ee58; orange until
 2026-12-29, his call, over an aqua that sat too close to the usual blue). On any game
 Michigan lost, or Ohio State, Michigan State or Notre Dame won, they turn grey
-instead, even when it was also an upset. Every other game keeps the usual
-blue. In the CFP and the NCAA Tournament a ranking reads "NO. 3" rather than
+instead, even when it was also an upset. Every other ranking or seed is white (his
+call 2027-01-01; blue until then, as Detroit's still is). Neither the white nor the
+yellow shifts with a card's colour, except that a maize card, a Michigan win, prints
+every number navy and so shows no upset. In the CFP and the NCAA Tournament a ranking reads "NO. 3" rather than
 "#3". Every card shares one ranking column, so team names start in the same place and the last digit of "#10" lines up with "NO. 11". A football header that is only its week names the day when the game is
 not on a Saturday: "WEEK 1 (THU)".
 
@@ -694,7 +696,8 @@ Which games fill, frame or dash did not change. Three things keep it readable,
 all in `app.js`: `trueFill` darkens a colour only until white reads on it,
 `inlineOn` never tints a coloured header or network on the college tabs (a network's
 colour is exact; a tournament header is white on any coloured card; only maize turns
-type navy, and a card of nearly the same colour white), and
+type navy, and a card of nearly the same colour white), plain type on a coloured
+card there is one gray, `QUIET`, and
 `winCrest` puts on the logo ESPN draws for that colour. `wincrests.py` picks that
 logo, falling back to the all-white one where the team's own would vanish; the
 daily build runs it for new teams, and a miss never fails the build. The few logos

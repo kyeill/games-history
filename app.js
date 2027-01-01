@@ -131,10 +131,18 @@ function fitText(hex, bg) {
    card (or the line) they cascade to everything printed on it */
 const TEXT_VARS = { ink: "#fffff7", muted: "#a3a9ab", rank: "#6ab4e3",
                     accent: "#f8ee58", maize: "#ffcb05", loser: "#a9afb0" };
+// ONE GRAY ON EVERY COLOURED CARD OF THE COLLEGE TABS (his picks 2027-01-01): plain
+// headers and footers, refitted card by card, came out in some thirty greys. The
+// page's own is under 3:1 on two cards in five; this is over 3:1 on all of them.
+const QUIET = "#ced2d3";
+// ...and there a rank or a seed is WHITE and an upset's one yellow, never refitted (his
+// pick the same day): lifted to read, both had turned near-white and looked alike
+const FIXED = { muted: QUIET, rank: "#fffff7", accent: TEXT_VARS.accent };
 // `second` is a FULL card's far corner (secondColor), and only a full card's
 function colourVars(bg, filled, second) {
   return "--winwash:" + rgbHex(bg) + (filled && second ? ";--second:" + second : "") + Object.keys(TEXT_VARS).map(k =>
-    ";--" + k + ":" + fitText(TEXT_VARS[k], bg)).join("") +
+    ";--" + k + ":" + (FIXED[k] && hisPicks() && bg !== MAIZE ? FIXED[k]
+      : fitText(TEXT_VARS[k], bg))).join("") +
     (filled ? ";--line:" + rgbHex(bg === MAIZE ? mixRgb(bg, hexRgb(NAVY), .3)
       : mixRgb(bg, [255, 255, 255], .16)) : "") + ";";
 }

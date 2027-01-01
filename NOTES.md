@@ -1872,7 +1872,17 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   stands on the dark half. Now networks are exact everywhere and a tournament header
   (ECAC, Big Ten, NCAA, CFP, Ivy) is white on EVERY coloured card: 32 of Cornell's 34 ECAC
   ones were under 2:1 in the true red. On a dark card they keep their colour. Michigan's
-  maize rank beside a hockey card is exact too. Detroit still tints: ask first.
+  maize rank beside a hockey card is exact too. Detroit still tints, his choice for now.
+- **THE MICHIGAN TAB'S HEADER COLOURS** (his rule 2027-01-01): a plain win is ONE light
+  gray, `#ced2d3`, footer too, whatever the card's colour (`QUIET` in app.js; College,
+  Cornell and Rivals wear it too); a plain
+  loss the page's gray; a Marquee game its network's exact colour and a tournament game
+  its event's, won or lost (white on a coloured card). He was offered white for plain
+  wins and gray for every loss, and passed on both.
+- **RANKS AND SEEDS ARE WHITE, AN UPSET'S BEATEN TEAM YELLOW** (his pick of three,
+  2027-01-01), never refitted to the card (`FIXED` in app.js). Lifted to be readable, 460
+  blue numbers and 199 yellow ones had gone near-white and looked alike. Maize cards
+  keep navy numbers: he was offered a yellow box for their upsets and said no.
 - **ESPN's second colour is often missing or wrong** (black for green-and-white
   Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.
 - He passed on brightening NCAA blue where the card is dark blue.
