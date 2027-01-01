@@ -122,8 +122,8 @@ OVERRIDES = {
 # THE MICHIGAN VIEW ALONE (his calls 2026-12-30). A black school's card came out
 # grey beside every other win, so there the black-and-gold ones wear their gold;
 # app.js darkens it until white reads, which leaves it nearer bronze than maize.
-# Every OTHER tab keeps the black above: maize is a winner's colour there, and he
-# looked at both side by side and kept yellow for Michigan. Providence is grey on
+# COLLEGE'S CFB AND CBB AND THE RIVALS TAB USE THIS LIST TOO since 2026-12-31 (his
+# calls, overruling the one before it). Cornell keeps the black above. Providence is grey on
 # both -- black, white and silver is what they are. IOWA LEFT THIS LIST the next
 # day ("Iowa's yellow looks bad": darkened, that bright gold turns olive) and is
 # black on every tab, its gold in the corner of a filled card. Shipped as "mich"
@@ -143,6 +143,8 @@ MICH_VIEW = {
     "38": "cfb87c",      # Colorado
     "338": "fdbb30",     # Kennesaw State
     "2572": "ffc72c",    # Southern Miss
+    "142": "f1b82d",     # Missouri (his call 2026-12-31, for College)
+    "238": "cfae70",     # Vanderbilt (the same)
     "222": "13b5ea",    # Villanova (his pick, 2026-12-31)
     "2083": "00316e",    # Bucknell (his pick, 2026-12-31)
     "2174": "d31733",    # Detroit Mercy (his pick, 2026-12-31)
@@ -232,17 +234,16 @@ MICH_SECOND = {
 # his even where they break that rule -- black and navy he chose knowing they are
 # faint on the dark page. The WHITE ones are gone since that evening: a team whose
 # second colour is white wears a shade of its own (ringColor). A key is a team id, or "view:id" for a team bordered
-# differently from tab to tab ("both" is the College view). Shipped as "ring" in
+# differently from tab to tab. COLLEGE LEFT THIS LIST the same night: its CFB and CBB
+# take the Michigan tab's rule and its "michigan:" keys. Shipped as "ring" in
 # colors.json.
 BORDERS = {
     "2": "f26522",     # Auburn
-    "both:9": "b77187", # Arizona State, College
     "cornell:9": "ffc627", # Arizona State, Cornell
     "rivals:9": "b77187", # Arizona State, Rivals
     "12": "003366",    # Arizona
     "26": "93bad7",    # UCLA
     "30": "000000",    # Southern California
-    "both:38": "cfb87c", # Colorado, College
     "41": "d0d3d6",    # Connecticut
     "46": "a7a9ac",    # Georgetown
     "52": "ceb888",    # Florida State
@@ -287,7 +288,6 @@ BORDERS = {
     "2172": "a8996e",  # Denver
     "cornell:2222": "ffd043", # Ferris State, Cornell
     "2250": "6d7d91",  # Gonzaga
-    "both:2294": "7b7879", # Iowa, College
     "rivals:2294": "7b7879", # Iowa, Rivals
     "2305": "e8000d",  # Kansas
     "2349": "cf1f2f",  # UMass Lowell

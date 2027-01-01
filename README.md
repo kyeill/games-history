@@ -560,8 +560,8 @@ over a rival reads gold. So an Oregon win over Ohio State is
 marked with Michigan nowhere near it (17 such games in CFB alone), and a
 Michigan loss is never flagged, including when a rival does it.
 
-`ringColor()` picks a team's border. **On the Michigan tab it is a lighter shade of the
-card**, never the second colour, so no border there is yellow beside maize and a new
+`ringColor()` picks a team's border. **On the Michigan tab, and College's CFB and CBB,
+it is a lighter shade of the card**, never the second colour, so no border there is yellow beside maize and a new
 opponent needs no picking. The few he set by eye are the `michigan:` keys in `BORDERS`
 (`colors.py`); his corner colours for that tab are `MICH_SECOND`, his cards `MICH_VIEW`
 and his logos the `"m"` rows of `PICKS` in `wincrests.py`.
@@ -693,16 +693,19 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
 
 - **The corner of a filled card** (his call 2026-12-31) is a 150-degree fade in
   `site.py` (`.row.rwash,.row.mich.mwash`), in the colour `secondColor()` gives.
-  On the Michigan tab it starts 74% of the way across and is wholly the second colour
-  10% later (his pick 2026-12-31), the same on nine cards in ten; an ordinary win
-  there reaches the dark card at 64%, against 78% on Cornell and Detroit;
+  On the Michigan tab, College's CFB and CBB, and Rivals it starts 74% of the way across
+  and is wholly the second colour 10% later (his pick 2026-12-31). That holds on nine
+  Michigan cards in ten; a two-team card often starts later, its network and time
+  sitting in that corner. An ordinary win on the Michigan tab reaches the dark card at 64%, against 78% on Cornell and Detroit;
   elsewhere it starts at 68%. `fitFades()` in `app.js` then starts it later on any
   card whose text would run into it (on the Michigan tab, a few at phone width). A team with no second colour stays solid.
 - **Michigan's wins are maize** with navy type; an ordinary one does not fade.
-- **On the Michigan tab only**, Notre Dame and the black-and-gold schools
+- **On the Michigan tab, College's CFB and CBB, and Rivals** (his calls 2026-12-31), Notre Dame and the black-and-gold schools
   (Colorado, VCU and eleven more) wear a dark gold: `MICH_VIEW` in `colors.py`. Three
   more cards there are his picks: Villanova light blue, Detroit Mercy red, Bucknell navy.
-  Everywhere else those schools are grey, so yellow there means Michigan. Iowa is
+  Missouri and Vanderbilt are gold for College's sake. Corners (`MICH_SECOND`) and logos
+  (the `"m"` picks) hold on all of those tabs too: `hisPicks()` in `app.js`. On Cornell's
+  tabs Notre Dame is navy and the black-and-gold schools grey. Iowa is
   black on every tab, with its gold in the corner of a filled card.
 - An older Detroit opponent keeps the colour and crest of its own era.
 

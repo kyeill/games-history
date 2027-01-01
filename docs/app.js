@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-222137";
+const BUILD = "20261231-223123";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -160,10 +160,12 @@ function inlineOn(html, bg, filled, second) {
 }
 /* THE MICHIGAN VIEW'S OWN COLOURS (COLORS.mich, written by colors.py): Notre
    Dame's antique gold (his call 2026-09-16) and the black-and-gold schools in
-   dark gold (2026-12-30). Every other tab keeps those schools grey, so yellow
-   there is Michigan's alone -- he looked at both and chose. */
+   dark gold (2026-12-30). Cornell keeps those schools grey. */
+// HIS MICHIGAN-TAB PICKS HOLD ON COLLEGE'S CFB AND CBB AND ON RIVALS TOO (his calls
+// 2026-12-31): the card colour, the corner and its fade, and the logo.
+const hisPicks = () => VIEW === "michigan" || VIEW === "both" || VIEW === "rivals";
 function viewColor(t) {
-  return (VIEW === "michigan" && (COLORS.mich || {})[t.id]) || teamColor(t);
+  return (hisPicks() && (COLORS.mich || {})[t.id]) || teamColor(t);
 }
 function winFill(t) {
   return t.id === MICHIGAN ? MAIZE : trueFill(viewColor(t));
@@ -171,9 +173,9 @@ function winFill(t) {
 /* A TEAM'S SECOND COLOUR: ESPN's alternate (or colors.py's correction of it),
    or its PRIMARY for a team drawn in the alternate already. Null when it has
    none that differs. Borders and the corner of a full card both start here. */
-function secondColor(t) {
-  // his own for the Michigan tab (MICH_SECOND in colors.py, 2026-12-31)
-  const mine = VIEW === "michigan" && (COLORS.michalt || {})[t.id];
+function secondColor(t, border) {
+  // his own (MICH_SECOND in colors.py, 2026-12-31), for the corner and never a border
+  const mine = !border && hisPicks() && (COLORS.michalt || {})[t.id];
   if (mine) return "#" + mine;
   const T = TEAMS[t.id] || {}, own = hexRgb("#" + viewColor(t).toLowerCase());
   const h = [(COLORS.alt || {})[t.id] || T.alt, T.color]
@@ -243,7 +245,8 @@ function shadeOf(fill, clash) {
   return RING_WHITE;
 }
 function ringColor(t) {
-  const zone = TOP === "detroit" ? "detroit" : VIEW;
+  // College's CFB and CBB ("both") follow the Michigan tab (his call 2026-12-31)
+  const zone = TOP === "detroit" ? "detroit" : VIEW === "both" ? "michigan" : VIEW;
   const own = viewColor(t).toLowerCase(), key = zone + t.id + own;
   if (RINGS[key]) return RINGS[key];
   const his = COLORS.ring || {};
@@ -261,7 +264,7 @@ function ringColor(t) {
   const special = (SPECIAL[zone] || SPECIAL_ELSE).map(hexRgb);
   const clash = c => special.some(s => apart(c, s) < 28);
   const fill = winFill(t), white = [255, 255, 255];
-  const second = secondColor(t);
+  const second = secondColor(t, true);
   const pick = () => {
     if (second) {
       const c = hexRgb(second), lab = labOf(c);
@@ -407,7 +410,7 @@ function winCrest(t) {
   if (t.logo || t.color || !w || !w.g) return crest(t);
   // Michigan's block M, navy on maize
   if (t.id === MICHIGAN) return guidCrest(t.id, "primary_logo_on_secondary_color");
-  const k = (VIEW === "michigan" && w.m) || w.c;
+  const k = (hisPicks() && w.m) || w.c;
   return guidCrest(t.id, { p: "primary_logo_on_primary_color", w: "primary_logo_white" }[k] || k);
 }
 // the LOSER on a full card sits on somebody else's colour: white there, or on
@@ -2609,9 +2612,9 @@ function fitFades() {
     const place = (x, y) => ((x - R.left - R.width / 2) * sx +
       (y - R.top - R.height / 2) * sy) / len + .5;
     const at = (p, from) => mixRgb(a, b, Math.max(0, Math.min(1, (p - from) /
-      (VIEW === "michigan" ? FADE.span : 1 - from))));
+      (hisPicks() ? FADE.span : 1 - from))));
     const box = e => { range.selectNodeContents(e); return range.getBoundingClientRect(); };
-    let from = VIEW === "michigan" ? FADE.michigan : FADE.from;
+    let from = hisPicks() ? FADE.michigan : FADE.from;
     // a Marquee header's exact colour may not read on the card at all: the fade
     // then only has to make it no worse, or it waits for ever and the corner
     // shrinks to a sliver (eleven cards did, for an afternoon, 2026-12-31)
@@ -2639,7 +2642,7 @@ function fitFades() {
   });
   jobs.forEach(([row, from, turn]) => {
     row.style.setProperty("--from", (from * 100).toFixed(0) + "%");
-    if (VIEW === "michigan")
+    if (hisPicks())
       row.style.setProperty("--to", ((from + FADE.span) * 100).toFixed(0) + "%");
     turn.forEach(([e, c]) => { e.dataset.fade = e.style.color; e.style.color = c; });
   });

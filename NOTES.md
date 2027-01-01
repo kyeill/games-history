@@ -1713,6 +1713,12 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   wincrests.py: Ohio State's white logo with an outlined O on every tab, a navy ND
   on the Michigan tab's gold, a gold Hawkeye on every tab. He passed on a
   plain Block O, Brutus and the leprechaun.
+- **College's CFB and CBB, and Rivals, take the Michigan tab's card colours, corners
+  (and their fade) and logos** (his calls 2026-12-31: "make sure the logos and primary
+  colors match"), `hisPicks()` in app.js. It overrules "yellow belongs to Michigan"
+  there; Missouri and Vanderbilt went gold with them. College's borders follow the
+  Michigan rule too, so the ones he had picked for College by eye are retired. For every
+  other tab `ringColor` asks `secondColor(t, true)`: a corner pick is never a border.
 - **The Michigan tab's corner is .74 to .84, its ordinary fade 8% to 64%** (his picks
   "C" and "B" from mockups, 2026-12-31, to show more second colour and more black). A
   corner starting at .66 or sooner shows more still, but one card in four then shrinks

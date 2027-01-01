@@ -19,7 +19,8 @@ Written to output/wincrests.json, one short row a team:
 
     g  the guid ESPN files the team's logos under
     c  which version goes on the team's colour: "p" its own colours, "w" white
-    m  the same for the Michigan view, only where MICH_VIEW changes the colour
+    m  the same for the Michigan view, College's CFB and CBB and Rivals, only where
+       MICH_VIEW changes the colour
     w  1 when a white version exists -- the LOSER's logo on a filled card
 
 HE PICKED A FEW BY EYE (`PICKS`), and those win over the measuring. There "c" or
