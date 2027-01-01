@@ -1763,6 +1763,7 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   call later that day, `half` in `combPaint`): "just do the half one (with black) when my
   rival was expected to lose", which is the winner being ranked higher. 139 fill and 40 fade;
   44 of them had been a stripe. A CFP or NCAA Tournament loss fills either way.
+  Rivals still fills every ranked loss, on purpose ("different is ok"): do not match them up.
 - **ONE LOGO A TEAM, WIN OR LOSE, WAS TRIED AND TURNED DOWN** (2027-01-01: "all worse"). Most
   schools wear their dark-page logo in a loss and the version for their own colour in a win.
   Using the winning one everywhere turned Nebraska, Maryland and the rest white on dark cards.
