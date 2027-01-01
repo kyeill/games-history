@@ -25,7 +25,7 @@ Written to output/wincrests.json, one short row a team:
     l  ...unless its own version reads there: the brightest card (relative luminance)
        it still does on, by the same 2.2:1 over 40%. College teams only.
 
-    r  the version a loser wears on the Rivals tab, drawn with a white edge; his pick only
+    r  the version a loser wears on College and Rivals, drawn with a white edge; his pick only
 
 HE PICKED A FEW BY EYE (`PICKS`), and those win over the measuring. There "c" or
 "m" is the version's full ESPN name instead of a letter.
@@ -58,7 +58,8 @@ COLLEGE = ("basketball/mens-college-basketball", "football/college-football",
 # HIS LOGOS (his picks from drawn options, 2026-12-31), not to be undone.
 PICKS = {
     "194": {"c": "primary_logo_on_black_color"},     # Ohio State, white with an outlined O
-    # Notre Dame: navy on the Michigan tab's gold, and navy edged in white on Rivals
+    # Notre Dame: navy on the Michigan tab's gold, and navy edged in white
+    # when it loses on College or Rivals
     "87": {"m": "primary_logo_on_secondary_color", "r": "primary_logo_on_secondary_color"},
     "2294": {"c": "primary_logo_on_black_color"},    # Iowa, the gold Hawkeye on black
     # five with no win card on the Michigan tab, so he had never seen them: the measuring

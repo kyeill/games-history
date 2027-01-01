@@ -715,7 +715,7 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
   (the `"m"` picks) hold on all of those tabs too: `hisPicks()` in `app.js`. The
   losing team on a filled card wears his pick too (Ohio State's red O), where he made one
   for every tab; otherwise its own logo if that reads on the card (`l` in
-  `wincrests.json`), or the all-white one. On Rivals a beaten Notre Dame is navy with a
+  `wincrests.json`), or the all-white one. On College and Rivals a beaten Notre Dame is navy with a
   white edge (`r`, and `.crest.edged`) on every card but Michigan's maize. Iowa is
   black on every tab, with its gold in the corner of a filled card.
 - An older Detroit opponent keeps the colour and crest of its own era.

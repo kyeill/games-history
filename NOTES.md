@@ -1738,7 +1738,8 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   Vanderbilt's gold V on its gold card. Michigan State's helmet is WHITE on a dark card
   on every tab (`CREST_OVERRIDES` in rules.py), its green one having sunk into it. A loser also wears its own
   logo wherever that reads (Oregon's yellow O); Notre Dame's navy never does, so it
-  stays white there, except on RIVALS: "ND logo should be blue". ESPN's navy has a gold
+  stays white there, except on RIVALS ("ND logo should be blue") and then
+  College, to match. ESPN's navy has a gold
   edge at best, too dark on blue and purple cards, so the app draws a white one.
   A Michigan-tab trophy header is bold (`.trophy`).
 - **The Michigan tab's corner is .74 to .84, its ordinary fade 8% to 64%** (his picks

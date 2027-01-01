@@ -1052,10 +1052,11 @@ function teamLine(t, sport, season, seed, g0, on) {
     ? '<span class="rkin">' + seed + "</span> " : "";
   const won = t.win || (g0 && t.id === MICHIGAN && michAhead(g0));
   // on a full card the colour belongs to the card; otherwise to this line
-  // NOTRE DAME IS BLUE ON RIVALS (his call 2026-12-31), edged in white so navy reads on
-  // any card. Maize needs no edge: its loser is navy there already.
+  // NOTRE DAME IS BLUE ON RIVALS AND COLLEGE (his calls 2026-12-31), edged in white so navy reads on
+  // any card. A maize card needs no edge: its loser is navy there already.
   const w = WINCRESTS[t.id];
-  const edged = VIEW === "rivals" && !won && w && w.r && !(on && on.bg === MAIZE);
+  const edged = (VIEW === "rivals" || VIEW === "both") && !won && w && w.r &&
+    !(on && on.filled && on.bg === MAIZE);
   const logo = edged ? guidCrest(t.id, w.r) : !on ? crest(t) : won ? winCrest(t)
     : on.filled || on.fade ? loserCrest(t, on.bg) : crest(t);
   return '<div class="tl' + (won ? " won" : "") +
