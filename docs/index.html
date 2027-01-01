@@ -170,6 +170,9 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 .row.rwash,.row.mich.mwash{background:linear-gradient(150deg,
   var(--winwash) var(--from,68%),var(--second,var(--winwash)) var(--to,100%))}
 .row.rwash .tl.won,.row.rfade .tl.won{background:transparent}
+/* a white edge round a dark logo: Notre Dame's navy on Rivals (his call 2026-12-31) */
+.crest.edged{filter:drop-shadow(.8px 0 0 #fffff7) drop-shadow(-.8px 0 0 #fffff7)
+  drop-shadow(0 .8px 0 #fffff7) drop-shadow(0 -.8px 0 #fffff7)}
 /* a ranked rival's loss on Rivals: the Michigan tab's ordinary win, on a card of two
    teams (his call 2026-12-31) */
 .row.rfade{background:linear-gradient(90deg,var(--winwash) 8%,var(--card) 64%);color:var(--ink)}
@@ -555,6 +558,6 @@ nav button:focus-visible{outline:2px solid var(--rank);outline-offset:-2px}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261231-232050"></script>
+<script src="app.js?v=20261231-232431"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-232050";
+const BUILD = "20261231-232431";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -1052,12 +1052,16 @@ function teamLine(t, sport, season, seed, g0, on) {
     ? '<span class="rkin">' + seed + "</span> " : "";
   const won = t.win || (g0 && t.id === MICHIGAN && michAhead(g0));
   // on a full card the colour belongs to the card; otherwise to this line
-  const logo = !on ? crest(t) : won ? winCrest(t)
+  // NOTRE DAME IS BLUE ON RIVALS (his call 2026-12-31), edged in white so navy reads on
+  // any card. Maize needs no edge: its loser is navy there already.
+  const w = WINCRESTS[t.id];
+  const edged = VIEW === "rivals" && !won && w && w.r && !(on && on.bg === MAIZE);
+  const logo = edged ? guidCrest(t.id, w.r) : !on ? crest(t) : won ? winCrest(t)
     : on.filled || on.fade ? loserCrest(t, on.bg) : crest(t);
   return '<div class="tl' + (won ? " won" : "") +
     (won && on && !on.filled && !on.fade
       ? (on.bg === MAIZE ? " flat" : "") + '" style="' + colourVars(on.bg) : "") + '">' +
-    '<img class="crest" loading="lazy" src="' + logo +
+    '<img class="crest' + (edged ? " edged" : "") + '" loading="lazy" src="' + logo +
       '" alt="">' +
     '<span class="rk">' +
     (t.rank && !seedOnly(g0) ? '<span class="rn">' + t.rank + "</span>" : "") + "</span>" +
