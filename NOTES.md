@@ -1877,8 +1877,12 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   gray, `#ced2d3`, footer too, whatever the card's colour (`QUIET` in app.js; College,
   Cornell and Rivals wear it too); a plain
   loss the page's gray; a Marquee game its network's exact colour and a tournament game
-  its event's, won or lost (white on a coloured card). He was offered white for plain
+  its event's (white on a coloured card, or in its band). He was offered white for plain
   wins and gray for every loss, and passed on both.
+- **A BIG TEN TOURNAMENT WIN BEFORE THE FINAL WEARS THE MTE BAND**, a darker shade of
+  the card, and Cornell's ECAC Tournament wins the same (his pick 2027-01-01, over white
+  type, blue type and a Big Ten blue band). Only a FINAL wears the event's own colour,
+  so a blue band means a trophy. `confTourney` in app.js; a loss keeps its coloured type.
 - **RANKS AND SEEDS ARE WHITE, AN UPSET'S BEATEN TEAM YELLOW** (his pick of three,
   2027-01-01), never refitted to the card (`FIXED` in app.js). Lifted to be readable, 460
   blue numbers and 199 yellow ones had gone near-white and looked alike. Maize cards

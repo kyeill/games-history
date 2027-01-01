@@ -520,14 +520,15 @@ there.)
 (his call 2026-12-31), so a border there always means the opponent and a school can
 wear yellow. The header strip fills with the special colour: maize where
 `michigan.csv` says so, Big Ten blue, NCAA blue `#005eb8`, CFP gold `#c28c19`, or,
-for an early-season tournament, a darker shade of the card's own colour.
+for an early-season tournament, or a Big Ten Tournament win before the final, a darker
+shade of the card's own colour.
 Navy type on maize, white on the blues (Big Ten blue deepens to `#0076b3` for it)
 and the darker shades, near-black on gold. Losses keep their dashed grey border.
 
-| a win in an early-season tournament (or the GLI), or the NCAA Tournament | header |
+| a win in an early-season tournament (or the GLI), the Big Ten or NCAA Tournament | header |
 |---|---|
 | he gave it no border, or marked it "Opponent" | darker band, or NCAA blue |
-| its Border says Maize (the older way) | the event's colour fading to maize, half each |
+| its Border says Maize (the older way) | the event's colour fading to maize, half each (a Big Ten Tournament win: all maize) |
 
 **The Sheet's HEADER column sets the band** (his call 2026-12-31; Michigan CFB, CBB
 and HKY tabs, wins only). It takes `Maize`, `B1G`, `NCAA`, `CFP` or `MTE`, or two
@@ -546,7 +547,7 @@ on that tab sits 3px higher than elsewhere so the two kinds of card line up.
 and tournament final, the NCAA final and the CFP title game.
 
 **Cornell's two tabs take the same bands** (his call 2026-12-31): NCAA blue, the darker
-shade for an early-season tournament, the ECAC's `#c0053c` and Ivy green for a final won
+shade for an early-season or ECAC Tournament win, the ECAC's `#c0053c` and Ivy green for a final won
 (both bold), and Cornell's carnelian where his Sheet's Border says `Red`, which joins an
 event's colour half and half as maize does. Those tabs have no Header column. College's
 CFB and CBB, Rivals and Detroit have no bands.

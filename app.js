@@ -304,12 +304,15 @@ function bandColours(c) {
 }
 // the event a Michigan game belongs to, as a band colour; null for a plain one.
 // An early-season tournament has no colour of its own: its band is a darker shade
-// of the card (his pick 2026-12-31, over grey, charcoal, slate, teal and plum)
+// of the card (his pick 2026-12-31, over grey, charcoal, slate, teal and plum). So is a
+// Big Ten or ECAC Tournament win's before the final, whose band alone is the event's
+// colour (his pick 2027-01-01, over white type, blue type and a blue band).
+const confTourney = g => /^(Big Ten|ECAC) Tournament/.test(g.stage || "");
 function eventColour(g, opp) {
   const st = g.stage || "";
   return st.indexOf("CFP") === 0 || ny6Bowl(g) ? "#c28c19"
     : st.indexOf("NCAA Tournament") === 0 ? "#005eb8"
-    : g.preseason || g.frame ? rgbHex(mixRgb(winFill(opp), [0, 0, 0], .42)) : null;
+    : g.preseason || g.frame || confTourney(g) ? rgbHex(mixRgb(winFill(opp), [0, 0, 0], .42)) : null;
 }
 const CARNELIAN = "#b31b1b";     // Cornell's own red
 // HIS HEADER COLUMN on the Michigan tabs of the Sheet (his call 2026-12-31): the band
@@ -2280,7 +2283,8 @@ function michCard(g, p) {
       // a PRESEASON TOURNAMENT carries a grey frame of its own (his call
       // 2026-09-13), dashed when the game was lost
       // ...and the Great Lakes Invitational (g.frame) takes it too (2026-09-16)
-      (g.preseason || g.frame || bowlGame || ncaaGame || bttLoss || cupLoss
+      (g.preseason || g.frame || bowlGame || ncaaGame || bttLoss || cupLoss ||
+       (banded && won && !upcoming(g) && confTourney(g))
         ? "#8a8a92" : null);
   // ...and like an MTE it goes dashed on a loss
   if (((g.preseason || g.frame || bowlGame || ncaaGame) && lost) || bttLoss || cupLoss)
@@ -2310,7 +2314,7 @@ function michCard(g, p) {
   if (banded && won && (finalRing || st.indexOf("Big Ten Championship") === 0)) cls += " trophy";
   if (bc) {
     const bands = heads.length ? heads
-      : (band === "#ffcb05" || band === CARNELIAN) && event ? [event, band] : band ? [band] : [];
+      : (band === "#ffcb05" || band === CARNELIAN) && event && !confTourney(g) ? [event, band] : band ? [band] : [];
     const ink = bands.length && bandColours(bands[bands.length - 1]);
     const two = bands.length > 1 ? bandColours(bands[0]) : null;
     const framed = !special || bword || heads.length;
