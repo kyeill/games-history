@@ -313,8 +313,8 @@ the CFP and the NCAA Tournament. No week, month, game type, TV window, team or
 Marquee. The event is a header BAND, as on the Michigan
 tab (2027-01-01; it was a border): gold for the CFP, blue for the NCAA Tournament, Big Ten
 blue for that conference's final, and a darker shade of the winner's colour for its earlier
-rounds (navy on a Michigan win) and for every bowl outside the CFP. The NIT and any other
-conference title game have a plain header. Only the BIGGEST LOSSES have a border, in the
+rounds (navy on a Michigan win), every bowl outside the CFP, the NIT and any other
+conference title game. Only the BIGGEST LOSSES have a border, in the
 winner's second colour (`rivalsBig`): a CFP game, a Big Ten final, a Final Four or title game,
 a single-digit seed beaten by a double-digit one, a hockey Frozen Four or final, and Cornell
 winning in the hockey NCAA Tournament. Never a Michigan win, which is solid maize. Notre Dame basketball counts too, for its NCAA Tournament losses only
@@ -524,12 +524,12 @@ there.)
 (his call 2026-12-31), so a border there always means the opponent and a school can
 wear yellow. The header strip fills with the special colour: maize where
 `michigan.csv` says so, Big Ten blue, NCAA blue `#005eb8`, CFP gold `#c28c19`, or,
-for an early-season tournament, or a Big Ten Tournament win before the final, a darker
+for an early-season tournament, the NIT, or a Big Ten Tournament win before the final, a darker
 shade of the card's own colour.
 Navy type on maize, white on the blues (Big Ten blue deepens to `#0076b3` for it)
 and the darker shades, near-black on gold. Losses keep their dashed grey border.
 
-| a win in an early-season tournament (or the GLI), the Big Ten or NCAA Tournament | header |
+| a win in an early-season tournament (or the GLI), the NIT, the Big Ten or NCAA Tournament | header |
 |---|---|
 | he gave it no border, or marked it "Opponent" | darker band, or NCAA blue |
 | its Border says Maize (the older way) | the event's colour fading to maize, half each (a Big Ten Tournament win: all maize) |

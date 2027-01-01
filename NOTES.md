@@ -1763,6 +1763,9 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   included, has a band in the darker shade of the card on the Michigan tab and Rivals. The
   one exception he kept: a New Year's Six game Michigan LOST still has its header in gold
   type. A New Year's Six season still reads maize in the season line.
+- **THE NIT AND, ON RIVALS, ANOTHER LEAGUE'S TITLE GAME HAVE THE DARKER BAND** (his call
+  2027-01-01; both were plain): Notre Dame's 2020 ACC final, Ohio State's 2016 and 2024 NIT
+  losses. So does the Michigan tab's one NIT win (Toledo, 2023); its NIT loss is plain.
 - **ONE LOGO A RIVAL** (his catch the same day: "sometimes MSU is white, sometimes green").
   The green helmet came from the light-page version every loser wears on maize. `k` in
   wincrests.py fixes Ohio State and Michigan State to one version on every college tab. A dark edge on the

@@ -325,7 +325,8 @@ function bandColours(c) {
 // Big Ten or ECAC Tournament win's before the final, whose band alone is the event's
 // colour (his pick 2027-01-01, over white type, blue type and a blue band).
 // So is any bowl outside the playoff, the New Year's Six included: gold is the CFP's
-// alone (his call 2027-01-01).
+// alone (his call 2027-01-01). And so is the NIT (his call the same day).
+const isNit = g => /^NIT\b/.test(g.stage || "");
 const plainBowl = g => g.sport === "CFB" && /bowl/i.test(g.stage || "") &&
   g.stage.indexOf("CFP") !== 0;
 const confTourney = g => /^(Big Ten|ECAC) Tournament/.test(g.stage || "");
@@ -333,7 +334,7 @@ function eventColour(g, opp) {
   const st = g.stage || "";
   return st.indexOf("CFP") === 0 ? "#c28c19"
     : st.indexOf("NCAA Tournament") === 0 ? "#005eb8"
-    : g.preseason || g.frame || confTourney(g) || plainBowl(g) ? rgbHex(mixRgb(winFill(opp), [0, 0, 0], .42)) : null;
+    : g.preseason || g.frame || confTourney(g) || plainBowl(g) || isNit(g) ? rgbHex(mixRgb(winFill(opp), [0, 0, 0], .42)) : null;
 }
 const CARNELIAN = "#b31b1b";     // Cornell's own red
 // HIS HEADER COLUMN on the Michigan tabs of the Sheet (his call 2026-12-31): the band
@@ -2322,7 +2323,7 @@ function michCard(g, p) {
       // 2027-01-01, the 2018 GLI with Michigan State)
       ((!(banded && g.tie && !won && !lost) &&
         (g.preseason || g.frame || bowlGame || ncaaGame)) || bttLoss || cupLoss ||
-       (banded && won && !upcoming(g) && confTourney(g))
+       (banded && won && !upcoming(g) && (confTourney(g) || isNit(g)))
         ? "#8a8a92" : null);
   // ...and like an MTE it goes dashed on a loss
   if (((g.preseason || g.frame || bowlGame || ncaaGame) && lost) || bttLoss || cupLoss)
@@ -4761,14 +4762,17 @@ function rivalsBig(g) {
 // A RIVALS CARD NAMES ITS EVENT IN A HEADER BAND, as the Michigan tab does, and has no
 // border (2027-01-01; it was a border in the event's colour from 2026-09-11). Gold for
 // the CFP, blue for the NCAA Tournament, Big Ten blue for that conference's final, a
-// darker shade of the card for its earlier rounds and for any other bowl. The NIT and
-// another league's title game have a plain header. Only his BIGGEST LOSSES (rivalsBig)
+// darker shade of the card for its earlier rounds, any other bowl, the NIT and another
+// league's title game (the last two his call later that day). Only his BIGGEST LOSSES (rivalsBig)
 // have a border, in the winner's second colour.
 function rivalsBand(g, win) {
   if (upcoming(g) || !win) return null;
-  const c = bigTenFinal(g) ? "#0088ce" : eventColour(g, win);
+  if (bigTenFinal(g)) return "#0088ce";
+  const minor = (isNit(g) || /Championship$/.test(g.stage || "")) && !/^(CFP|NCAA)/.test(g.stage);
   // a darker maize is olive, so a Michigan win's is navy
-  return c && win.id === MICHIGAN && confTourney(g) && !bigTenFinal(g) ? NAVY : c;
+  if (win.id === MICHIGAN && (minor || confTourney(g))) return NAVY;
+  return eventColour(g, win) ||
+    (minor ? rgbHex(mixRgb(winFill(win), [0, 0, 0], .42)) : null);
 }
 const bigTenFinal = g =>
   ["Big Ten Championship", "Big Ten Tournament | Championship"].indexOf(g.stage) > -1;
