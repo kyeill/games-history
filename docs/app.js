@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20270101-110226";
+const BUILD = "20270101-112559";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -156,6 +156,13 @@ const NOTE_TINTS = ["#003d7a", "#fd1272"];
    type is left alone; on a full card one too close to the card (navy on Penn
    State's) takes a hairline instead -- and one too close to the second colour,
    which the boxes at the right sit half on. */
+// CBS or NBC blue on a green card reads white (his call 2027-01-01, on Oregon); blue on
+// tan, orange and red stays exact, and so it does on Michigan State's dark green
+function blueOnGreen(text, bg) {
+  const b = typeof bg === "string" ? hexRgb(bg) : bg;
+  return text[2] > text[0] + 60 && text[2] > text[1] && b[1] > b[0] + 25 && b[1] > b[2] + 20 &&
+    contrast(text, b) < 2.5;
+}
 function inlineOn(html, bg, filled, second) {
   // a window or network colour is exact, readable or not, Marquee or not; only maize
   // turns it navy, and a card of nearly the SAME colour white (CBS over UCLA).
@@ -168,7 +175,7 @@ function inlineOn(html, bg, filled, second) {
     if (bg === MAIZE || (!mq && !hisPicks())) return put(fitText(c, bg));
     if (!hisPicks()) return m;
     const k = hexRgb(c);
-    return STAGE_TINTS.indexOf(c.toLowerCase()) > -1 || apart(k, bg) < 38 ||
+    return STAGE_TINTS.indexOf(c.toLowerCase()) > -1 || apart(k, bg) < 38 || blueOnGreen(k, bg) ||
       (NOTE_TINTS.indexOf(c.toLowerCase()) > -1 && contrast(k, bg) < 3)
       ? put("#fffff7") : m;
   });
@@ -1344,7 +1351,8 @@ function rowHtml(g, browse) {
   // the winner's colour into the dark one, as an ordinary Michigan win does (his idea
   // 2027-01-01). One rival beating another keeps the winner's line alone (his call,
   // Ohio State over No. 7 Michigan State).
-  const fade = VIEW === "rivals" && !!bg && !filled && bg !== MAIZE && !isRival(win);
+  const fade = (VIEW === "rivals" || !!(paint && paint.half)) && !!bg && !filled &&
+    bg !== MAIZE && !isRival(win);
   const on = bg && { bg: bg, filled: filled, fade: fade };
   const second = bg && filled ? secondColor(win) : null;
   const html = '<div class="row' + (flag ? " celebrate" : "") +
@@ -3171,8 +3179,15 @@ function combPaint(g) {
   if (natl && (m || g.teams.some(t => isRival(t) && !t.win))) {
     return { ring: natl, fill: true, dash: false };
   }
+  // A RANKED RIVAL'S LOSS COLOURS THE CARD (his calls 2027-01-01): all of it when the
+  // rival was ranked above the winner, and the half that fades to black when it was
+  // expected to lose, the winner being ranked higher. By the rankings alone, so a level
+  // pair counts too. The CFP and the NCAA Tournament are above, and always fill.
+  const lost = g.teams.find(t => isRival(t) && !t.win);
+  const big = !!(lost && winner && !m && lost.rank);
+  const half = big && !!winner.rank && winner.rank < lost.rank;
   if (g.title && winner) {
-    return { ring: m && m.win ? COMB_MAIZE : ofWinner(), fill: false, dash: false };
+    return { ring: m && m.win ? COMB_MAIZE : ofWinner(), fill: big && !half, half: half, dash: false };
   }
   if (m) {
     if (!m.win) return { ring: COMB_GREY, fill: false, dash: true };
@@ -3180,10 +3195,8 @@ function combPaint(g) {
     const quality = !!(other && (other.rank || isRival(other)));
     return { ring: mq ? COMB_MAIZE : null, fill: quality, dash: false };
   }
-  const lost = g.teams.find(t => isRival(t) && !t.win);
-  if (lost && !rivalWon && winner) {
-    return { ring: mq ? ofWinner() : null,
-             fill: (!!lost.rank && mq) || isUpset(g), dash: false };
+  if (lost && winner) {
+    return { ring: mq ? ofWinner() : null, fill: (big && !half) || isUpset(g), half: half, dash: false };
   }
   return none;
 }

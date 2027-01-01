@@ -1759,6 +1759,17 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   2027-01-01), in place of fade and stripe. The losses that always filled (`rivalsFill`) still
   do, ranked or not, and now carry a border in the winner's second colour to stay apart
   (his pick). Ohio State over No. 7 Michigan State (2021) is still the one stripe.
+- **ON COLLEGE A RANKED RIVAL'S LOSS FILLS IF IT WAS AN UPSET AND FADES IF EXPECTED** (his
+  call later that day, `half` in `combPaint`): "just do the half one (with black) when my
+  rival was expected to lose", which is the winner being ranked higher. 139 fill and 40 fade;
+  44 of them had been a stripe. A CFP or NCAA Tournament loss fills either way.
+- **ONE LOGO A TEAM, WIN OR LOSE, WAS TRIED AND TURNED DOWN** (2027-01-01: "all worse"). Most
+  schools wear their dark-page logo in a loss and the version for their own colour in a win.
+  Using the winning one everywhere turned Nebraska, Maryland and the rest white on dark cards.
+  Checked that day: in the same situation a school has the same logo on every college tab.
+- **BLUE ON GREEN IS WHITE, AND NOTHING ELSE IS** (his call 2027-01-01, shown all 29 headers that
+  are hard to read): CBS and NBC blue on Oregon's green, header, network and time
+  (`blueOnGreen`). On Purdue's tan, Illinois's orange and the reds it stays exact.
 - **GOLD IS THE CFP'S ALONE** (his call 2027-01-01). Any other bowl, the New Year's Six
   included, has a band in the darker shade of the card on the Michigan tab and Rivals. The
   one exception he kept: a New Year's Six game Michigan LOST still has its header in gold

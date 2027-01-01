@@ -707,7 +707,10 @@ state, which is why the sport is added only across sports. See NOTES.
 | two teams (College) | the winner's line fades | the same |
 | two teams (Rivals): a RANKED rival's loss is filled, any other fades | the whole card fades, as on the Michigan tab | the same |
 
-Which games fill, frame or dash did not change. Three things keep it readable,
+On College CFB and CBB a ranked rival's loss fills the card when the rival was ranked above
+the winner, and fades it to black when the winner was ranked higher (2027-01-01); the CFP and
+the NCAA Tournament always fill.
+Which other games fill, frame or dash did not change. Three things keep it readable,
 all in `app.js`: `trueFill` darkens a colour only until white reads on it,
 `inlineOn` never tints a coloured header or network on the college tabs (a network's
 colour is exact; a tournament header is white on any coloured card; only maize turns
