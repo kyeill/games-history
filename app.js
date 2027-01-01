@@ -138,18 +138,32 @@ function colourVars(bg, filled, second) {
     (filled ? ";--line:" + rgbHex(bg === MAIZE ? mixRgb(bg, hexRgb(NAVY), .3)
       : mixRgb(bg, [255, 255, 255], .16)) : "") + ";";
 }
-/* ...and the colours written INLINE on a card -- a FOX header, a CFP gold --
-   refitted the same way. A score or rank box carries its own background, so its
+// the colours stageColor gives, and the darker two of his footer notes
+const STAGE_TINTS = ["#c28c19", "#0088ce", "#4d9ae0", "#c0053c", "#0f6a37"];
+const NOTE_TINTS = ["#003d7a", "#fd1272"];
+/* ...and the colours written INLINE on a card, a FOX header or a CFP gold. NO TINTS
+   on the college tabs (his call 2026-12-31: "I don't like how you sometimes change the
+   color of things like ABC"): a colour is printed exactly as it is, or the type is
+   plain white. Detroit's are still refitted. A score or rank box carries its own background, so its
    type is left alone; on a full card one too close to the card (navy on Penn
    State's) takes a hairline instead -- and one too close to the second colour,
    which the boxes at the right sit half on. */
 function inlineOn(html, bg, filled, second) {
-  // a MARQUEE game's window or network colour is printed exactly as it is (his
-  // call 2026-12-31), readable or not; only maize still turns it navy -- and on
-  // his tabs a card of nearly the SAME colour turns it white (CBS over UCLA)
-  html = html.replace(/style="color:(#[0-9a-f]{6})(;--mq:1)?/gi,
-    (m, c, mq) => mq && bg !== MAIZE
-      ? (hisPicks() && apart(hexRgb(c), bg) < 38 ? 'style="color:#fffff7' : m) : 'style="color:' + fitText(c, bg));
+  // a window or network colour is exact, readable or not, Marquee or not; only maize
+  // turns it navy, and a card of nearly the SAME colour white (CBS over UCLA).
+  // A TOURNAMENT'S colour is white on every coloured card: ECAC red and the blues
+  // vanish on too many, and one rule beats a header that changes from card to card.
+  // On a FADE the network and time stand on the dark half, so theirs never changes.
+  html = html.replace(/(class="mrow" )?style="color:(#[0-9a-f]{6})(;--mq:1)?/gi, (m, meta, c, mq) => {
+    if (meta && !filled && hisPicks()) return m;
+    const put = v => (meta || "") + 'style="color:' + v;
+    if (bg === MAIZE || (!mq && !hisPicks())) return put(fitText(c, bg));
+    if (!hisPicks()) return m;
+    const k = hexRgb(c);
+    return STAGE_TINTS.indexOf(c.toLowerCase()) > -1 || apart(k, bg) < 38 ||
+      (NOTE_TINTS.indexOf(c.toLowerCase()) > -1 && contrast(k, bg) < 3)
+      ? put("#fffff7") : m;
+  });
   return !filled ? html : html.replace(/style="background:(#[0-9a-f]{6});/gi,
     (m, c) => {
       const box = hexRgb(c), own = contrast(box, bg) < 1.8;

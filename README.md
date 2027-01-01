@@ -692,8 +692,9 @@ state, which is why the sport is added only across sports. See NOTES.
 
 Which games fill, frame or dash did not change. Three things keep it readable,
 all in `app.js`: `trueFill` darkens a colour only until white reads on it,
-`fitText` lifts a header's own colour until it reads (except on a Marquee game,
-whose FOX, CBS or NBC colour is printed exactly), and
+`inlineOn` never tints a coloured header or network on the college tabs (a network's
+colour is exact; a tournament header is white on any coloured card; only maize turns
+type navy, and a card of nearly the same colour white), and
 `winCrest` puts on the logo ESPN draws for that colour. `wincrests.py` picks that
 logo, falling back to the all-white one where the team's own would vanish; the
 daily build runs it for new teams, and a miss never fails the build. The few logos

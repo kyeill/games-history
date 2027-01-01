@@ -1866,6 +1866,13 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   then waited for text that could never read, leaving 17 cards a sliver of second
   colour (he spotted UCLA) and white dates; it now asks only for "no worse". Maize
   fills still turn it navy, and a header band still sets its own type colour.
+- **NO TINTED HEADERS OR NETWORKS** (his call 2026-12-31, "I don't like how you sometimes
+  change the color of things like ABC"). Until then only Marquee colours were exact and
+  `fitText` lifted the rest, so ABC red came out pink even on a Rivals fade, where it
+  stands on the dark half. Now networks are exact everywhere and a tournament header
+  (ECAC, Big Ten, NCAA, CFP, Ivy) is white on EVERY coloured card: 32 of Cornell's 34 ECAC
+  ones were under 2:1 in the true red. On a dark card they keep their colour. Michigan's
+  maize rank beside a hockey card is exact too. Detroit still tints: ask first.
 - **ESPN's second colour is often missing or wrong** (black for green-and-white
   Dartmouth): `SECOND` in colors.py corrects it, shipped as "alt" in colors.json.
 - He passed on brightening NCAA blue where the card is dark blue.
