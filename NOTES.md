@@ -1729,7 +1729,16 @@ still stand out. "Wash" in older notes and in class names (`rwash`, `mwash`,
   He was offered header bands on College's CFB and CBB and a white header for `Red`, and
   passed on both. He also caught Ohio State's logo "still wrong" on College: `loserCrest`
   drew every loser all white and never looked at his picks. Only a pick for EVERY tab is
-  used there, and it has to read on any colour; check a new one on maize, red and navy.
+  used there unasked, and it has to read on any colour; check a new one on maize, red and
+  navy. Next he caught MIAMI, a bare white outline: 36 winners on College and Rivals have
+  no win card on the Michigan tab, so "match the Michigan tab" had nothing to match and
+  nobody had looked at them. The 40% measure sees pixels, not an outline, so a dark logo
+  with a white edge fails it. Miami, Virginia, Boise State, Oral Roberts and Indiana State
+  are now `PICKS`, mine to his pattern; Ole Miss in red is his own, and he kept
+  Vanderbilt's gold V on its gold card. Michigan State's helmet is WHITE on a dark card
+  on every tab (`CREST_OVERRIDES` in rules.py), its green one having sunk into it. A loser also wears its own
+  logo wherever that reads (Oregon's yellow O); Notre Dame's navy never does, so it
+  stays white there.
   A Michigan-tab trophy header is bold (`.trophy`).
 - **The Michigan tab's corner is .74 to .84, its ordinary fade 8% to 64%** (his picks
   "C" and "B" from mockups, 2026-12-31, to show more second colour and more black). A

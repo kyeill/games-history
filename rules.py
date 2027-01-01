@@ -182,6 +182,8 @@ USCHO_CONF = {"b10": "B1GH", "ec": "ECAC", "he": "HEA", "nt": "NCHC", "wc": "WCH
 # image. The school's own athletics site serves one, hotlinked exactly as every
 # ESPN crest is.
 CREST_OVERRIDES = {
+    # Michigan State: white. The green helmet sank into the dark card (his call 2026-12-31)
+    "127": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/127.png",
     "2008": "https://uahchargers.com/images/logos/site/site.png",   # Alabama Huntsville
 }
 

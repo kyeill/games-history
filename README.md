@@ -714,7 +714,8 @@ he chose himself (Ohio State, Notre Dame, Iowa) are `PICKS` in that file and win
   Missouri and Vanderbilt are gold for College's sake. Corners (`MICH_SECOND`) and logos
   (the `"m"` picks) hold on all of those tabs too: `hisPicks()` in `app.js`. The
   losing team on a filled card wears his pick too (Ohio State's red O), where he made one
-  for every tab, and otherwise the all-white logo. Iowa is
+  for every tab; otherwise its own logo if that reads on the card (`l` in
+  `wincrests.json`), or the all-white one. Iowa is
   black on every tab, with its gold in the corner of a filled card.
 - An older Detroit opponent keeps the colour and crest of its own era.
 

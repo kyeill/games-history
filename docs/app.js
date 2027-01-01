@@ -4,7 +4,7 @@
 // Every data file carries the build stamp. Without it a rebuild keeps serving
 // the PREVIOUS games.json out of the service worker / HTTP cache -- which it
 // did, silently, and the page rendered games missing their newest fields.
-const BUILD = "20261231-224216";
+const BUILD = "20261231-232050";
 const CARD = [0x1c, 0x1f, 0x20];
 let GAMES = [], TEAMS = {}, COLORS = {}, CRESTS = {}, WINCRESTS = {}, TAGS = {};
 // TAB is the SPORT (his call 2026-09-09 -- he wants each population isolable);
@@ -404,13 +404,15 @@ function winCrest(t) {
 }
 // the LOSER on a full card sits on somebody else's colour: white there, or on
 // maize the version drawn for a light page. A logo he picked for EVERY tab (Ohio
-// State's red O) is worn here as well (his catch 2026-12-31: "still wrong")
+// State's red O) is worn here as well (his catch 2026-12-31: "still wrong"), and so is
+// any team's own logo on a card dark enough for it to read (`l`, wincrests.py)
 function loserCrest(t, bg) {
   if (t.logo || t.color) return crest(t);
   if (bg === MAIZE && t.id.indexOf("-") < 0)
     return "https://a.espncdn.com/i/teamlogos/ncaa/500/" + t.id + ".png";
   const w = WINCRESTS[t.id];
   if (w && w.c && w.c.length > 1) return guidCrest(t.id, w.c);
+  if (w && w.l && lumOf(bg) <= w.l) return winCrest(t);
   return w && w.w ? guidCrest(t.id, "primary_logo_white") : crest(t);
 }
 function teamName(t, sport, season) {

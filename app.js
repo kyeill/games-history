@@ -404,13 +404,15 @@ function winCrest(t) {
 }
 // the LOSER on a full card sits on somebody else's colour: white there, or on
 // maize the version drawn for a light page. A logo he picked for EVERY tab (Ohio
-// State's red O) is worn here as well (his catch 2026-12-31: "still wrong")
+// State's red O) is worn here as well (his catch 2026-12-31: "still wrong"), and so is
+// any team's own logo on a card dark enough for it to read (`l`, wincrests.py)
 function loserCrest(t, bg) {
   if (t.logo || t.color) return crest(t);
   if (bg === MAIZE && t.id.indexOf("-") < 0)
     return "https://a.espncdn.com/i/teamlogos/ncaa/500/" + t.id + ".png";
   const w = WINCRESTS[t.id];
   if (w && w.c && w.c.length > 1) return guidCrest(t.id, w.c);
+  if (w && w.l && lumOf(bg) <= w.l) return winCrest(t);
   return w && w.w ? guidCrest(t.id, "primary_logo_white") : crest(t);
 }
 function teamName(t, sport, season) {

@@ -21,7 +21,9 @@ Written to output/wincrests.json, one short row a team:
     c  which version goes on the team's colour: "p" its own colours, "w" white
     m  the same for the Michigan view, College's CFB and CBB and Rivals, only where
        MICH_VIEW changes the colour
-    w  1 when a white version exists -- the LOSER's logo on a filled card
+    w  1 when a white version exists -- the LOSER's logo on a filled card...
+    l  ...unless its own version reads there: the brightest card (relative luminance)
+       it still does on, by the same 2.2:1 over 40%. College teams only.
 
 HE PICKED A FEW BY EYE (`PICKS`), and those win over the measuring. There "c" or
 "m" is the version's full ESPN name instead of a letter.
@@ -56,6 +58,14 @@ PICKS = {
     "194": {"c": "primary_logo_on_black_color"},     # Ohio State, white with an outlined O
     "87": {"m": "primary_logo_on_secondary_color"},  # Notre Dame, navy on the Michigan tab's gold
     "2294": {"c": "primary_logo_on_black_color"},    # Iowa, the gold Hawkeye on black
+    # five with no win card on the Michigan tab, so he had never seen them: the measuring
+    # settled for a bare white outline (his catch on Miami, 2026-12-31)
+    "2390": {"c": "primary_logo_on_primary_color"},  # Miami
+    "258": {"c": "primary_logo_on_black_color"},     # Virginia
+    "68": {"c": "primary_logo_on_primary_color"},    # Boise State
+    "198": {"c": "primary_logo_on_primary_color"},   # Oral Roberts
+    "282": {"c": "primary_logo_on_primary_color"},   # Indiana State
+    "145": {"c": "primary_logo_on_primary_color"},   # Ole Miss, red edged in white (his pick)
     "24": {"m": "primary_logo_on_primary_color"},  # Stanford
     "28": {"m": "primary_logo_on_primary_color"},  # UC San Diego
     "38": {"m": "primary_logo_on_black_color"},  # Colorado
@@ -139,6 +149,19 @@ def reads(pixels, hexc):
     return sum(ratio(p, card) >= 2.2 for p in pixels) / len(pixels) >= .4
 
 
+def brightest(row):
+    """-> `l` for one row, or None when the logo could not be fetched."""
+    name = row.get("m") or row["c"]
+    try:
+        px = solid_pixels(IMG % (row["g"], NAMES.get(name, name)))
+    except Exception:       # never worth failing a build: the white logo stands in
+        return None
+    if not px:
+        return None
+    lums = sorted((_lum(p) for p in px), reverse=True)
+    return round((lums[int(len(lums) * .4)] + .05) / 2.2 - .05, 3)
+
+
 def choose(tid, hexc, mich):
     """-> the row for one team, or None when ESPN could not be reached (so the
     next build asks again rather than settling for no logo)."""
@@ -194,7 +217,14 @@ def build(everyone=False):
                 have[tid] = row
     for tid, his in PICKS.items():
         if have.get(tid):
+            if any(have[tid].get(k) != v for k, v in his.items()):
+                have[tid].pop("l", None)
             have[tid].update(his)
+    unread = [t for t, r in have.items() if "-" not in t and r.get("g") and "l" not in r]
+    with ThreadPoolExecutor(12) as pool:
+        for tid, l in zip(unread, pool.map(lambda t: brightest(have[t]), unread)):
+            if l is not None:
+                have[tid]["l"] = l
     json.dump(have, open(PATH, "w", encoding="utf-8"),
               separators=(",", ":"), sort_keys=True)
     print("%d logos measured, %d teams on file, %d without one: %s" % (
